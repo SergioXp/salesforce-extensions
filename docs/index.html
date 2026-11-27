@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salesforce Extensions — AuditLens, FastSalesforce y DupeLens</title>
+  <meta name="description" content="Tres extensiones de Chrome para Salesforce: auditoría, atajos e inspector de compartición, y búsqueda de duplicados. Sin servidores, sin cuentas y solo lectura.">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/auditlens.png" type="image/png">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>
+          Salesforce Extensions
+          <small>by Sergio González Hidalgo</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">3 extensiones · Salesforce · solo lectura</span>
+          <span class="lang-en">3 extensions · Salesforce · read-only</span>
+        </p>
+
+        <h1 id="hero-title">
+          <span class="lang-es">Salesforce, <span>sin ruido.</span></span>
+          <span class="lang-en">Salesforce, <span>without the noise.</span></span>
+        </h1>
+
+        <p class="lede lang-es">
+          Herramientas pequeñas, de un solo propósito, para ver lo que Salesforce esconde en pantallas
+          lentas o repartidas. Usan la sesión que ya tienes abierta: sin backend, sin cuentas y sin
+          telemetría.
+        </p>
+        <p class="lede lang-en">
+          Small, single-purpose tools for seeing what Salesforce hides across slow or scattered screens.
+          They use the session you already have open: no backend, no accounts and no telemetry.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#extensiones">
+            <span class="lang-es">Ver las extensiones</span>
+            <span class="lang-en">See the extensions</span>
+          </a>
+          <a class="btn btn-secondary" href="#privacidad">
+            <span class="lang-es">Políticas de privacidad</span>
+            <span class="lang-en">Privacy policies</span>
+          </a>
+        </div>
+
+        <ul class="facts">
+          <li><span class="lang-es">0 servidores propios</span><span class="lang-en">0 servers of our own</span></li>
+          <li><span class="lang-es">0 cuentas</span><span class="lang-en">0 accounts</span></li>
+          <li><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></li>
+          <li><span class="lang-es">ES / EN</span><span class="lang-en">EN / ES</span></li>
+        </ul>
+      </section>
+
+      <section id="extensiones" aria-labelledby="extensions-title">
+        <div class="section-head">
+          <h2 id="extensions-title"><span class="lang-es">Las extensiones</span><span class="lang-en">The extensions</span></h2>
+          <p class="lang-es">Cada una resuelve una cosa. Se instalan por separado y no comparten datos entre sí.</p>
+          <p class="lang-en">Each one solves one thing. They install separately and do not share data with each other.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card" id="auditlens">
+            <div class="card-top">
+              <img class="card-icon" src="assets/auditlens.png" width="52" height="52" alt="AuditLens">
+              <span class="status status-live">
+                <span class="lang-es">Publicada</span>
+                <span class="lang-en">Live</span>
+              </span>
+            </div>
+
+            <div class="lang-es">
+              <h3>AuditLens</h3>
+              <p class="tagline">El Setup Audit Trail, por fin legible.</p>
+              <ul class="feature-list">
+                <li>Hasta 180 días y 20.000 cambios, agrupados por día.</li>
+                <li>Diff de valores, filtros por usuario, sección y riesgo.</li>
+                <li>Ficha de actividad por persona y sus registros.</li>
+                <li>CSV para Excel, resumen Markdown y avisos opcionales.</li>
+              </ul>
+            </div>
+            <div class="lang-en">
+              <h3>AuditLens</h3>
+              <p class="tagline">The Setup Audit Trail, finally readable.</p>
+              <ul class="feature-list">
+                <li>Up to 180 days and 20,000 changes, grouped by day.</li>
+                <li>Value diffs, filters by user, section and risk.</li>
+                <li>Per-person activity card and their records.</li>
+                <li>Excel-ready CSV, Markdown summary and optional alerts.</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc" target="_blank" rel="noopener">
+                Chrome Web Store ↗
+              </a>
+              <a class="btn btn-secondary" href="privacy/auditlens.html">
+                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card" id="fastsalesforce">
+            <div class="card-top">
+              <img class="card-icon" src="assets/fastsalesforce.png" width="52" height="52" alt="FastSalesforce">
+              <span class="status status-review">
+                <span class="lang-es">En revisión</span>
+                <span class="lang-en">In review</span>
+              </span>
+            </div>
+
+            <div class="lang-es">
+              <h3>FastSalesforce</h3>
+              <p class="tagline">Atajos de Setup y un inspector de compartición.</p>
+              <ul class="feature-list">
+                <li>Object Manager, Change Sets, Profiles, Flows y más en el header.</li>
+                <li>Salto a cualquier registro por ID.</li>
+                <li>Quién ve un registro, por qué y con qué permisos de campo.</li>
+                <li>Reglas de compartición, comparador de usuarios y exportación.</li>
+              </ul>
+            </div>
+            <div class="lang-en">
+              <h3>FastSalesforce</h3>
+              <p class="tagline">Setup shortcuts and a sharing inspector.</p>
+              <ul class="feature-list">
+                <li>Object Manager, Change Sets, Profiles, Flows and more in the header.</li>
+                <li>Jump to any record by ID.</li>
+                <li>Who sees a record, why, and with which field permissions.</li>
+                <li>Sharing rules, user comparison and export.</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <span class="btn btn-secondary" aria-disabled="true">
+                <span class="lang-es">Chrome Web Store · pendiente</span>
+                <span class="lang-en">Chrome Web Store · pending</span>
+              </span>
+              <a class="btn btn-secondary" href="privacy/fastsalesforce.html">
+                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="card" id="dupelens">
+            <div class="card-top">
+              <img class="card-icon" src="assets/dupelens.png" width="52" height="52" alt="DupeLens">
+              <span class="status status-private">
+                <span class="lang-es">En desarrollo</span>
+                <span class="lang-en">In development</span>
+              </span>
+            </div>
+
+            <div class="lang-es">
+              <h3>DupeLens</h3>
+              <p class="tagline">Encuentra los duplicados que ya existen.</p>
+              <ul class="feature-list">
+                <li>Cualquier objeto y campo agrupable, estándar o custom.</li>
+                <li>Normaliza emails, teléfonos, URLs y texto para agrupar variantes.</li>
+                <li>Grupos revisables con propietario, fechas y enlace al registro.</li>
+                <li>CSV, resumen Markdown y solo lectura: no fusiona ni borra.</li>
+              </ul>
+            </div>
+            <div class="lang-en">
+              <h3>DupeLens</h3>
+              <p class="tagline">Find the duplicates that already exist.</p>
+              <ul class="feature-list">
+                <li>Any groupable standard or custom object and field.</li>
+                <li>Normalizes emails, phones, URLs and text to group variants.</li>
+                <li>Reviewable groups with owner, dates and a record link.</li>
+                <li>CSV, Markdown summary and read-only: no merge, no delete.</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <span class="btn btn-secondary" aria-disabled="true">
+                <span class="lang-es">Repositorio privado</span>
+                <span class="lang-en">Private repository</span>
+              </span>
+              <a class="btn btn-secondary" href="privacy/dupelens.html">
+                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy-band" id="privacidad" aria-labelledby="privacy-title">
+        <h2 id="privacy-title"><span class="lang-es">Privacidad, en un solo sitio</span><span class="lang-en">Privacy, in one place</span></h2>
+        <p class="lang-es">
+          Las tres políticas están centralizadas aquí para que la Chrome Web Store tenga una URL pública y
+          estable. Cada extensión tiene la suya, en español e inglés, con la misma fecha de revisión.
+        </p>
+        <p class="lang-en">
+          All three policies live here so the Chrome Web Store has one stable, public URL. Each extension
+          has its own page, in Spanish and English, with the same review date.
+        </p>
+        <div class="privacy-links">
+          <a href="privacy/auditlens.html">AuditLens · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a href="privacy/fastsalesforce.html">FastSalesforce · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a href="privacy/dupelens.html">DupeLens · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
+      <p class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</p>
+      <p class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>

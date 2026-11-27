@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad de AuditLens / AuditLens Privacy Policy</title>
+  <meta name="description" content="Política de privacidad de AuditLens, extensión de Chrome para leer el Setup Audit Trail de Salesforce. AuditLens privacy policy, in Spanish and English.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/auditlens.png" type="image/png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>
+          Salesforce Extensions
+          <small>Privacy · AuditLens</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../"><span lang="es">Inicio</span> / <span lang="en">Home</span></a>
+        <a href="#es">Español</a>
+        <a href="#en">English</a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap policy-page">
+    <div class="policy-shell">
+      <div class="policy-head">
+        <h1>AuditLens · Privacy</h1>
+        <p>Política de privacidad / Privacy policy · AuditLens 1.3.0</p>
+        <div class="jump-links" aria-label="Idioma / Language">
+          <a href="#es">Leer en español</a>
+          <a href="#en">Read in English</a>
+        </div>
+      </div>
+
+      <article class="policy">
+        <section class="policy-lang" id="es" lang="es">
+          <h2>Política de privacidad de AuditLens</h2>
+          <p class="policy-meta"><span><strong>Última actualización:</strong> 24 de noviembre de 2026</span><span><strong>Versión:</strong> 1.3.0</span></p>
+
+          <p>AuditLens es una extensión de navegador que muestra el <strong>Setup Audit Trail</strong> de la org de Salesforce en la que ya has iniciado sesión: qué cambió, quién lo hizo y cuándo.</p>
+
+          <h3>No hay servidores propios</h3>
+          <p>La extensión no envía información a ningún servicio del desarrollador ni de terceros: no hay backend, ni analítica, ni telemetría, ni publicidad, ni cuentas.</p>
+
+          <h3>Qué se guarda en el navegador (solo en tu equipo)</h3>
+          <ul>
+            <li>La sesión de API de la org (cookie <code>sid</code>), por org y con caducidad corta, para poder consultar la API de esa org en tu nombre.</li>
+            <li>Una caché de las últimas entradas leídas del audit trail, para que la vista abra al instante.</li>
+            <li>La fecha de tu última visita por org (para marcar los cambios nuevos y el contador del icono).</li>
+            <li>Tu preferencia de tema y la configuración de avisos.</li>
+          </ul>
+          <p>Todo vive en <code>chrome.storage.local</code>. No se sincroniza con ningún servidor y se borra al desinstalar la extensión. La sesión guardada se descarta en cuanto la cookie <code>sid</code> deja de existir.</p>
+
+          <h3>A qué se accede</h3>
+          <p>Únicamente a la API de la org en la que has iniciado sesión, para <strong>leer</strong> <code>SetupAuditTrail</code> y los nombres de usuario asociados. La extensión <strong>no modifica</strong> nada en Salesforce.</p>
+
+          <h3>Qué no se hace</h3>
+          <p>No se recopilan datos personales, no se venden ni comparten con terceros y no se usan para publicidad, perfilado ni para evaluar solvencia.</p>
+
+          <h3>Permisos</h3>
+          <p><code>storage</code> (guardar lo anterior en local), <code>cookies</code> (leer la cookie <code>sid</code> de la org), <code>alarms</code> (avisar cada X minutos de cambios nuevos, solo si lo activas) y acceso a los dominios de Salesforce para consultar la API.</p>
+
+          <h3>Contacto</h3>
+          <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
+          <p>AuditLens es un proyecto independiente y no está afiliado a Salesforce, Inc. «Salesforce» es una marca de Salesforce, Inc.</p>
+        </section>
+
+        <section class="policy-lang" id="en" lang="en">
+          <h2>AuditLens Privacy Policy</h2>
+          <p class="policy-meta"><span><strong>Last updated:</strong> November 24, 2026</span><span><strong>Version:</strong> 1.3.0</span></p>
+
+          <p>AuditLens is a browser extension that shows the <strong>Setup Audit Trail</strong> of the Salesforce org you are already signed into: what changed, who did it and when.</p>
+
+          <h3>No servers of our own</h3>
+          <p>The extension sends nothing to any developer or third-party service: no backend, analytics, telemetry, advertising or account.</p>
+
+          <h3>What is stored in the browser (on your machine only)</h3>
+          <ul>
+            <li>The org's API session (the <code>sid</code> cookie), per org, with a short lifetime, to query that org's API on your behalf.</li>
+            <li>A cache of the last audit trail entries read, so the view opens instantly.</li>
+            <li>The timestamp of your last visit per org (to flag new changes and the icon counter).</li>
+            <li>Your theme preference and alert settings.</li>
+          </ul>
+          <p>All of it lives in <code>chrome.storage.local</code>. It is never synced to a server and is removed when the extension is uninstalled. The stored session is dropped as soon as the <code>sid</code> cookie is gone.</p>
+
+          <h3>What is accessed</h3>
+          <p>Only the API of the org you are signed into, to <strong>read</strong> <code>SetupAuditTrail</code> and the related user names. The extension <strong>does not modify</strong> anything in Salesforce.</p>
+
+          <h3>What is not done</h3>
+          <p>No personal data is collected, sold or shared with third parties, and it is not used for advertising, profiling or creditworthiness.</p>
+
+          <h3>Permissions</h3>
+          <p><code>storage</code> (keep the above locally), <code>cookies</code> (read the org's <code>sid</code> cookie), <code>alarms</code> (notify about new changes every N minutes, only if you turn it on) and access to Salesforce domains to query the API.</p>
+
+          <h3>Contact</h3>
+          <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
+          <p>AuditLens is an independent project and is not affiliated with Salesforce. “Salesforce” is a trademark of Salesforce, Inc.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><a href="https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc" target="_blank" rel="noopener">AuditLens en Chrome Web Store ↗</a></p>
+    </div>
+  </footer>
+</body>
+</html>
