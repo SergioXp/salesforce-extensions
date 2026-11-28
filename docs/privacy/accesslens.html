@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad de AccessLens / AccessLens Privacy Policy</title>
+  <meta name="description" content="Política de privacidad de AccessLens, extensión de Chrome para comparar el acceso de dos usuarios de Salesforce. AccessLens privacy policy, in Spanish and English.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/accesslens.png" type="image/png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>
+          Salesforce Extensions
+          <small>Privacy · AccessLens</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../"><span lang="es">Inicio</span> / <span lang="en">Home</span></a>
+        <a href="#es">Español</a>
+        <a href="#en">English</a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap policy-page">
+    <div class="policy-shell">
+      <div class="policy-head">
+        <h1>AccessLens · Privacy</h1>
+        <p>Política de privacidad / Privacy policy · AccessLens 1.0.0</p>
+        <div class="jump-links" aria-label="Idioma / Language">
+          <a href="#es">Leer en español</a>
+          <a href="#en">Read in English</a>
+        </div>
+      </div>
+
+      <article class="policy">
+        <section class="policy-lang" id="es" lang="es">
+          <h2>Política de privacidad de AccessLens</h2>
+          <p class="policy-meta"><span><strong>Última actualización:</strong> 28 de noviembre de 2026</span><span><strong>Versión:</strong> 1.0.0</span></p>
+
+          <p>AccessLens es una extensión de navegador que compara el acceso de dos usuarios de la org de Salesforce en la que ya has iniciado sesión y genera el plan para igualarlo.</p>
+
+          <h3>No hay servidores propios</h3>
+          <p>La extensión no envía información a ningún servicio del desarrollador ni de terceros: no hay backend, ni analítica, ni telemetría, ni publicidad, ni cuentas.</p>
+
+          <h3>Qué datos lee</h3>
+          <p>Para hacer la comparación, consulta la API de la org en la que ya tienes la sesión abierta, usando la cookie <code>sid</code> de esa org:</p>
+          <ul>
+            <li>Usuarios: nombre, username, email, perfil, rol y estado.</li>
+            <li>Permission sets, permission set groups y sus componentes.</li>
+            <li>Grupos públicos, colas y sus miembros.</li>
+            <li>Territorios y sus asignaciones.</li>
+            <li>Permisos de objeto (<code>ObjectPermissions</code>) y de campo (<code>FieldPermissions</code>) de los contenedores que intervienen en la comparación.</li>
+          </ul>
+          <p>No lee contraseñas, tokens, datos de negocio ni el contenido de los registros.</p>
+
+          <h3>Qué se guarda en el navegador (solo en tu equipo)</h3>
+          <ul>
+            <li>La sesión de API de la org (cookie <code>sid</code>), en memoria, para poder consultar la API de esa org en tu nombre. No se escribe en disco ni se sincroniza.</li>
+            <li>La preferencia de tema, el idioma (<code>acl_lang</code>), la versión de API detectada y el nombre e Id de la org, con caducidad de 12-24 h para no repetir consultas.</li>
+            <li>Los archivos que generas, en tu carpeta de descargas y bajo tu control.</li>
+          </ul>
+          <p>No se guardan usuarios, permisos ni la cookie <code>sid</code>. Nada se sincroniza con un servidor; las preferencias y la caché se borran al desinstalar la extensión.</p>
+
+          <h3>Para qué se usan</h3>
+          <p>Únicamente para calcular la diferencia entre los dos usuarios que tú eliges, mostrarla en la pestaña de la extensión y generar los archivos de exportación (CSV, Markdown y Apex).</p>
+
+          <h3>Con quién se comparte</h3>
+          <p>Con nadie. Las llamadas van del navegador a la API de tu org, el mismo destino que usa Salesforce en la web. No se venden ni comparten datos con terceros.</p>
+
+          <h3>Permisos</h3>
+          <p><code>cookies</code> (leer la cookie <code>sid</code> de la org con sesión iniciada), <code>storage</code> (recordar tema, idioma y caché de la org) y acceso a los dominios de Salesforce para consultar su API.</p>
+
+          <h3>Seguridad</h3>
+          <p>Sin <code>eval</code>, sin código remoto y sin dependencias externas: todo el código va en el paquete. No hay content scripts ni se inyecta en Lightning. Las consultas son <code>GET</code>/<code>query</code>: la extensión no escribe en la org. Los scripts Apex que genera son archivos para que los ejecutes tú, no código que la extensión lance.</p>
+
+          <h3>Contacto</h3>
+          <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
+          <p>AccessLens es un proyecto independiente y no está afiliado a Salesforce, Inc. «Salesforce» es una marca de Salesforce, Inc.</p>
+        </section>
+
+        <section class="policy-lang" id="en" lang="en">
+          <h2>AccessLens Privacy Policy</h2>
+          <p class="policy-meta"><span><strong>Last updated:</strong> November 28, 2026</span><span><strong>Version:</strong> 1.0.0</span></p>
+
+          <p>AccessLens is a browser extension that compares two users' access in the Salesforce org you are already signed into and generates the plan to equalise it.</p>
+
+          <h3>No servers of our own</h3>
+          <p>The extension sends nothing to any developer or third-party service: no backend, analytics, telemetry, advertising or account.</p>
+
+          <h3>What data it reads</h3>
+          <p>To build the comparison, it queries the API of the org where you already have a session, using that org's <code>sid</code> cookie:</p>
+          <ul>
+            <li>Users: name, username, email, profile, role and status.</li>
+            <li>Permission sets, permission set groups and their components.</li>
+            <li>Public groups, queues and their members.</li>
+            <li>Territories and their assignments.</li>
+            <li>Object and field permissions (<code>ObjectPermissions</code>, <code>FieldPermissions</code>) for the containers involved in the comparison.</li>
+          </ul>
+          <p>It does not read passwords, tokens, business data or record contents.</p>
+
+          <h3>What is stored in the browser (on your machine only)</h3>
+          <ul>
+            <li>The org's API session (the <code>sid</code> cookie), in memory, to query that org's API on your behalf. It is never written to disk or synced.</li>
+            <li>Theme preference, language (<code>acl_lang</code>), detected API version and the org name/Id, cached for 12-24 h to avoid repeated calls.</li>
+            <li>The files you generate, in your downloads folder under your control.</li>
+          </ul>
+          <p>No users, permissions or <code>sid</code> cookie are stored. Nothing is synced to a server; preferences and cache are removed when the extension is uninstalled.</p>
+
+          <h3>What it is used for</h3>
+          <p>Only to calculate the difference between the two users you choose, show it in the extension tab and generate the export files (CSV, Markdown and Apex).</p>
+
+          <h3>Who it is shared with</h3>
+          <p>No one. Calls go from the browser to your org's API, the same destination Salesforce web uses. Data is not sold or shared with third parties.</p>
+
+          <h3>Permissions</h3>
+          <p><code>cookies</code> (read the signed-in org's <code>sid</code> cookie), <code>storage</code> (remember theme, language and org cache) and access to Salesforce domains to query its API.</p>
+
+          <h3>Security</h3>
+          <p>No <code>eval</code>, remote code or external dependencies: all code ships in the package. There are no content scripts and nothing is injected into Lightning. Queries are <code>GET</code>/<code>query</code>: the extension does not write to the org. The Apex scripts it generates are files for you to run, not code the extension executes.</p>
+
+          <h3>Contact</h3>
+          <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
+          <p>AccessLens is an independent project and is not affiliated with Salesforce. “Salesforce” is a trademark of Salesforce, Inc.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p>AccessLens · <span lang="es">repositorio privado, en preparación</span><span lang="en">private repository, in preparation</span></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,8 +1,8 @@
 # Salesforce Extensions
 
-Public hub for three small Chrome extensions for Salesforce: **AuditLens**, **FastSalesforce** and
-**DupeLens**. It hosts the landing page and the centralized privacy policies used in the Chrome Web
-Store listings.
+Public hub for four small Chrome extensions for Salesforce: **AuditLens**, **FastSalesforce**,
+**DupeLens** and **AccessLens**. It hosts the landing page and the centralized privacy policies used in
+the Chrome Web Store listings.
 
 - **Site:** https://sergioxp.github.io/salesforce-extensions/
 - **Source of the site:** [`docs/`](docs/)
@@ -18,8 +18,9 @@ Store listings.
 | **AuditLens** | Reads the Salesforce Setup Audit Trail: what changed, who did it and when, with filters, diffs, alerts and export. | Published | [Listing](https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc) |
 | **FastSalesforce** | Setup shortcuts in the Lightning header plus a sharing inspector: who sees a record, why, field permissions, rules and comparison. | Published | [Listing](https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec) |
 | **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | [Listing](https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg) |
+| **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, not published yet | — |
 
-All three are **read-only**, use the Salesforce session already open in the browser, have **no backend,
+All four are **read-only**, use the Salesforce session already open in the browser, have **no backend,
 no accounts, no analytics and no telemetry**, and keep their local data in the browser.
 
 ## Privacy policies
@@ -30,6 +31,7 @@ centralized pages (Spanish and English on the same page):
 - **AuditLens:** https://sergioxp.github.io/salesforce-extensions/privacy/auditlens.html
 - **FastSalesforce:** https://sergioxp.github.io/salesforce-extensions/privacy/fastsalesforce.html
 - **DupeLens:** https://sergioxp.github.io/salesforce-extensions/privacy/dupelens.html
+- **AccessLens:** https://sergioxp.github.io/salesforce-extensions/privacy/accesslens.html
 
 Use the matching URL as the **Privacy policy URL** in each Chrome Web Store listing. The pages are
 static, public and do not depend on JavaScript.
@@ -40,17 +42,19 @@ static, public and do not depend on JavaScript.
 salesforce-extensions/
 ├── README.md
 └── docs/                       GitHub Pages root
-    ├── index.html              landing: the three extensions
+    ├── index.html              landing: the four extensions
     ├── assets/
     │   ├── site.css
     │   ├── site.js             ES/EN switch on the landing page
     │   ├── auditlens.png
     │   ├── fastsalesforce.png
-    │   └── dupelens.png
+    │   ├── dupelens.png
+    │   └── accesslens.png
     └── privacy/
         ├── auditlens.html
         ├── fastsalesforce.html
-        └── dupelens.html
+        ├── dupelens.html
+        └── accesslens.html
 ```
 
 ## Local preview
