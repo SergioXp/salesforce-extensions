@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastSalesforce — Atajos de Setup e inspector de compartición</title>
+  <meta name="description" content="FastSalesforce añade atajos de Setup al header de Lightning y un inspector para ver quién ve un registro, por qué y con qué permisos de campo.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/fastsalesforce.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>FastSalesforce</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>FastSalesforce</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Setup y compartición</span>
+          <span class="lang-en">Salesforce · Setup and sharing</span>
+        </p>
+        <h1>FastSalesforce</h1>
+        <p class="lede lang-es">Setup en un clic y un inspector que responde lo que Lightning no cuenta: quién ve un registro, por qué y con qué permisos.</p>
+        <p class="lede lang-en">Setup in one click and an inspector that answers what Lightning does not: who sees a record, why and with which permissions.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+          <a class="btn btn-secondary" href="../privacy/fastsalesforce.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">Publicada · 5.2 en revisión</span><span class="lang-en">Live · 5.2 in review</span></dd></div>
+          <div><dt>Chrome</dt><dd>123+ · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+          <div><dt><span class="lang-es">Barra</span><span class="lang-en">Bar</span></dt><dd><span class="lang-es">Configurable</span><span class="lang-en">Configurable</span></dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">Content scripts solo en Salesforce; no se pide tabs, scripting ni activeTab.</span><span class="lang-en">Content scripts only on Salesforce; no tabs, scripting or activeTab permission.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Dos herramientas en una</h2>
+        <p>La barra vive en el header de Lightning y lleva a las páginas de Setup que un administrador abre todo el día. Al lado, el inspector abre una pestaña propia con el acceso efectivo a cualquier registro.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Atajos de Setup</h3><p>Object Manager, Change Sets de salida y entrada, Metadata Types, Profiles, Permission Sets, Users, Public Groups, Territory Models, Flows y Custom Labels.</p></article>
+          <article class="detail-card"><h3>Salto por ID</h3><p>Pega un ID de 15 o 18 caracteres, o <code>Objeto/ID</code>, y abre el registro sin navegar por menús.</p></article>
+          <article class="detail-card"><h3>¿Quién tiene acceso?</h3><p>Propietario, jerarquía de roles, grupos —con anidados resueltos—, territorios, colas y equipos.</p></article>
+          <article class="detail-card"><h3>Origen del acceso</h3><p>Motivo por entrada, OWD del objeto, permisos de sistema y de objeto, View All y Modify All.</p></article>
+          <article class="detail-card"><h3>FLS y reglas</h3><p>Permisos de campo del usuario consultado, reglas de compartición y reglas de territorio que aplican.</p></article>
+          <article class="detail-card"><h3>Diagnóstico y comparación</h3><p>Por qué un usuario no ve un registro, dos usuarios lado a lado y búsqueda de otros registros del mismo objeto.</p></article>
+        </div>
+        <p style="margin-top:16px;color:var(--ink-soft);font-size:14px;">También exporta el informe en Markdown, JSON y CSV, guarda registros recientes, filtra entradas y tiene atajos <code>/</code> y <code>r</code>.</p>
+      </div>
+      <div class="lang-en">
+        <h2>Two tools in one</h2>
+        <p>The bar lives in the Lightning header and links to the Setup pages an admin opens all day. Next to it, the inspector opens its own tab with the effective access to any record.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Setup shortcuts</h3><p>Object Manager, outbound and inbound Change Sets, Metadata Types, Profiles, Permission Sets, Users, Public Groups, Territory Models, Flows and Custom Labels.</p></article>
+          <article class="detail-card"><h3>Jump by ID</h3><p>Paste a 15- or 18-character ID, or <code>Object/ID</code>, and open the record without navigating menus.</p></article>
+          <article class="detail-card"><h3>Who has access?</h3><p>Owner, role hierarchy, groups —with nested groups expanded—, territories, queues and teams.</p></article>
+          <article class="detail-card"><h3>Why they have it</h3><p>Reason per entry, object OWD, system and object permissions, View All and Modify All.</p></article>
+          <article class="detail-card"><h3>FLS and rules</h3><p>The selected user's field permissions, plus the sharing and territory rules that apply.</p></article>
+          <article class="detail-card"><h3>Diagnosis and comparison</h3><p>Why a user cannot see a record, two users side by side, and a search for other records of the same object.</p></article>
+        </div>
+        <p style="margin-top:16px;color:var(--ink-soft);font-size:14px;">It also exports the report as Markdown, JSON and CSV, keeps recent records, filters entries and supports <code>/</code> and <code>r</code> shortcuts.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="capturas">
+      <div class="lang-es"><h2>Capturas</h2><p>El informe de compartición con datos de ejemplo, en una ventana de 1280×800.</p></div>
+      <div class="lang-en"><h2>Screenshots</h2><p>The sharing report with sample data, in a 1280×800 window.</p></div>
+      <div class="shot-grid">
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/fastsalesforce/01-sharing-acceso.png" target="_blank" rel="noopener"><img src="../assets/screenshots/fastsalesforce/01-sharing-acceso.png" width="1280" height="800" alt="FastSalesforce: resumen de acceso a un registro"></a>
+          <figcaption><strong><span class="lang-es">Acceso al registro</span><span class="lang-en">Record access</span></strong><span class="lang-es">OWD, propietario, acceso efectivo y las primeras razones.</span><span class="lang-en">OWD, owner, effective access and the first reasons.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/fastsalesforce/02-origen-y-entradas.png" target="_blank" rel="noopener"><img src="../assets/screenshots/fastsalesforce/02-origen-y-entradas.png" width="1280" height="800" loading="lazy" alt="FastSalesforce: origen del acceso y entradas"></a>
+          <figcaption><strong><span class="lang-es">Origen y entradas</span><span class="lang-en">Source and entries</span></strong><span class="lang-es">Por qué tiene acceso, con usuario, grupo, rol y territorio.</span><span class="lang-en">Why they have access, by user, group, role and territory.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/fastsalesforce/03-audiencia.png" target="_blank" rel="noopener"><img src="../assets/screenshots/fastsalesforce/03-audiencia.png" width="1280" height="800" loading="lazy" alt="FastSalesforce: quién tiene acceso"></a>
+          <figcaption><strong><span class="lang-es">¿Quién tiene acceso?</span><span class="lang-en">Who has access?</span></strong><span class="lang-es">Usuarios afectados, perfiles y el origen de cada uno.</span><span class="lang-en">Affected users, profiles and each one's source.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/fastsalesforce/04-permisos-campo.png" target="_blank" rel="noopener"><img src="../assets/screenshots/fastsalesforce/04-permisos-campo.png" width="1280" height="800" loading="lazy" alt="FastSalesforce: permisos de campo y reglas"></a>
+          <figcaption><strong><span class="lang-es">Campos y reglas</span><span class="lang-en">Fields and rules</span></strong><span class="lang-es">FLS del usuario y reglas de compartición que explican el acceso.</span><span class="lang-en">User FLS and sharing rules explaining access.</span></figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/fastsalesforce/05-tema-oscuro.png" target="_blank" rel="noopener"><img src="../assets/screenshots/fastsalesforce/05-tema-oscuro.png" width="1280" height="800" loading="lazy" alt="FastSalesforce: tema oscuro"></a>
+          <figcaption><strong><span class="lang-es">Tema oscuro</span><span class="lang-en">Dark theme</span></strong><span class="lang-es">La vista principal con la paleta oscura.</span><span class="lang-en">The main view with the dark palette.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <p>Los content scripts añaden la barra al header de Lightning. El inspector usa la sesión abierta para consultar la API REST y Tooling de esa misma org: describe, OWD, roles, grupos, territorios, reglas y permisos. Todo se calcula en la pestaña; no hay backend ni OAuth y no se escribe nada en Salesforce.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <p>Content scripts add the bar to the Lightning header. The inspector uses the open session to query that org's REST and Tooling APIs: describe, OWD, roles, groups, territories, rules and permissions. Everything is computed in the tab; there is no backend or OAuth and nothing is written to Salesforce.</p>
+      </div>
+    </section>
+
+    <section class="detail-callout">
+      <div class="lang-es"><h2>Privacidad y límites</h2><p>Necesita API Enabled y ver el registro. Los grupos anidados se resuelven para el informe; las reglas de compartición y territorios se leen, no se modifican.</p></div>
+      <div class="lang-en"><h2>Privacy and limits</h2><p>Requires API Enabled and permission to view the record. Nested groups are expanded for the report; sharing and territory rules are read, never modified.</p></div>
+      <div class="detail-actions">
+        <a class="btn btn-secondary" href="../privacy/fastsalesforce.html"><span class="lang-es">Leer la política</span><span class="lang-en">Read the policy</span></a>
+        <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

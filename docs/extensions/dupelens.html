@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DupeLens — Duplicados que ya existen en Salesforce</title>
+  <meta name="description" content="DupeLens encuentra los registros duplicados que ya existen en cualquier objeto y campo de Salesforce, los agrupa y los exporta. Solo lectura, sin backend.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/dupelens.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>DupeLens</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>DupeLens</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Duplicados</span>
+          <span class="lang-en">Salesforce · Duplicates</span>
+        </p>
+        <h1>DupeLens</h1>
+        <p class="lede lang-es">Los duplicados que ya están en tu org, agrupados y a la vista. Sin fusionar, sin borrar y sin escribir nada.</p>
+        <p class="lede lang-en">The duplicates already in your org, grouped and in plain sight. No merging, no deleting, no writing.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+          <a class="btn btn-secondary" href="../privacy/dupelens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">Publicada · 1.0.1</span><span class="lang-en">Live · 1.0.1</span></dd></div>
+          <div><dt>Chrome</dt><dd>123+ · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+          <div><dt><span class="lang-es">Objetos</span><span class="lang-en">Objects</span></dt><dd><span class="lang-es">Estándar y custom</span><span class="lang-en">Standard and custom</span></dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">Solo campos agrupables: texto, email, teléfono o URL.</span><span class="lang-en">Groupable fields only: text, email, phone or URL.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>El hueco que tapa</h2>
+        <p>Las <em>duplicate rules</em> de Salesforce actúan al guardar, y los Duplicate Jobs solo existen en Performance y Unlimited. Para los registros que ya están duplicados —en cualquier objeto, incluidos los custom— no hay una vista nativa. DupeLens consulta y enseña esos grupos.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Objeto y campo</h3><p>Texto, email, teléfono o URL; estándar o custom. Solo los campos que Salesforce marca como agrupables.</p></article>
+          <article class="detail-card"><h3>Variantes en el mismo grupo</h3><p>Mayúsculas, espacios, <code>+34</code>, <code>www</code> o rutas: normaliza para que no se escapen duplicados de formato.</p></article>
+          <article class="detail-card"><h3>Grupos revisables</h3><p>Valor canónico, total del grupo, variantes, propietario, fechas y enlace directo al registro en Lightning.</p></article>
+          <article class="detail-card"><h3>Filtros útiles</h3><p>Omite NULL y vacíos, excluye valores concretos con <code>!=</code> y busca por valor, nombre o propietario.</p></article>
+          <article class="detail-card"><h3>Exportación</h3><p>CSV con BOM para Excel y resumen Markdown. Respeta los filtros y el orden que tengas en pantalla.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Auto, claro u oscuro; interfaz completa en español e inglés.</p></article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>The gap it fills</h2>
+        <p>Salesforce duplicate rules only fire on save, and Duplicate Jobs exist only in Performance and Unlimited. For records that are already duplicated —in any object, including custom ones— there is no native view. DupeLens queries and shows those groups.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Object and field</h3><p>Text, email, phone or URL; standard or custom. Only fields Salesforce marks as groupable.</p></article>
+          <article class="detail-card"><h3>Variants in one group</h3><p>Case, spaces, <code>+34</code>, <code>www</code> or paths: normalized so format duplicates do not slip through.</p></article>
+          <article class="detail-card"><h3>Reviewable groups</h3><p>Canonical value, group size, variants, owner, dates and a direct link to the Lightning record.</p></article>
+          <article class="detail-card"><h3>Useful filters</h3><p>Skips NULL and empty values, excludes specific values with <code>!=</code>, and searches by value, name or owner.</p></article>
+          <article class="detail-card"><h3>Export</h3><p>Excel-ready CSV and a Markdown summary. Respects the filters and order currently on screen.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark; full Spanish and English interface.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="capturas">
+      <div class="lang-es"><h2>Capturas</h2><p>La demo de DupeLens con datos ficticios: sin nombres, correos ni IDs de clientes.</p></div>
+      <div class="lang-en"><h2>Screenshots</h2><p>The DupeLens demo with fictional data: no customer names, emails or IDs.</p></div>
+      <div class="shot-grid">
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/dupelens/01-inicio.png" target="_blank" rel="noopener"><img src="../assets/screenshots/dupelens/01-inicio.png" width="1280" height="800" alt="DupeLens: pantalla inicial con filtros"></a>
+          <figcaption><strong><span class="lang-es">Pantalla inicial</span><span class="lang-en">Starting screen</span></strong><span class="lang-es">Objeto, campo, filtros y opciones antes de buscar duplicados.</span><span class="lang-en">Object, field, filters and options before scanning for duplicates.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/dupelens/02-duplicados-cuenta.png" target="_blank" rel="noopener"><img src="../assets/screenshots/dupelens/02-duplicados-cuenta.png" width="1280" height="800" loading="lazy" alt="DupeLens: duplicados de Account.Name"></a>
+          <figcaption><strong><span class="lang-es">Duplicados de cuenta</span><span class="lang-en">Account duplicates</span></strong><span class="lang-es">Grupos por Account.Name, con propietario y enlace al registro.</span><span class="lang-en">Groups by Account.Name, with owner and record link.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/dupelens/03-detalle-grupo.png" target="_blank" rel="noopener"><img src="../assets/screenshots/dupelens/03-detalle-grupo.png" width="1280" height="800" loading="lazy" alt="DupeLens: detalle de un grupo de duplicados"></a>
+          <figcaption><strong><span class="lang-es">Detalle del grupo</span><span class="lang-en">Group detail</span></strong><span class="lang-es">Variantes, registros, fechas y propietario en un solo sitio.</span><span class="lang-en">Variants, records, dates and owner in one place.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/dupelens/04-duplicados-email.png" target="_blank" rel="noopener"><img src="../assets/screenshots/dupelens/04-duplicados-email.png" width="1280" height="800" loading="lazy" alt="DupeLens: duplicados por email"></a>
+          <figcaption><strong><span class="lang-es">Duplicados por email</span><span class="lang-en">Email duplicates</span></strong><span class="lang-es">Emails en mayúsculas y minúsculas agrupados como el mismo valor.</span><span class="lang-en">Upper- and lowercase emails grouped as the same value.</span></figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/dupelens/05-tema-oscuro.png" target="_blank" rel="noopener"><img src="../assets/screenshots/dupelens/05-tema-oscuro.png" width="1280" height="800" loading="lazy" alt="DupeLens: tema oscuro"></a>
+          <figcaption><strong><span class="lang-es">Tema oscuro</span><span class="lang-en">Dark theme</span></strong><span class="lang-es">La misma información con la paleta oscura.</span><span class="lang-en">The same information with the dark palette.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <p>Una consulta agrupa por el campo elegido y pide solo los valores con más de un registro. Después trae los registros de los grupos mayores en lotes, los normaliza en el navegador y los pinta. Solo hace <code>GET</code> y <code>query</code>: no fusiona, no borra y no modifica nada.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <p>One query groups by the chosen field and asks only for values with more than one record. It then fetches the records for the largest groups in batches, normalizes them in the browser and renders them. It only uses <code>GET</code> and <code>query</code>: no merging, deleting or modification.</p>
+      </div>
+    </section>
+
+    <section class="detail-callout">
+      <div class="lang-es"><h2>Privacidad y límites</h2><p>No hay backend, OAuth ni analítica; la sesión se usa en memoria y los registros no se guardan. Los Duplicate Jobs nativos siguen siendo la vía de Salesforce para trabajos masivos; DupeLens es para revisar lo que ya existe.</p></div>
+      <div class="lang-en"><h2>Privacy and limits</h2><p>No backend, OAuth or analytics; the session is used in memory and records are not stored. Native Duplicate Jobs remain Salesforce's route for bulk jobs; DupeLens is for reviewing what already exists.</p></div>
+      <div class="detail-actions">
+        <a class="btn btn-secondary" href="../privacy/dupelens.html"><span class="lang-es">Leer la política</span><span class="lang-en">Read the policy</span></a>
+        <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

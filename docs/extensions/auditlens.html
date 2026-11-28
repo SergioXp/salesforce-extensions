@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuditLens — Salesforce Setup Audit Trail, legible</title>
+  <meta name="description" content="AuditLens convierte el Setup Audit Trail de Salesforce en una línea de tiempo filtrable, con diffs, ficha de usuario, alertas y exportación. Solo lectura, sin backend.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/auditlens.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>AuditLens</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>AuditLens</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Setup Audit Trail</span>
+          <span class="lang-en">Salesforce · Setup Audit Trail</span>
+        </p>
+        <h1>AuditLens</h1>
+        <p class="lede lang-es">El Setup Audit Trail de Salesforce, por fin legible: una línea de tiempo con filtros, diffs y la actividad de cada persona.</p>
+        <p class="lede lang-en">The Salesforce Setup Audit Trail, finally readable: a timeline with filters, diffs and each person's activity.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+          <a class="btn btn-secondary" href="../privacy/auditlens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">Publicada · 1.3.2</span><span class="lang-en">Live · 1.3.2</span></dd></div>
+          <div><dt>Chrome</dt><dd>123+ · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+          <div><dt><span class="lang-es">Backend</span><span class="lang-en">Backend</span></dt><dd><span class="lang-es">Ninguno</span><span class="lang-en">None</span></dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">Necesita una org con API Enabled y View Setup and Configuration.</span><span class="lang-en">Requires an org with API Enabled and View Setup and Configuration.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Qué resuelve</h2>
+        <p>Salesforce guarda 180 días de cambios de configuración, pero su pantalla nativa los enseña de 20 en 20, sin búsqueda y sin una vista por persona. AuditLens lee esa misma información con la sesión que ya tienes abierta y la convierte en algo que se puede revisar.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Todo el rango, de una vez</h3><p>24 horas, 7, 30, 90 o 180 días, o fechas a medida, con paginación hasta 20.000 entradas.</p></article>
+          <article class="detail-card"><h3>Diferencias legibles</h3><p>Cuando la API trae valor anterior y nuevo, muestra el antes tachado en rojo y el después en verde.</p></article>
+          <article class="detail-card"><h3>Filtros que sirven</h3><p>Texto libre, sección de Setup, usuario, tipo de cambio, «solo sensibles» y «sin paquetes».</p></article>
+          <article class="detail-card"><h3>Ficha de usuario</h3><p>Actividad completa de una persona: creado, modificado, eliminado, accesos, secciones y cambios sensibles.</p></article>
+          <article class="detail-card"><h3>Sus registros</h3><p>Consulta los objetos que elijas y enseña qué registros de negocio creó o modificó esa persona, con enlace directo.</p></article>
+          <article class="detail-card"><h3>Avisos y exportación</h3><p>Contador opcional cada 15 minutos, 30 minutos, 1 hora o 6 horas; CSV para Excel y resumen Markdown.</p></article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>What it solves</h2>
+        <p>Salesforce keeps 180 days of Setup changes, but its native page shows them 20 at a time, with no search and no per-person view. AuditLens reads that same data with the session you already have open and turns it into something you can review.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>The whole range at once</h3><p>24 hours, 7, 30, 90 or 180 days, or custom dates, paging up to 20,000 entries.</p></article>
+          <article class="detail-card"><h3>Readable diffs</h3><p>When the API returns old and new values, it shows the before struck in red and the after in green.</p></article>
+          <article class="detail-card"><h3>Filters that work</h3><p>Free text, Setup section, user, change type, “sensitive only” and “no packages”.</p></article>
+          <article class="detail-card"><h3>User card</h3><p>One person's full activity: created, changed, deleted, access, sections and sensitive changes.</p></article>
+          <article class="detail-card"><h3>Their records</h3><p>Queries the objects you choose and shows which business records that person created or modified, with a direct link.</p></article>
+          <article class="detail-card"><h3>Alerts and export</h3><p>Optional badge every 15 minutes, 30 minutes, 1 hour or 6 hours; Excel-ready CSV and Markdown summary.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="capturas">
+      <div class="lang-es"><h2>Capturas</h2><p>La interfaz real con una org ficticia y datos inventados. Ninguna captura contiene datos de clientes.</p></div>
+      <div class="lang-en"><h2>Screenshots</h2><p>The real interface with a fictional org and made-up data. No screenshot contains customer data.</p></div>
+      <div class="shot-grid">
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/auditlens/01-linea-de-tiempo.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/01-linea-de-tiempo.png" width="1280" height="800" alt="AuditLens: línea de tiempo del Setup Audit Trail"></a>
+          <figcaption><strong><span class="lang-es">Línea de tiempo</span><span class="lang-en">Timeline</span></strong><span class="lang-es">Estadísticas, días agrupados, diffs y etiquetas de riesgo.</span><span class="lang-en">Stats, grouped days, diffs and risk tags.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/auditlens/02-ficha-usuario.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/02-ficha-usuario.png" width="1280" height="800" loading="lazy" alt="AuditLens: ficha de actividad de un usuario"></a>
+          <figcaption><strong><span class="lang-es">Ficha de usuario</span><span class="lang-en">User card</span></strong><span class="lang-es">Actividad, secciones más tocadas y registros de negocio.</span><span class="lang-en">Activity, busiest sections and business records.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/auditlens/03-solo-sensibles.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/03-solo-sensibles.png" width="1280" height="800" loading="lazy" alt="AuditLens: filtro Solo sensibles"></a>
+          <figcaption><strong><span class="lang-es">Solo sensibles</span><span class="lang-en">Sensitive only</span></strong><span class="lang-es">Deja borrados, permisos, sharing, login, SSO y cambios de roles.</span><span class="lang-en">Keeps deletions, permissions, sharing, login, SSO and role changes.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/auditlens/04-detalle.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/04-detalle.png" width="1280" height="800" loading="lazy" alt="AuditLens: detalle con diff antes y después"></a>
+          <figcaption><strong><span class="lang-es">Detalle y diff</span><span class="lang-en">Detail and diff</span></strong><span class="lang-es">El cambio completo y el salto a todo lo de ese usuario.</span><span class="lang-en">The full change and a jump to everything by that user.</span></figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/auditlens/05-ayuda-oscuro.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/05-ayuda-oscuro.png" width="1280" height="800" loading="lazy" alt="AuditLens: tema oscuro y ayuda integrada"></a>
+          <figcaption><strong><span class="lang-es">Tema oscuro y ayuda</span><span class="lang-en">Dark theme and help</span></strong><span class="lang-es">La misma vista en oscuro, con la ayuda que explica filtros y etiquetas.</span><span class="lang-en">The same view in dark mode, with help explaining filters and tags.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <p>Usa la cookie <code>sid</code> de la org en la que ya tienes sesión para consultar su API REST, en modo solo lectura. No hay backend, OAuth ni cuenta: los datos se procesan en la pestaña de la extensión y no salen del equipo. No hay content scripts ni se inyecta nada en Lightning.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <p>It uses the <code>sid</code> cookie of the org you are already signed into to query its REST API, read-only. There is no backend, OAuth or account: data is processed in the extension tab and never leaves your machine. There are no content scripts and nothing is injected into Lightning.</p>
+      </div>
+    </section>
+
+    <section class="detail-callout">
+      <div class="lang-es"><h2>Privacidad y límites</h2><p>Sin analítica, publicidad ni telemetría. La retención de Salesforce es de 180 días: pedir más no devuelve más histórico. Necesita API Enabled y permiso para ver Setup.</p></div>
+      <div class="lang-en"><h2>Privacy and limits</h2><p>No analytics, advertising or telemetry. Salesforce retention is 180 days: asking for more does not return more history. Requires API Enabled and permission to view Setup.</p></div>
+      <div class="detail-actions">
+        <a class="btn btn-secondary" href="../privacy/auditlens.html"><span class="lang-es">Leer la política</span><span class="lang-en">Read the policy</span></a>
+        <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

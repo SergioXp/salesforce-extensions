@@ -669,6 +669,234 @@ h3 {
   color: var(--ink-faint);
 }
 
+/* ── Extension detail pages ──────────────────────────────────── */
+
+.detail-page {
+  padding-top: 22px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+}
+
+.breadcrumb a {
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--brand-dark);
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
+  gap: 34px;
+  align-items: start;
+  padding: 26px 0 34px;
+}
+
+.detail-hero h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 60px);
+}
+
+.detail-hero .lede {
+  margin-top: 14px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.detail-side {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.detail-side h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.detail-facts {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+
+.detail-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.detail-facts div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detail-facts dt {
+  color: var(--ink-faint);
+}
+
+.detail-facts dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+  text-align: right;
+}
+
+.detail-note {
+  margin: 14px 0 0;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.detail-section {
+  margin-top: 36px;
+}
+
+.detail-section > h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 31px);
+}
+
+.detail-section > p {
+  max-width: 780px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.detail-card {
+  padding: 17px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.detail-card h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.detail-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.shot {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.shot-wide {
+  grid-column: 1 / -1;
+}
+
+.shot a {
+  display: block;
+  background: var(--surface-soft);
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.shot figcaption {
+  padding: 12px 14px 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.shot figcaption strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.detail-callout {
+  margin-top: 38px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.detail-callout h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.detail-callout p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.detail-callout .detail-actions {
+  margin-top: 15px;
+}
+
+@media (max-width: 900px) {
+  .detail-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .detail-grid,
+  .shot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-wide {
+    grid-column: auto;
+  }
+}
+
 /* ── Language visibility on the landing page ─────────────────── */
 
 html[data-lang="es"] .lang-en,

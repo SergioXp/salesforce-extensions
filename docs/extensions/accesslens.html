@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AccessLens — Comparar el acceso de dos usuarios de Salesforce</title>
+  <meta name="description" content="AccessLens compara el acceso de dos usuarios de Salesforce, muestra el CRUD y el FLS como evidencia y genera el plan en CSV para Inspector o Apex. Solo lectura.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/accesslens.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>AccessLens</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>AccessLens</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Acceso de usuarios</span>
+          <span class="lang-en">Salesforce · User access</span>
+        </p>
+        <h1>AccessLens</h1>
+        <p class="lede lang-es">Compara el acceso de dos usuarios y genera el plan exacto para igualarlo: contenedores, CRUD, FLS y archivos para Inspector o Apex.</p>
+        <p class="lede lang-en">Compares two users' access and generates the exact plan to equalise it: containers, CRUD, FLS and files for Inspector or Apex.</p>
+        <div class="detail-actions">
+          <a class="btn btn-secondary" href="../privacy/accesslens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">En preparación · repo privado</span><span class="lang-en">In preparation · private repo</span></dd></div>
+          <div><dt>Chrome</dt><dd>123+ · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+          <div><dt><span class="lang-es">Salida</span><span class="lang-en">Output</span></dt><dd>CSV · Apex</dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">Todavía no está en la Chrome Web Store. La política pública ya está disponible.</span><span class="lang-en">Not in the Chrome Web Store yet. The public privacy policy is already available.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>El problema</h2>
+        <p>Salesforce no tiene una vista para comparar dos usuarios. Hay que abrir cada perfil, cada permission set, el rol, los grupos y los territorios, y repetirlo con la otra persona. Y el CRUD y el FLS no se asignan por usuario: se heredan de esos contenedores. AccessLens compara los contenedores y enseña los permisos resultantes como evidencia, con el origen de cada uno.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Contenedores</h3><p>Perfil, rol, permission sets, permission set groups, grupos públicos, colas y territorios. Los comunes se cancelan.</p></article>
+          <article class="detail-card"><h3>CRUD por objeto</h3><p>Ver, crear, editar, eliminar, ver todo y modificar todo, con el contenedor que concede cada permiso.</p></article>
+          <article class="detail-card"><h3>FLS por campo</h3><p>Campos legibles y editables que difieren, filtrables por objeto o por nombre de campo.</p></article>
+          <article class="detail-card"><h3>Selección segura</h3><p>Las altas vienen marcadas; las bajas y el cambio de perfil o rol, desmarcados porque quitan acceso.</p></article>
+          <article class="detail-card"><h3>Plan para Inspector</h3><p>Un CSV por objeto, con el Id de la asignación en las bajas, listo para importar de una vez.</p></article>
+          <article class="detail-card"><h3>Apex de comprobar y aplicar</h3><p>Un script que solo cuenta y otro idempotente que aplica, con los errores en el log.</p></article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>The problem</h2>
+        <p>Salesforce has no view for comparing two users. You open each profile, permission set, role, group and territory, then repeat it for the other person. And CRUD and FLS are not assigned per user: they are inherited from those containers. AccessLens compares the containers and shows the resulting permissions as evidence, with each one's source.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Containers</h3><p>Profile, role, permission sets, permission set groups, public groups, queues and territories. Common ones cancel out.</p></article>
+          <article class="detail-card"><h3>Object CRUD</h3><p>Read, create, edit, delete, view all and modify all, with the container granting each permission.</p></article>
+          <article class="detail-card"><h3>Field-level security</h3><p>Readable and editable fields that differ, filterable by object or field name.</p></article>
+          <article class="detail-card"><h3>Safe selection</h3><p>Adds are selected; removals and profile/role changes are not, because they take access away.</p></article>
+          <article class="detail-card"><h3>Inspector plan</h3><p>One CSV per object, with the assignment Id for removals, ready to import in one go.</p></article>
+          <article class="detail-card"><h3>Check and apply Apex</h3><p>One script that only counts and one idempotent script that applies, with errors in the log.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="capturas">
+      <div class="lang-es"><h2>Capturas</h2><p>La interfaz real con una org y dos usuarios ficticios. Los datos no son de ningún cliente.</p></div>
+      <div class="lang-en"><h2>Screenshots</h2><p>The real interface with a fictional org and two fictional users. The data is not from any customer.</p></div>
+      <div class="shot-grid">
+        <figure class="shot shot-wide">
+          <a href="../assets/screenshots/accesslens/01-comparacion.png" target="_blank" rel="noopener"><img src="../assets/screenshots/accesslens/01-comparacion.png" width="1280" height="800" alt="AccessLens: dos usuarios comparados"></a>
+          <figcaption><strong><span class="lang-es">La comparación</span><span class="lang-en">The comparison</span></strong><span class="lang-es">Usuarios A y B, perfil y rol, y el resumen de contenedores, objetos, campos y acciones.</span><span class="lang-en">Users A and B, profile and role, plus the summary of containers, objects, fields and actions.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/accesslens/02-contenedores.png" target="_blank" rel="noopener"><img src="../assets/screenshots/accesslens/02-contenedores.png" width="1280" height="800" loading="lazy" alt="AccessLens: contenedores con altas y bajas"></a>
+          <figcaption><strong><span class="lang-es">Contenedores</span><span class="lang-en">Containers</span></strong><span class="lang-es">Altas en verde, bajas en rojo y botones para marcar cada bloque.</span><span class="lang-en">Adds in green, removals in red, with per-block selection buttons.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/accesslens/03-objetos.png" target="_blank" rel="noopener"><img src="../assets/screenshots/accesslens/03-objetos.png" width="1280" height="800" loading="lazy" alt="AccessLens: permisos de objeto y CRUD"></a>
+          <figcaption><strong><span class="lang-es">Permisos de objeto</span><span class="lang-en">Object permissions</span></strong><span class="lang-es">CRUD y View All / Modify All con el contenedor de origen a la derecha.</span><span class="lang-en">CRUD and View All / Modify All with the source container on the right.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/accesslens/04-campos.png" target="_blank" rel="noopener"><img src="../assets/screenshots/accesslens/04-campos.png" width="1280" height="800" loading="lazy" alt="AccessLens: permisos de campo FLS"></a>
+          <figcaption><strong><span class="lang-es">Permisos de campo</span><span class="lang-en">Field permissions</span></strong><span class="lang-es">Solo los campos que difieren, con el filtro por objeto o campo.</span><span class="lang-en">Only the fields that differ, with a filter by object or field.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/accesslens/05-plan.png" target="_blank" rel="noopener"><img src="../assets/screenshots/accesslens/05-plan.png" width="1280" height="800" loading="lazy" alt="AccessLens: plan de cambio con CSV y Apex"></a>
+          <figcaption><strong><span class="lang-es">Plan de cambio</span><span class="lang-en">Change plan</span></strong><span class="lang-es">Resumen, CSV por objeto y los dos Apex, con Ver, Copiar y Descargar.</span><span class="lang-en">Summary, one CSV per object and both Apex files, with View, Copy and Download.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/screenshots/accesslens/06-vista-previa.png" target="_blank" rel="noopener"><img src="../assets/screenshots/accesslens/06-vista-previa.png" width="1280" height="800" loading="lazy" alt="AccessLens: vista previa del resumen"></a>
+          <figcaption><strong><span class="lang-es">Vista previa</span><span class="lang-en">Preview</span></strong><span class="lang-es">Cualquier archivo se abre en un diálogo antes de descargarlo.</span><span class="lang-en">Any file opens in a dialog before downloading.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <p>Lee la cookie <code>sid</code> de la org abierta y consulta usuarios, asignaciones, permission sets, PSG, grupos, territorios y permisos con la API REST. El diff y los archivos se calculan en la pestaña; la extensión no escribe nada. Los CSV los importas tú con Salesforce Inspector y los Apex los ejecutas tú en Execute Anonymous.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <p>It reads the <code>sid</code> cookie of the open org and queries users, assignments, permission sets, PSGs, groups, territories and permissions through the REST API. The diff and files are computed in the tab; the extension writes nothing. You import the CSVs with Salesforce Inspector and run the Apex yourself in Execute Anonymous.</p>
+      </div>
+    </section>
+
+    <section class="detail-callout">
+      <div class="lang-es"><h2>Privacidad y límites</h2><p>Sin backend, OAuth ni analítica. Compara CRUD y FLS, pero no permisos de sistema ni permisos personalizados; tampoco resuelve grupos anidados ni territorios inactivos. Si A no tiene rol y B sí, no hay acción para dejar a B sin rol.</p></div>
+      <div class="lang-en"><h2>Privacy and limits</h2><p>No backend, OAuth or analytics. It compares CRUD and FLS, but not system or custom permissions; it does not resolve nested groups or inactive territories either. If A has no role and B does, there is no action to clear B's role.</p></div>
+      <div class="detail-actions">
+        <a class="btn btn-secondary" href="../privacy/accesslens.html"><span class="lang-es">Leer la política</span><span class="lang-en">Read the policy</span></a>
+        <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

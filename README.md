@@ -33,6 +33,13 @@ centralized pages (Spanish and English on the same page):
 - **DupeLens:** https://sergioxp.github.io/salesforce-extensions/privacy/dupelens.html
 - **AccessLens:** https://sergioxp.github.io/salesforce-extensions/privacy/accesslens.html
 
+Each extension also has a detail page with a full explanation and screenshot gallery:
+
+- https://sergioxp.github.io/salesforce-extensions/extensions/auditlens.html
+- https://sergioxp.github.io/salesforce-extensions/extensions/fastsalesforce.html
+- https://sergioxp.github.io/salesforce-extensions/extensions/dupelens.html
+- https://sergioxp.github.io/salesforce-extensions/extensions/accesslens.html
+
 Use the matching URL as the **Privacy policy URL** in each Chrome Web Store listing. The pages are
 static, public and do not depend on JavaScript.
 
@@ -43,13 +50,19 @@ salesforce-extensions/
 ├── README.md
 └── docs/                       GitHub Pages root
     ├── index.html              landing: the four extensions
+    ├── extensions/
+    │   ├── auditlens.html      detail page + screenshot gallery
+    │   ├── fastsalesforce.html
+    │   ├── dupelens.html
+    │   └── accesslens.html
     ├── assets/
     │   ├── site.css
     │   ├── site.js             ES/EN switch on the landing page
     │   ├── auditlens.png
     │   ├── fastsalesforce.png
     │   ├── dupelens.png
-    │   └── accesslens.png
+    │   ├── accesslens.png
+    │   └── screenshots/        one folder per extension
     └── privacy/
         ├── auditlens.html
         ├── fastsalesforce.html
