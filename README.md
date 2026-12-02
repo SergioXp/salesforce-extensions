@@ -2,8 +2,8 @@
 
 Public hub for five small extensions for Salesforce: **AuditLens**, **FastSalesforce**, **DupeLens**,
 **AccessLens** and **ContainerLens**. It hosts the landing page and the centralized privacy policies used
-in the Chrome Web Store and AMO listings. Four are Chrome + Firefox tools; ContainerLens is Gecko-only
-because it relies on Firefox/Zen containers.
+in the Chrome Web Store and AMO listings. All five ship Chromium and Gecko builds; ContainerLens adds
+Firefox/Zen containers on top of the account launcher.
 
 - **Site:** https://sergioxp.github.io/salesforce-extensions/
 - **Source of the site:** [`docs/`](docs/)
@@ -20,12 +20,13 @@ because it relies on Firefox/Zen containers.
 | **FastSalesforce** | Setup shortcuts in the Lightning header plus a sharing inspector: who sees a record, why, field permissions, rules and comparison. | Published | [Listing](https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec) |
 | **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | [Listing](https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg) |
 | **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, not published yet | — |
-| **ContainerLens** | Asks which Firefox/Zen container each Salesforce tab opens in, with per-project accounts and a native login inside that container. Gecko only. | Private repo, not published yet | — |
+| **ContainerLens** | Salesforce accounts by project with one-click login; on Firefox/Zen it also asks which container each tab opens in and signs in inside it. | Private repo, not published yet · 1.2.0 | — |
 
 The four that query Salesforce are **read-only**, use the session already open in the browser, have **no
 backend, no accounts, no analytics and no telemetry**, and keep their local data in the browser.
-ContainerLens does not call the Salesforce API at all: it opens tabs in the container you pick and posts
-the login form you save, and it also keeps everything local.
+ContainerLens does not call the Salesforce API at all: it opens the account you pick, posts the login form
+you saved (inside its container on Firefox/Zen) and keeps everything local. The Chromium build has no
+containers and therefore asks for `storage`, `scripting` and the Salesforce hosts only.
 
 ## Privacy policies
 
