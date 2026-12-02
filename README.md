@@ -1,8 +1,9 @@
 # Salesforce Extensions
 
-Public hub for four small Chrome extensions for Salesforce: **AuditLens**, **FastSalesforce**,
-**DupeLens** and **AccessLens**. It hosts the landing page and the centralized privacy policies used in
-the Chrome Web Store listings.
+Public hub for five small extensions for Salesforce: **AuditLens**, **FastSalesforce**, **DupeLens**,
+**AccessLens** and **ContainerLens**. It hosts the landing page and the centralized privacy policies used
+in the Chrome Web Store and AMO listings. Four are Chrome + Firefox tools; ContainerLens is Gecko-only
+because it relies on Firefox/Zen containers.
 
 - **Site:** https://sergioxp.github.io/salesforce-extensions/
 - **Source of the site:** [`docs/`](docs/)
@@ -19,9 +20,12 @@ the Chrome Web Store listings.
 | **FastSalesforce** | Setup shortcuts in the Lightning header plus a sharing inspector: who sees a record, why, field permissions, rules and comparison. | Published | [Listing](https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec) |
 | **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | [Listing](https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg) |
 | **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, not published yet | — |
+| **ContainerLens** | Asks which Firefox/Zen container each Salesforce tab opens in, with per-project accounts and a native login inside that container. Gecko only. | Private repo, not published yet | — |
 
-All four are **read-only**, use the Salesforce session already open in the browser, have **no backend,
-no accounts, no analytics and no telemetry**, and keep their local data in the browser.
+The four that query Salesforce are **read-only**, use the session already open in the browser, have **no
+backend, no accounts, no analytics and no telemetry**, and keep their local data in the browser.
+ContainerLens does not call the Salesforce API at all: it opens tabs in the container you pick and posts
+the login form you save, and it also keeps everything local.
 
 ## Privacy policies
 
@@ -32,6 +36,7 @@ centralized pages (Spanish and English on the same page):
 - **FastSalesforce:** https://sergioxp.github.io/salesforce-extensions/privacy/fastsalesforce.html
 - **DupeLens:** https://sergioxp.github.io/salesforce-extensions/privacy/dupelens.html
 - **AccessLens:** https://sergioxp.github.io/salesforce-extensions/privacy/accesslens.html
+- **ContainerLens:** https://sergioxp.github.io/salesforce-extensions/privacy/containerlens.html
 
 Each extension also has a detail page with a full explanation and screenshot gallery:
 
@@ -39,6 +44,7 @@ Each extension also has a detail page with a full explanation and screenshot gal
 - https://sergioxp.github.io/salesforce-extensions/extensions/fastsalesforce.html
 - https://sergioxp.github.io/salesforce-extensions/extensions/dupelens.html
 - https://sergioxp.github.io/salesforce-extensions/extensions/accesslens.html
+- https://sergioxp.github.io/salesforce-extensions/extensions/containerlens.html
 
 Use the matching URL as the **Privacy policy URL** in each Chrome Web Store listing. The pages are
 static, public and do not depend on JavaScript.
@@ -54,7 +60,8 @@ salesforce-extensions/
     │   ├── auditlens.html      detail page + screenshot gallery
     │   ├── fastsalesforce.html
     │   ├── dupelens.html
-    │   └── accesslens.html
+    │   ├── accesslens.html
+    │   └── containerlens.html
     ├── assets/
     │   ├── site.css
     │   ├── site.js             ES/EN switch on the landing page
@@ -62,12 +69,14 @@ salesforce-extensions/
     │   ├── fastsalesforce.png
     │   ├── dupelens.png
     │   ├── accesslens.png
+    │   ├── containerlens.png
     │   └── screenshots/        one folder per extension
     └── privacy/
         ├── auditlens.html
         ├── fastsalesforce.html
         ├── dupelens.html
-        └── accesslens.html
+        ├── accesslens.html
+        └── containerlens.html
 ```
 
 ## Local preview

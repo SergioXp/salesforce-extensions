@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContainerLens — Una sesión de Salesforce por contenedor de Firefox</title>
+  <meta name="description" content="ContainerLens pregunta en qué contenedor de Firefox/Zen abrir cada pestaña de Salesforce, detiene la navegación antes de cargar y guarda cuentas por proyecto. Solo Gecko, sin backend y sin API de Salesforce.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/containerlens.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>ContainerLens</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>ContainerLens</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Firefox y Zen · Contenedores</span>
+          <span class="lang-en">Salesforce · Firefox and Zen · Containers</span>
+        </p>
+        <h1>ContainerLens</h1>
+        <p class="lede lang-es">Pregunta en qué contenedor abrir cada pestaña de Salesforce y detiene la navegación antes de que llegue a la red. La sesión nace dentro de ese contenedor en vez de copiarse de otro.</p>
+        <p class="lede lang-en">Asks which container a Salesforce tab should open in and stops the navigation before it reaches the network. The session is born inside that container instead of being copied from another one.</p>
+        <div class="detail-actions">
+          <a class="btn btn-secondary" href="../privacy/containerlens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">Firefox/Zen · sin publicar (repo privado)</span><span class="lang-en">Firefox/Zen · not published (private repo)</span></dd></div>
+          <div><dt>Firefox</dt><dd>140+ · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Sin API de Salesforce</span><span class="lang-en">No Salesforce API</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+          <div><dt><span class="lang-es">Interfaz</span><span class="lang-en">UI</span></dt><dd><span class="lang-es">Popup · selector · opciones</span><span class="lang-en">Popup · picker · options</span></dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">Todavía no está en AMO: para instalarlo de forma permanente hay que firmarlo. El paquete de desarrollo se carga como complemento temporal desde <code>about:debugging</code>.</span><span class="lang-en">Not on AMO yet: permanent installation needs a signed build. The development package loads as a temporary add-on from <code>about:debugging</code>.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>El problema</h2>
+        <p>ORGanizer y los marcadores abren los logins de Salesforce sin contenedor: todas las sesiones acaban en el mismo tarro de cookies y dos orgs se pisan. Mover una pestaña ya cargada a un contenedor tampoco sirve, porque el login se pierde al cambiar de tarro. La única forma de que cada sesión viva en su sitio es elegir el contenedor <em>antes</em> de que la página cargue. Eso es lo que hace ContainerLens.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Antes de la red</h3><p>La petición de una pestaña de Salesforce sin contenedor se cancela antes de salir. No hay carga en el contenedor equivocado ni sesión que deshacer.</p></article>
+          <article class="detail-card"><h3>Un contenedor por pestaña</h3><p>La pestaña se recrea con <code>cookieStoreId</code> en la misma ventana y posición. Si era la única de su ventana, se abre una ventana nueva con el contenedor.</p></article>
+          <article class="detail-card"><h3>Cuentas por proyecto</h3><p>Nombre, grupo, usuario, contraseña, instancia, contenedor y página de destino. El popup agrupa las cuentas en secciones que se contraen.</p></article>
+          <article class="detail-card"><h3>Login nativo</h3><p>Con una cuenta guardada, el formulario se envía desde la pestaña de su contenedor, igual que ORGanizer. La sesión se crea allí; no se copian cookies.</p></article>
+          <article class="detail-card"><h3>Producción y sandbox</h3><p>Cada cuenta elige <code>login.salesforce.com</code> o <code>test.salesforce.com</code>. Las de sandbox llevan su etiqueta en el popup y en el selector.</p></article>
+          <article class="detail-card"><h3>Teclado e importación</h3><p>Flechas para mover, <code>1</code>–<code>9</code> para abrir directo, <code>Enter</code> y <code>Esc</code>. Importa las cuentas de ORGanizer y guarda un registro de actividad para diagnosticar.</p></article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>The problem</h2>
+        <p>ORGanizer and bookmarks open Salesforce logins with no container: every session lands in the same cookie jar and two orgs step on each other. Moving an already loaded tab to a container does not help either, because the login is lost when the jar changes. The only way for each session to live in its own place is to choose the container <em>before</em> the page loads. That is what ContainerLens does.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Before the network</h3><p>The request of a container-less Salesforce tab is cancelled before it leaves. Nothing loads in the wrong container and there is no session to undo.</p></article>
+          <article class="detail-card"><h3>One container per tab</h3><p>The tab is recreated with <code>cookieStoreId</code> in the same window and position. If it was the only tab in its window, a new window opens with the container.</p></article>
+          <article class="detail-card"><h3>Accounts by project</h3><p>Name, group, username, password, instance, container and landing page. The popup groups accounts into collapsible sections.</p></article>
+          <article class="detail-card"><h3>Native login</h3><p>With a saved account, the form is posted from its container's tab, just like ORGanizer. The session is created there; cookies are never copied.</p></article>
+          <article class="detail-card"><h3>Production and sandbox</h3><p>Each account picks <code>login.salesforce.com</code> or <code>test.salesforce.com</code>. Sandbox accounts carry a label in the popup and the picker.</p></article>
+          <article class="detail-card"><h3>Keyboard and import</h3><p>Arrows to move, <code>1</code>–<code>9</code> to open directly, <code>Enter</code> and <code>Esc</code>. It imports ORGanizer accounts and keeps an activity log for troubleshooting.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <p>Una petición principal a un dominio de Salesforce se ve con <code>webRequest.onBeforeRequest</code> antes de que salga. Si la pestaña no tiene contenedor y la pregunta está activa, se cancela y se abre el selector con el trabajo pendiente en su propia URL, así que sigue funcionando aunque el background se suspenda. Al elegir, la pestaña se crea dentro del contenedor y la original se cierra; <strong>Sin contenedor</strong> reutiliza la pestaña y no vuelve a preguntar en ella.</p>
+        <p>Con una cuenta, el destino es el host de su instancia y un formulario oculto envía <code>un</code> y <code>pw</code> desde esa misma pestaña. Los POST a Salesforce no se interceptan para que el login no se cancele a sí mismo.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <p>A main-frame request to a Salesforce domain is seen with <code>webRequest.onBeforeRequest</code> before it leaves. If the tab has no container and the prompt is on, it is cancelled and the picker opens with the pending work in its own URL, so it keeps working even if the background page is suspended. On selection the tab is created inside the container and the original closes; <strong>No container</strong> reuses the tab and stops asking in it.</p>
+        <p>With an account, the target is its instance's host and a hidden form posts <code>un</code> and <code>pw</code> from that same tab. POSTs to Salesforce are not intercepted so the login does not cancel itself.</p>
+      </div>
+    </section>
+
+    <section class="detail-callout">
+      <div class="lang-es"><h2>Privacidad y límites</h2><p>Sin backend, sin analítica y sin llamadas a la API de Salesforce. El permiso <code>cookies</code> no se usa para leer cookies: Firefox lo exige para crear una pestaña dentro de un contenedor. Las contraseñas se guardan sin cifrar en el perfil del navegador, como las suyas. El segundo factor se completa a mano, las sesiones ya abiertas no se migran y ORGanizer abre su OAuth fuera del contenedor. Solo Gecko: los contenedores no existen en Chromium.</p></div>
+      <div class="lang-en"><h2>Privacy and limits</h2><p>No backend, no analytics and no calls to the Salesforce API. The <code>cookies</code> permission is not used to read cookies: Firefox requires it to create a tab inside a container. Passwords are stored unencrypted in the browser profile, like the browser's own. The second factor is completed by hand, already-open sessions are not migrated, and ORGanizer opens its OAuth outside the container. Gecko only: containers do not exist in Chromium.</p></div>
+      <div class="detail-actions">
+        <a class="btn btn-secondary" href="../privacy/containerlens.html"><span class="lang-es">Leer la política</span><span class="lang-en">Read the policy</span></a>
+        <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

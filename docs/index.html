@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Salesforce Extensions — AuditLens, FastSalesforce, DupeLens y AccessLens</title>
-  <meta name="description" content="Extensiones de Chrome para Salesforce: Setup Audit Trail, atajos de Setup, inspector de compartición, búsqueda de duplicados y comparación de accesos. Sin backend, sin cuentas y solo lectura.">
+  <title>Salesforce Extensions — AuditLens, FastSalesforce, DupeLens, AccessLens y ContainerLens</title>
+  <meta name="description" content="Extensiones para Salesforce: Setup Audit Trail, atajos de Setup, inspector de compartición, búsqueda de duplicados, comparación de accesos y una sesión por contenedor de Firefox/Zen. Sin backend y sin telemetría.">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" href="assets/auditlens.png" type="image/png">
   <script src="assets/site.js" defer></script>
@@ -41,8 +41,8 @@
       <section class="hero" aria-labelledby="hero-title">
         <p class="eyebrow">
           <span class="dot" aria-hidden="true"></span>
-          <span class="lang-es">4 extensiones · Salesforce · solo lectura</span>
-          <span class="lang-en">4 extensions · Salesforce · read-only</span>
+          <span class="lang-es">5 extensiones · Salesforce · sin backend</span>
+          <span class="lang-en">5 extensions · Salesforce · no backend</span>
         </p>
 
         <h1 id="hero-title">
@@ -52,12 +52,13 @@
 
         <p class="lede lang-es">
           Herramientas pequeñas, de un solo propósito, para ver lo que Salesforce esconde en pantallas
-          lentas o repartidas. Usan la sesión que ya tienes abierta: sin backend, sin cuentas y sin
-          telemetría.
+          lentas o repartidas y para que cada sesión viva en su contenedor. Sin backend, sin cuentas en la
+          nube y sin telemetría.
         </p>
         <p class="lede lang-en">
-          Small, single-purpose tools for seeing what Salesforce hides across slow or scattered screens.
-          They use the session you already have open: no backend, no accounts and no telemetry.
+          Small, single-purpose tools for seeing what Salesforce hides across slow or scattered screens,
+          and for keeping every session in its own container. No backend, no cloud accounts and no
+          telemetry.
         </p>
 
         <div class="hero-actions">
@@ -74,7 +75,7 @@
         <ul class="facts">
           <li><span class="lang-es">0 servidores propios</span><span class="lang-en">0 servers of our own</span></li>
           <li><span class="lang-es">0 cuentas</span><span class="lang-en">0 accounts</span></li>
-          <li><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></li>
+          <li><span class="lang-es">Sin telemetría</span><span class="lang-en">No telemetry</span></li>
           <li><span class="lang-es">ES / EN</span><span class="lang-en">EN / ES</span></li>
         </ul>
       </section>
@@ -255,24 +256,65 @@
               </a>
             </div>
           </article>
+
+          <article class="card" id="containerlens">
+            <div class="card-top">
+              <img class="card-icon" src="assets/containerlens.png" width="52" height="52" alt="ContainerLens">
+              <span class="status status-private">
+                <span class="lang-es">Sin publicar · 1.1.0</span>
+                <span class="lang-en">Not published · 1.1.0</span>
+              </span>
+            </div>
+
+            <div class="lang-es">
+              <h3>ContainerLens</h3>
+              <p class="tagline">Una sesión de Salesforce por contenedor.</p>
+              <ul class="feature-list">
+                <li>Pregunta el contenedor antes de cargar y abre ahí la pestaña.</li>
+                <li>Cuentas por proyecto con producción o sandbox, en grupos que se contraen.</li>
+                <li>Login nativo desde la pestaña del contenedor: sin copiar cookies.</li>
+                <li>Solo Gecko: selector con teclado, importación de ORGanizer y actividad.</li>
+              </ul>
+            </div>
+            <div class="lang-en">
+              <h3>ContainerLens</h3>
+              <p class="tagline">One Salesforce session per container.</p>
+              <ul class="feature-list">
+                <li>Asks for the container before loading and opens the tab there.</li>
+                <li>Accounts by project with production or sandbox, in collapsible groups.</li>
+                <li>Native login from the container's tab: no cookie copying.</li>
+                <li>Gecko only: keyboard picker, ORGanizer import and activity log.</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="extensions/containerlens.html">
+                <span class="lang-es">Ver detalles</span><span class="lang-en">Learn more</span>
+              </a>
+              <a class="btn btn-secondary" href="privacy/containerlens.html">
+                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="privacy-band" id="privacidad" aria-labelledby="privacy-title">
         <h2 id="privacy-title"><span class="lang-es">Privacidad, en un solo sitio</span><span class="lang-en">Privacy, in one place</span></h2>
         <p class="lang-es">
-          Las cuatro políticas están centralizadas aquí para que la Chrome Web Store tenga una URL pública y
-          estable. Cada extensión tiene la suya, en español e inglés, con su fecha de revisión.
+          Las cinco políticas están centralizadas aquí para que la Chrome Web Store y AMO tengan una URL
+          pública y estable. Cada extensión tiene la suya, en español e inglés, con su fecha de revisión.
         </p>
         <p class="lang-en">
-          All four policies live here so the Chrome Web Store has one stable, public URL. Each extension
-          has its own page, in Spanish and English, with its review date.
+          All five policies live here so the Chrome Web Store and AMO have one stable, public URL. Each
+          extension has its own page, in Spanish and English, with its review date.
         </p>
         <div class="privacy-links">
           <a href="privacy/auditlens.html">AuditLens · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a href="privacy/fastsalesforce.html">FastSalesforce · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a href="privacy/dupelens.html">DupeLens · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a href="privacy/accesslens.html">AccessLens · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a href="privacy/containerlens.html">ContainerLens · <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
         </div>
       </section>
     </div>
