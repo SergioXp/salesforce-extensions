@@ -55,7 +55,7 @@ static, public and do not depend on JavaScript.
 salesforce-extensions/
 ├── README.md
 └── docs/                       GitHub Pages root
-    ├── index.html              landing: the four extensions
+    ├── index.html              landing: the five extensions
     ├── extensions/
     │   ├── auditlens.html      detail page + screenshot gallery
     │   ├── fastsalesforce.html
