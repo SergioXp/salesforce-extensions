@@ -35,7 +35,7 @@
     <div class="policy-shell">
       <div class="policy-head">
         <h1>ContainerLens · Privacy</h1>
-        <p>Política de privacidad / Privacy policy · ContainerLens 1.3.0</p>
+        <p>Política de privacidad / Privacy policy · ContainerLens 1.5.2</p>
         <div class="jump-links" aria-label="Idioma / Language">
           <a href="#es">Leer en español</a>
           <a href="#en">Read in English</a>
@@ -45,7 +45,7 @@
       <article class="policy">
         <section class="policy-lang" id="es" lang="es">
           <h2>Política de privacidad de ContainerLens</h2>
-          <p class="policy-meta"><span><strong>Última actualización:</strong> 3 de diciembre de 2026</span><span><strong>Versión:</strong> 1.3.0</span></p>
+          <p class="policy-meta"><span><strong>Última actualización:</strong> 3 de diciembre de 2026</span><span><strong>Versión:</strong> 1.5.2</span></p>
 
           <p>ContainerLens guarda cuentas de Salesforce y las abre con un clic. En Firefox y Zen, además, pregunta en qué <strong>contenedor</strong> del navegador abrir cada pestaña de Salesforce. En Chromium no hay contenedores: el mismo código funciona como lanzador de cuentas. Esta política explica qué hace con los datos en ambos builds.</p>
 
@@ -56,11 +56,12 @@
           <ul>
             <li>Si la extensión debe preguntar al abrir una pestaña de Salesforce.</li>
             <li>El <code>cookieStoreId</code> del contenedor que hayas marcado como predeterminado.</li>
-            <li>Las <strong>cuentas</strong> que crees en Opciones: nombre, grupo, instancia (producción o sandbox), usuario, <strong>contraseña</strong>, contenedor y página de destino. La contraseña se guarda <strong>sin cifrar</strong>, como las contraseñas guardadas del propio navegador; cualquiera con acceso a tu perfil puede leerla. Se usa solo para enviar el formulario de login a Salesforce desde la pestaña de esa cuenta (en Gecko, dentro de su contenedor). En el build de Chromium no hay contenedor: ese campo no existe. Si no creas cuentas, este apartado no existe.</li>
+            <li>Las <strong>cuentas</strong> que crees en Opciones: nombre, grupo, instancia (producción o sandbox), usuario, <strong>contraseña</strong>, contenedor, página de destino, email y modo de entrada (usuario o email) si los rellenas, y una descripción si la escribes. También el <strong>dominio de la org</strong> (por ejemplo <code>acme.my.salesforce.com</code>), que se aprende de la primera pestaña que entra en esa org para poder reutilizar la sesión del contenedor sin volver a pasar por el login. La contraseña se guarda <strong>sin cifrar</strong>, como las contraseñas guardadas del propio navegador; cualquiera con acceso a tu perfil puede leerla. Se usa solo para enviar el formulario de login a Salesforce desde la pestaña de esa cuenta (en Gecko, dentro de su contenedor). En el build de Chromium no hay contenedor: ese campo no existe. Si no creas cuentas, este apartado no existe.</li>
             <li>El <strong>estado de los grupos contraídos</strong> del panel, para recordar qué secciones dejaste cerradas.</li>
             <li>El <strong>tema</strong> elegido (automático, claro u oscuro), en el <code>localStorage</code> de la extensión.</li>
-            <li>El <strong>registro de actividad</strong>: los últimos 80 eventos (URL interceptada, contenedor o cuenta elegida, pestaña creada, envío del login, respuesta HTTP y dos estados de la página con el número de caracteres visibles, nodos, recursos y scripts sin cargar). No guarda el texto ni el contenido de la página, ni el usuario ni la contraseña. Puedes vaciarlo desde Opciones en cualquier momento.</li>
+            <li>El <strong>registro de actividad</strong>: las sesiones de los últimos 10 días (hora, cuenta, usuario, org, página de entrada y contenedor) y, para diagnosticar, los últimos 80 eventos técnicos (URL interceptada, contenedor o cuenta elegida, pestaña creada, envío del login, respuesta HTTP y dos estados de la página con el número de caracteres visibles, nodos, recursos y scripts sin cargar). No guarda el texto ni el contenido de la página ni la contraseña. Puedes vaciarlo desde Opciones en cualquier momento.</li>
           </ul>
+          <p>También guarda los <strong>grupos</strong> con su orden, los sitios rápidos y los grupos plegados del selector. El idioma que elijas con el botón <strong>ES/EN</strong> vive en el <code>localStorage</code> de la extensión, para que los textos salgan ya traducidos al abrir el panel.</p>
           <p>Todo vive en <code>storage.local</code> del navegador y se borra al desinstalar la extensión. No se sincroniza.</p>
 
           <h3>A qué se accede</h3>
@@ -94,7 +95,7 @@
 
         <section class="policy-lang" id="en" lang="en">
           <h2>ContainerLens Privacy Policy</h2>
-          <p class="policy-meta"><span><strong>Last updated:</strong> December 3, 2026</span><span><strong>Version:</strong> 1.3.0</span></p>
+          <p class="policy-meta"><span><strong>Last updated:</strong> December 3, 2026</span><span><strong>Version:</strong> 1.5.2</span></p>
 
           <p>ContainerLens keeps Salesforce accounts and opens them with one click. On Firefox and Zen it also asks which browser <strong>container</strong> a Salesforce tab should open in. Chromium has no containers: the same code works there as an account launcher. This policy explains what it does with data in both builds.</p>
 
@@ -105,11 +106,12 @@
           <ul>
             <li>Whether the extension should ask when a Salesforce tab opens.</li>
             <li>The <code>cookieStoreId</code> of the container you marked as default.</li>
-            <li>The <strong>accounts</strong> you create in Options: name, group, instance (production or sandbox), username, <strong>password</strong>, container and landing page. The password is stored <strong>unencrypted</strong>, like the browser's own saved passwords; anyone with access to your profile can read it. It is used only to post the login form to Salesforce from that account's tab (on Gecko, inside its container). The Chromium build has no container: that field does not exist. If you create no accounts, this section does not exist.</li>
+            <li>The <strong>accounts</strong> you create in Options: name, group, instance (production or sandbox), username, <strong>password</strong>, container, landing page, email and sign-in mode (username or email) if you fill them in, and a description if you write one. Also the <strong>org domain</strong> (for example <code>acme.my.salesforce.com</code>), learned from the first tab that enters that org so the container session can be reused without going through the login again. The password is stored <strong>unencrypted</strong>, like the browser's own saved passwords; anyone with access to your profile can read it. It is used only to post the login form to Salesforce from that account's tab (on Gecko, inside its container). The Chromium build has no container: that field does not exist. If you create no accounts, this section does not exist.</li>
             <li>The <strong>collapsed-group state</strong> of the popup, to remember which sections you closed.</li>
             <li>The <strong>chosen theme</strong> (automatic, light or dark), in the extension's <code>localStorage</code>.</li>
-            <li>The <strong>activity log</strong>: the last 80 events (intercepted URL, chosen container or account, created tab, login posted, HTTP response and two page states with counts of visible characters, nodes, resources and scripts that did not load). It stores neither the page text nor its content, nor the username or password. You can clear it from Options at any time.</li>
+            <li>The <strong>activity log</strong>: the last 10 days of sessions (time, account, user, org, entry page and container) and, for troubleshooting, the last 80 technical events (intercepted URL, chosen container or account, created tab, login posted, HTTP response and two page states with counts of visible characters, nodes, resources and scripts that did not load). It stores neither the page text nor its content nor the password. You can clear it from Options at any time.</li>
           </ul>
+          <p>It also keeps the <strong>groups</strong> with their order, the quick sites and the collapsed picker groups. The language you pick with the <strong>ES/EN</strong> button is stored in the extension's <code>localStorage</code> so the texts are already translated when the panel opens.</p>
           <p>All of it lives in the browser's <code>storage.local</code> and is removed when you uninstall the extension. It is never synced.</p>
 
           <h3>What is accessed</h3>
@@ -147,7 +149,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
-      <p>ContainerLens · <span lang="es">repositorio privado · 1.3.0 sin publicar en Chrome</span><span lang="en">private repository · 1.3.0 not published on Chrome</span></p>
+      <p>ContainerLens · <span lang="es">repositorio privado · 1.5.2 sin publicar en Chrome</span><span lang="en">private repository · 1.5.2 not published on Chrome</span></p>
     </div>
   </footer>
 </body>

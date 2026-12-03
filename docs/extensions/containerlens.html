@@ -56,14 +56,14 @@
       <aside class="detail-side">
         <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
         <dl class="detail-facts">
-          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">AMO · 1.2.0 en revisión · 1.3.0 lista · Chrome sin publicar</span><span class="lang-en">AMO · 1.2.0 in review · 1.3.0 ready · Chrome not published</span></dd></div>
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">AMO · 1.2.0 aprobada · 1.5.2 lista · Chrome sin publicar</span><span class="lang-en">AMO · 1.2.0 approved · 1.5.2 ready · Chrome not published</span></dd></div>
           <div><dt>Chromium</dt><dd>Chrome, Edge, Brave 123+ · MV3</dd></div>
           <div><dt>Firefox</dt><dd>140+ y Zen · MV3</dd></div>
           <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Sin API de Salesforce</span><span class="lang-en">No Salesforce API</span></dd></div>
           <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
           <div><dt><span class="lang-es">Interfaz</span><span class="lang-en">UI</span></dt><dd><span class="lang-es">Popup · selector · opciones</span><span class="lang-en">Popup · picker · options</span></dd></div>
         </dl>
-        <p class="detail-note"><span class="lang-es">La ficha de Firefox (AMO) está enviada y en revisión con la 1.2.0, y la 1.3.0 está empaquetada y lista para subir: añade orden por arrastre, sitios rápidos por org y la apertura en web, Setup o ambas. El build de Chromium espera un hueco en la Chrome Web Store, donde la cuenta está en el tope de tres. Mientras tanto, el paquete de Gecko se carga como complemento temporal desde <code>about:debugging</code> y la carpeta <code>dist/chromium/</code> desde <code>chrome://extensions</code>.</span><span class="lang-en">The Firefox (AMO) listing is submitted and in review with 1.2.0, and 1.3.0 is packaged and ready to upload: it adds drag ordering, per-org quick sites and opening in the app, Setup or both. The Chromium build is waiting for a slot in the Chrome Web Store, where the account is at its three-extension limit. Meanwhile, the Gecko package loads as a temporary add-on from <code>about:debugging</code> and <code>dist/chromium/</code> from <code>chrome://extensions</code>.</span></p>
+        <p class="detail-note"><span class="lang-es">La ficha de Firefox (AMO) está aprobada con la 1.2.0 desde el 3 de diciembre de 2026, y la 1.5.2 está empaquetada y lista para subir: rediseña el alta de cuentas en un modal por secciones, lleva el idioma a la cabecera como en el resto de la suite, muestra con un hueco fantasma dónde caería una org al arrastrarla y convierte Actividad en un historial de sesiones (hora, usuario, org y punto de entrada). El build de Chromium espera un hueco en la Chrome Web Store, donde la cuenta está en el tope de tres. Mientras tanto, el paquete de Gecko se carga como complemento temporal desde <code>about:debugging</code> y la carpeta <code>dist/chromium/</code> desde <code>chrome://extensions</code>.</span><span class="lang-en">The Firefox (AMO) listing has been approved with 1.2.0 since 3 December 2026, and 1.5.2 is packaged and ready to upload: it redesigns the account form into a sectioned modal, moves the language switch to the header like the rest of the suite, shows a ghost slot where an org would land while dragging, and turns Activity into a session history (time, user, org and entry point). The Chromium build is waiting for a slot in the Chrome Web Store, where the account is at its three-extension limit. Meanwhile, the Gecko package loads as a temporary add-on from <code>about:debugging</code> and <code>dist/chromium/</code> from <code>chrome://extensions</code>.</span></p>
       </aside>
     </section>
 
@@ -79,6 +79,8 @@
           <article class="detail-card"><h3>Login nativo</h3><p>Con una cuenta guardada, el formulario se envía desde la pestaña de su contenedor, igual que ORGanizer. La sesión se crea allí; no se copian cookies.</p></article>
           <article class="detail-card"><h3>Producción y sandbox</h3><p>Cada cuenta elige <code>login.salesforce.com</code> o <code>test.salesforce.com</code>. Las de sandbox llevan su etiqueta en el popup y en el selector.</p></article>
           <article class="detail-card"><h3>Teclado e importación</h3><p>Flechas para mover, <code>1</code>–<code>9</code> para abrir directo, <code>Enter</code> y <code>Esc</code>. Importa las cuentas de ORGanizer y guarda un registro de actividad para diagnosticar.</p></article>
+          <article class="detail-card"><h3>Grupos con arrastre</h3><p>En Opciones, cada grupo es una sección con su lista: crea uno con el campo de arriba y arrastra una org de un grupo a otro, o dentro del suyo para cambiarle el sitio. El modal de cuenta evita salir de la página para editar.</p></article>
+          <article class="detail-card"><h3>Sin repetir el login</h3><p>Tras el primer acceso, la extensión recuerda el dominio de la org y abre ahí directamente, así que la sesión del contenedor se reutiliza. Si esa org ya está abierta, trae su pestaña al frente en vez de abrir otra y volver a pedir credenciales.</p></article>
         </div>
       </div>
       <div class="lang-en">
@@ -92,6 +94,8 @@
           <article class="detail-card"><h3>Native login</h3><p>With a saved account, the form is posted from its container's tab, just like ORGanizer. The session is created there; cookies are never copied.</p></article>
           <article class="detail-card"><h3>Production and sandbox</h3><p>Each account picks <code>login.salesforce.com</code> or <code>test.salesforce.com</code>. Sandbox accounts carry a label in the popup and the picker.</p></article>
           <article class="detail-card"><h3>Keyboard and import</h3><p>Arrows to move, <code>1</code>–<code>9</code> to open directly, <code>Enter</code> and <code>Esc</code>. It imports ORGanizer accounts and keeps an activity log for troubleshooting.</p></article>
+          <article class="detail-card"><h3>Draggable groups</h3><p>In Options every group is a section with its own list: create one with the field above and drag an org from one group to another, or inside its own to reorder it. The account modal keeps you on the page while editing.</p></article>
+          <article class="detail-card"><h3>No repeated login</h3><p>After the first sign-in the extension remembers the org's own domain and opens it directly, so the container session is reused. If that org is already open, its tab comes to the front instead of opening another and asking for credentials again.</p></article>
         </div>
       </div>
     </section>
@@ -120,22 +124,25 @@
           <li><strong>Crea tus contenedores</strong> en <strong>Ajustes → Contenedores</strong> del navegador, uno por org o por cliente, con su color. ContainerLens los lee de ahí; no inventa ninguno.</li>
           <li><strong>Abre Salesforce</strong> desde ORGanizer, un marcador o un enlace del correo. Si la pestaña no tiene contenedor, la navegación se detiene y aparece el selector.</li>
           <li><strong>Elige el contenedor</strong> con el ratón o el teclado (<code>↑</code> <code>↓</code>, <code>1</code>–<code>9</code>, <code>Enter</code>, <code>Esc</code>). La pestaña se recrea ya dentro y la original se cierra. <strong>Sin contenedor</strong> la deja como estaba y no vuelve a preguntar en ella.</li>
-          <li><strong>Guarda una cuenta</strong> en Opciones → <strong>Cuentas</strong>: nombre, grupo, instancia (producción o sandbox), usuario, contraseña, contenedor y página de destino.</li>
+          <li><strong>Guarda una cuenta</strong> en Opciones → <strong>Cuentas</strong>: el botón abre un modal con nombre, grupo, instancia (producción o sandbox), usuario, contraseña, email y modo de entrada (usuario o email), contenedor, página de destino y una descripción libre.</li>
           <li><strong>Abre la cuenta desde el popup</strong> con un clic o con <code>1</code>–<code>9</code>. El login se envía desde la pestaña de su contenedor y la sesión nace ahí.</li>
           <li><strong>Ordena tus orgs</strong>: arrastra una tarjeta dentro de su grupo y suéltala donde quieras; la que más usas se queda arriba del todo. También vale <code>Alt</code> + <code>↑</code> / <code>↓</code>. El orden se guarda solo.</li>
           <li><strong>Abre un sitio concreto</strong> con la flecha de la derecha de cada tarjeta: despliega Setup, Object Manager, Flows, Permission Sets, Users y el resto de sitios rápidos, y abre esa ruta dentro de la org y de su contenedor.</li>
           <li><strong>Elige qué se abre al pulsar la tarjeta</strong> en Opciones → Cuentas → <strong>Al abrir</strong>: web normal, solo Setup, o las dos en dos pestañas (la de Setup espera a que el login esté hecho).</li>
+          <li><strong>Agrupa las orgs</strong>: escribe un nombre en el campo de grupos y pulsa Crear. Arrastra cada org a su grupo, o dentro del grupo para ordenarla. Los grupos salen en el mismo orden en el panel y en el selector, y el grupo vacío se puede borrar.</li>
+          <li><strong>No repitas el login</strong>: tras el primer acceso la extensión recuerda el dominio de cada org y abre ahí directamente. Si esa org ya tiene una pestaña en su contenedor, la trae al frente.</li>
+          <li><strong>Cambia el idioma</strong> desde el botón <strong>ES / EN</strong> de la cabecera, como en el resto de la suite: no hay que reinstalar nada. También puedes entrar con el email si tu org lo permite, eligiendo «Email» en «Entrar con».</li>
           <li><strong>Importa de ORGanizer</strong> si vienes de ahí: Opciones → Cuentas → Importar, eligiendo el contenedor de destino. Las cuentas repetidas se actualizan, no se duplican.</li>
           <li><strong>Ajusta o apaga</strong>: en Opciones puedes marcar el contenedor predeterminado, cambiar el tema y desactivar la pregunta para volver al comportamiento normal.</li>
-          <li><strong>Si algo falla</strong>, revisa Opciones → <strong>Actividad</strong>: guarda los últimos 80 eventos y permite copiarlos o descargarlos en JSON.</li>
+          <li><strong>Revisa tus sesiones</strong> en Opciones → <strong>Actividad</strong>: cada apertura queda con la hora, la cuenta, el usuario, la org y la página de entrada, y el registro técnico de los últimos 80 eventos se despliega debajo si algo falla.</li>
         </ol>
         <h3>Opciones y ajustes</h3>
         <div class="detail-grid">
-          <article class="detail-card"><h3>Cuentas</h3><p>Alta, edición y borrado, con el contador de cuántas hay. Cada una lleva su grupo, instancia y contenedor.</p></article>
+          <article class="detail-card"><h3>Cuentas</h3><p>Alta, edición y borrado, con el contador de cuántas hay. Cada una lleva su grupo, instancia y contenedor, y su fila abre la org, el Developer Console o una ventana privada sin pasar por el panel.</p></article>
           <article class="detail-card"><h3>Opciones</h3><p>El interruptor de la pregunta y el contenedor predeterminado, que aparece primero y ya seleccionado en el selector.</p></article>
-          <article class="detail-card"><h3>Actividad</h3><p>Registro de diagnóstico de los últimos 80 eventos, con estados de la pestaña a los 3 y 9 segundos y recarga sin caché si queda en blanco.</p></article>
+          <article class="detail-card"><h3>Actividad</h3><p>Historial de sesiones de los últimos 10 días: hora, cuenta, usuario, org y punto de entrada de cada apertura, con botón para vaciarlo. Debajo, plegado, el registro técnico.</p></article>
           <article class="detail-card"><h3>Acerca de</h3><p>Qué hace, qué permisos usa, dónde se gestionan los contenedores y enlaces a la ficha, la privacidad y el soporte.</p></article>
-          <article class="detail-card"><h3>Tema e idioma</h3><p>Automático, claro u oscuro, aplicado también al popup y al selector; interfaz en español o inglés.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Automático, claro u oscuro, aplicado también al popup y al selector; el idioma se cambia con el botón ES / EN de la cabecera.</p></article>
           <article class="detail-card"><h3>Teclado y grupos</h3><p>Flechas, números y <code>Enter</code>. Las cuentas se agrupan por proyecto en secciones que se contraen y se recuerdan.</p></article>
           <article class="detail-card"><h3>Sitios rápidos</h3><p>El desplegable de cada tarjeta del panel. Edita nombre y ruta, cambia el orden o vuelve a la lista de fábrica.</p></article>
           <article class="detail-card"><h3>Al abrir</h3><p>Web normal, solo Setup o las dos en dos pestañas. Se elige por cuenta, en Opciones → Cuentas.</p></article>
@@ -177,22 +184,25 @@
           <li><strong>Create your containers</strong> in the browser's <strong>Settings → Containers</strong>, one per org or client, each with its colour. ContainerLens reads them from there; it invents none.</li>
           <li><strong>Open Salesforce</strong> from ORGanizer, a bookmark or a link in an email. If the tab has no container, navigation stops and the picker appears.</li>
           <li><strong>Pick the container</strong> with the mouse or the keyboard (<code>↑</code> <code>↓</code>, <code>1</code>–<code>9</code>, <code>Enter</code>, <code>Esc</code>). The tab is recreated inside it and the original closes. <strong>No container</strong> leaves it as it was and stops asking in that tab.</li>
-          <li><strong>Save an account</strong> in Options → <strong>Accounts</strong>: name, group, instance (production or sandbox), username, password, container and landing page.</li>
+          <li><strong>Save an account</strong> in Options → <strong>Accounts</strong>: the button opens a modal with name, group, instance (production or sandbox), username, password, email and sign-in mode (username or email), container, landing page and a free description.</li>
           <li><strong>Open the account from the popup</strong> with one click or <code>1</code>–<code>9</code>. The login is posted from its container's tab and the session is born there.</li>
           <li><strong>Order your orgs</strong>: drag a card inside its group and drop it where you want; the one you use most stays at the top. <code>Alt</code> + <code>↑</code> / <code>↓</code> works too. The order is saved by itself.</li>
           <li><strong>Open a specific site</strong> with the chevron on the right of each card: it lists Setup, Object Manager, Flows, Permission Sets, Users and the rest of the quick sites, and opens that path inside the org and its container.</li>
           <li><strong>Pick what opens on click</strong> in Options → Accounts → <strong>On open</strong>: normal web app, Setup only, or both in two tabs (the Setup one waits until the login is done).</li>
+          <li><strong>Group your orgs</strong>: type a name in the group field and press Create. Drag each org to its group, or inside the group to reorder it. Groups appear in the same order in the popup and in the picker, and an empty group can be deleted.</li>
+          <li><strong>Skip the repeated login</strong>: after the first sign-in the extension remembers each org's domain and opens it directly. If that org already has a tab in its container, it brings it to the front.</li>
+          <li><strong>Switch language</strong> with the <strong>ES / EN</strong> button in the header, like the rest of the suite: no reinstall needed. You can also sign in with your email when the org allows it, by picking “Email” under “Sign in with”.</li>
           <li><strong>Import from ORGanizer</strong> if you come from it: Options → Accounts → Import, choosing the destination container. Existing accounts are updated, not duplicated.</li>
           <li><strong>Tune or turn it off</strong>: in Options you can set the default container, change the theme and disable the prompt to go back to the normal behaviour.</li>
-          <li><strong>If something fails</strong>, check Options → <strong>Activity</strong>: it keeps the last 80 events and lets you copy or download them as JSON.</li>
+          <li><strong>Review your sessions</strong> in Options → <strong>Activity</strong>: every launch keeps its time, account, user, org and entry page, with the technical log of the last 80 events folded underneath when something fails.</li>
         </ol>
         <h3>Options and settings</h3>
         <div class="detail-grid">
-          <article class="detail-card"><h3>Accounts</h3><p>Add, edit and delete, with a count of how many there are. Each one carries its group, instance and container.</p></article>
+          <article class="detail-card"><h3>Accounts</h3><p>Add, edit and delete, with a count of how many there are. Each one carries its group, instance and container, and its row opens the org, the Developer Console or a private window without going through the popup.</p></article>
           <article class="detail-card"><h3>Options</h3><p>The prompt switch and the default container, which appears first and already selected in the picker.</p></article>
-          <article class="detail-card"><h3>Activity</h3><p>Diagnostic log of the last 80 events, with tab state at 3 and 9 seconds and a cache-less reload if it stays blank.</p></article>
+          <article class="detail-card"><h3>Activity</h3><p>Session history for the last 10 days: time, account, user, org and entry point for every launch, with a clear button. Below it, folded, the technical log.</p></article>
           <article class="detail-card"><h3>About</h3><p>What it does, which permissions it uses, where containers are managed and links to the listing, privacy and support.</p></article>
-          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, also applied to the popup and picker; Spanish or English interface.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, also applied to the popup and picker; switch language with the ES / EN button in the header.</p></article>
           <article class="detail-card"><h3>Keyboard and groups</h3><p>Arrows, numbers and <code>Enter</code>. Accounts are grouped by project in sections that collapse and stay that way.</p></article>
           <article class="detail-card"><h3>Quick sites</h3><p>The chevron on each popup card. Edit the name and path, change the order or restore the default list.</p></article>
           <article class="detail-card"><h3>On open</h3><p>Normal web app, Setup only, or both in two tabs. Chosen per account, in Options → Accounts.</p></article>
