@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShareLens — Inspector de compartición de Salesforce</title>
+  <meta name="description" content="ShareLens muestra quién ve un registro de Salesforce, por qué y con qué permisos de campo, usando la sesión que ya tienes abierta. Solo lectura, sin backend.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/sharelens.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>ShareLens</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>ShareLens</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Compartición</span>
+          <span class="lang-en">Salesforce · Sharing</span>
+        </p>
+        <h1>ShareLens</h1>
+        <p class="lede lang-es">Quién ve un registro, por qué y con qué permisos de campo. La respuesta que Lightning no da, en una pestaña y con la sesión que ya tienes abierta.</p>
+        <p class="lede lang-en">Who sees a record, why and with which field permissions. The answer Lightning does not give, in one tab and with the session you already have open.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="../privacy/sharelens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="#como-funciona"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a>
+          <a class="btn btn-secondary" href="#permisos"><span class="lang-es">Permisos</span><span class="lang-en">Permissions</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">1.0.0 empaquetada · pendiente de subir a AMO y Chrome</span><span class="lang-en">1.0.0 packaged · ready for AMO and Chrome</span></dd></div>
+          <div><dt>Chromium</dt><dd>Chrome, Edge, Brave 123+ · MV3</dd></div>
+          <div><dt>Firefox</dt><dd>140+ y Zen · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">Es la mitad de FastSalesforce dedicada a compartición, como extensión aparte. FastSalesforce sigue teniendo las dos cosas.</span><span class="lang-en">It is the sharing half of FastSalesforce, as its own extension. FastSalesforce still has both.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section">
+      <div class="lang-es">
+        <h2>Qué responde</h2>
+        <p>Abres un registro, pulsas el botón «Compartición» y el inspector se abre con el registro y su org ya cargados. Todo se calcula contra la API de tu org, con tu propia sesión.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Acceso efectivo</h3><p>Propietario, jerarquía de roles, grupos —con anidados resueltos—, territorios, colas, equipos y sharing sets.</p></article>
+          <article class="detail-card"><h3>Origen de cada permiso</h3><p>Entrada por entrada: OWD del objeto, permisos de sistema y de objeto, View All y Modify All, y por qué aplica una compartición.</p></article>
+          <article class="detail-card"><h3>Cuando no hay acceso</h3><p>Diagnóstico de la denegación con los factores que la explican, en lugar de una lista vacía.</p></article>
+          <article class="detail-card"><h3>Reglas y territorios</h3><p>Reglas de compartición y de territorio que afectan al registro, con el criterio que las activa.</p></article>
+          <article class="detail-card"><h3>Permisos de campo</h3><p>FLS del usuario consultado, campo a campo, para saber qué ve además de qué registros ve.</p></article>
+          <article class="detail-card"><h3>Comparador</h3><p>Dos usuarios lado a lado para el mismo registro: quién tiene más, quién menos y por qué.</p></article>
+          <article class="detail-card"><h3>Búsqueda</h3><p>Otros registros del mismo objeto y usuarios por nombre, alias, email o Id <code>005</code>.</p></article>
+          <article class="detail-card"><h3>Exportación</h3><p>Informe completo, recientes, filtros y tema claro u oscuro. Interfaz en español e inglés.</p></article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>What it answers</h2>
+        <p>Open a record, click the “Sharing” button and the inspector opens with the record and its org already loaded. Everything is computed against your org's API with your own session.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Effective access</h3><p>Owner, role hierarchy, groups (nested ones resolved), territories, queues, teams and sharing sets.</p></article>
+          <article class="detail-card"><h3>Where each permission comes from</h3><p>Entry by entry: object OWD, system and object permissions, View All and Modify All, and why a share applies.</p></article>
+          <article class="detail-card"><h3>When access is denied</h3><p>A diagnosis with the factors behind the denial, instead of an empty list.</p></article>
+          <article class="detail-card"><h3>Rules and territories</h3><p>Sharing and territory rules that affect the record, with the criterion that triggers them.</p></article>
+          <article class="detail-card"><h3>Field permissions</h3><p>FLS for the user you inspect, field by field, so you know what they see besides which records they see.</p></article>
+          <article class="detail-card"><h3>Comparison</h3><p>Two users side by side for the same record: who has more, who has less and why.</p></article>
+          <article class="detail-card"><h3>Search</h3><p>Other records of the same object and users by name, alias, email or Id <code>005</code>.</p></article>
+          <article class="detail-card"><h3>Export</h3><p>Full report, recents, filters and light or dark theme. Spanish and English UI.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="como-funciona">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <ol class="steps">
+          <li><strong>Inicia sesión en la org</strong> como siempre, en Firefox o en Chrome.</li>
+          <li><strong>Abre un registro</strong> y pulsa el botón flotante <strong>Compartición</strong>. Solo aparece en páginas de registro.</li>
+          <li><strong>Consulta como otro usuario</strong> con el buscador del panel derecho, o quédate en tu propio usuario.</li>
+          <li><strong>Lee el informe</strong>: acceso, motivos, comparticiones, audiencia, reglas, campos y metadatos. Exporta si lo necesitas.</li>
+        </ol>
+        <h3>Sesión y contenedores</h3>
+        <p>La extensión lee la cookie <code>sid</code> de la org abierta en <strong>todas las tiendas de cookies</strong> del navegador —los contenedores de Firefox incluidos— y por dominio, no por ruta. Después prueba cada token contra <code>my.salesforce.com</code>, que es el único host que sirve la API. Así funciona también cuando Salesforce solo dejó la sesión en el dominio de Lightning.</p>
+        <p>No hay backend, ni OAuth, ni cuentas: el token no sale del navegador y se usa como <code>Authorization: Bearer</code> contra la org del usuario.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Sign in to the org</strong> as usual, in Firefox or Chrome.</li>
+          <li><strong>Open a record</strong> and click the floating <strong>Sharing</strong> button. It only appears on record pages.</li>
+          <li><strong>Inspect as another user</strong> with the search box on the right, or stay on your own user.</li>
+          <li><strong>Read the report</strong>: access, reasons, shares, audience, rules, fields and metadata. Export it if you need to.</li>
+        </ol>
+        <h3>Session and containers</h3>
+        <p>The extension reads the <code>sid</code> cookie of the open org across <strong>every cookie store</strong> in the browser —Firefox containers included— and by domain, not by path. It then tries each token against <code>my.salesforce.com</code>, the only host that serves the API. That is why it also works when Salesforce only left the session on the Lightning domain.</p>
+        <p>No backend, OAuth or accounts: the token never leaves the browser and is used as <code>Authorization: Bearer</code> against the user's own org.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="permisos">
+      <div class="lang-es">
+        <h2>Permisos y privacidad</h2>
+        <p><code>cookies</code> para leer solo la cookie <code>sid</code> de la org; <code>storage</code> para la sesión por org (host y versión), la caché de metadatos, los recientes y el tema; y acceso a los dominios de Salesforce para mostrar el botón y consultar la API. No se piden <code>tabs</code>, <code>scripting</code> ni <code>activeTab</code>.</p>
+        <p>La extensión no modifica registros, metadatos ni comparticiones, no lee el contenido de la página y no envía nada al desarrollador. La política completa está en <a href="../privacy/sharelens.html">Privacidad de ShareLens</a>.</p>
+      </div>
+      <div class="lang-en">
+        <h2>Permissions and privacy</h2>
+        <p><code>cookies</code> to read only the org's <code>sid</code> cookie; <code>storage</code> for the per-org session (host and version), the metadata cache, recents and theme; and access to Salesforce domains to show the button and query the API. No <code>tabs</code>, <code>scripting</code> or <code>activeTab</code>.</p>
+        <p>The extension does not modify records, metadata or sharing, does not read page content and sends nothing to the developer. The full policy is in <a href="../privacy/sharelens.html">ShareLens Privacy</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</p>
+      <p class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>
