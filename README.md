@@ -14,13 +14,13 @@ Firefox/Zen containers on top of the account launcher.
 
 ## Extensions
 
-| Extension | What it does | Status | Chrome Web Store |
-| --- | --- | --- | --- |
-| **AuditLens** | Reads the Salesforce Setup Audit Trail: what changed, who did it and when, with filters, diffs, alerts and export. | Published | [Listing](https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc) |
-| **FastSalesforce** | Setup shortcuts in the Lightning header plus a sharing inspector: who sees a record, why, field permissions, rules and comparison. | Published | [Listing](https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec) |
-| **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | [Listing](https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg) |
-| **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, not published yet | — |
-| **ContainerLens** | Salesforce accounts by project with one-click login; on Firefox/Zen it also asks which container each tab opens in and signs in inside it. | Private repo, not published yet · 1.2.0 | — |
+| Extension | What it does | Status | Chrome Web Store | Firefox (AMO) |
+| --- | --- | --- | --- | --- |
+| **AuditLens** | Reads the Salesforce Setup Audit Trail: what changed, who did it and when, with filters, diffs, alerts and export. | Published | [Listing](https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc) | [1.3.5 in review](https://addons.mozilla.org/es-ES/firefox/addon/auditlens/) |
+| **FastSalesforce** | Setup shortcuts in the Lightning header plus a sharing inspector: who sees a record, why, field permissions, rules and comparison. | Published | [Listing](https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec) | [5.2.4 in review](https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/) |
+| **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | [Listing](https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg) | [1.0.4 in review](https://addons.mozilla.org/es-ES/firefox/addon/dupelens/) |
+| **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, not published in Chrome (account limit) | — | [1.0.1 in review](https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/) |
+| **ContainerLens** | Salesforce accounts by project with one-click login; on Firefox/Zen it also asks which container each tab opens in and signs in inside it. | Private repo, not published in Chrome (account limit) · 1.2.0 | — | [1.2.0 in review](https://addons.mozilla.org/es-ES/firefox/addon/containerlens/) |
 
 The four that query Salesforce are **read-only**, use the session already open in the browser, have **no
 backend, no accounts, no analytics and no telemetry**, and keep their local data in the browser.
