@@ -50,6 +50,7 @@
           <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
           <a class="btn btn-secondary" href="../privacy/accesslens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+          <a class="btn btn-secondary" href="#guia"><span class="lang-es">Guía de uso</span><span class="lang-en">User guide</span></a>
         </div>
       </div>
       <aside class="detail-side">
@@ -131,6 +132,103 @@
       <div class="lang-en">
         <h2>How it works</h2>
         <p>It reads the <code>sid</code> cookie of the open org and queries users, assignments, permission sets, PSGs, groups, territories and permissions through the REST API. The diff and files are computed in the tab; the extension writes nothing. You import the CSVs with Salesforce Inspector and run the Apex yourself in Execute Anonymous.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="guia">
+      <div class="lang-es">
+        <h2>Guía de uso</h2>
+        <p>Compara dos usuarios de la misma org, elige qué igualar y saca el plan en CSV y Apex. La extensión solo lee: aplicarlo es tu decisión y se hace con tus herramientas.</p>
+        <h3>Paso a paso</h3>
+        <ol class="step-list">
+          <li><strong>Inicia sesión en la org</strong> en este navegador. AccessLens usa esa sesión; no hay OAuth ni cuenta aparte.</li>
+          <li><strong>Abre AccessLens</strong> con el icono o con <code>Alt+Shift+X</code> y elige la org en el desplegable.</li>
+          <li><strong>Elige los usuarios</strong>: A es el origen (el acceso que quieres copiar) y B el destino. El botón de intercambio los cambia.</li>
+          <li><strong>Pulsa Comparar</strong> y espera la etapa y el tiempo que marca el progreso.</li>
+          <li><strong>Revisa los contenedores</strong>: altas en verde, bajas en rojo y los comunes cancelados. Marca o desmarca bloques enteros con sus botones.</li>
+          <li><strong>Comprueba la evidencia</strong>: CRUD y View All / Modify All por objeto y FLS por campo, con el contenedor que concede cada permiso.</li>
+          <li><strong>Revisa el plan</strong>: un CSV por objeto, el resumen Markdown y los dos Apex. Usa Ver para previsualizar, Copiar o Descargar.</li>
+          <li><strong>Aplica con cuidado</strong>: primero <code>accesslens-comprobar.apex</code>, que solo cuenta; después <code>accesslens-aplicar.apex</code> en Execute Anonymous. Los CSV se importan con Salesforce Inspector.</li>
+        </ol>
+        <h3>Opciones y ajustes</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Selección segura</h3><p>Las altas vienen marcadas; las bajas y el cambio de perfil o rol, desmarcados porque quitan acceso.</p></article>
+          <article class="detail-card"><h3>Selección por bloque</h3><p>Botones para marcar o desmarcar todos los permission sets, PSG, grupos, territorios, perfil o rol de una vez, además de los globales.</p></article>
+          <article class="detail-card"><h3>Filtro de campos</h3><p>Busca por objeto o por nombre de campo cuando el diff trae cientos de filas de FLS.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Auto, claro u oscuro; interfaz en español o inglés. El idioma también cambia los nombres de archivo y los comentarios del Apex.</p></article>
+          <article class="detail-card"><h3>Vista previa</h3><p>Cada archivo se abre en un diálogo antes de descargarlo, y se puede copiar al portapapeles sin bajarlo.</p></article>
+          <article class="detail-card"><h3>Copiar y abrir consola</h3><p>En los dos Apex, un botón copia el script y abre la Developer Console para pegarlo en Execute Anonymous.</p></article>
+        </div>
+        <h3>Qué puedes hacer y qué no</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>Sí puedes</h3>
+            <ul class="guide-list">
+              <li>Comparar perfil, rol, permission sets, PSG, grupos, colas y territorios.</li>
+              <li>Ver el CRUD y el FLS resultantes con su contenedor de origen.</li>
+              <li>Generar un CSV por objeto listo para Salesforce Inspector.</li>
+              <li>Comprobar el plan con un Apex que no escribe nada.</li>
+              <li>Aplicarlo con un Apex idempotente que registra los errores.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>No hace</h3>
+            <ul class="guide-list">
+              <li>No escribe en la org: genera archivos y los ejecutas tú.</li>
+              <li>No compara permisos de sistema ni permisos personalizados.</li>
+              <li>No compara reglas de compartición, OWD, equipos de cuenta ni criterios de cola.</li>
+              <li>No resuelve grupos anidados ni territorios inactivos, ni compara usuarios de orgs distintas.</li>
+              <li>No asigna FLS campo a campo: iguala los contenedores que lo conceden.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>User guide</h2>
+        <p>Compare two users in the same org, choose what to equalise and get the plan as CSV and Apex. The extension only reads: applying it is your call, with your own tools.</p>
+        <h3>Step by step</h3>
+        <ol class="step-list">
+          <li><strong>Sign in to the org</strong> in this browser. AccessLens uses that session; there is no OAuth or separate account.</li>
+          <li><strong>Open AccessLens</strong> from the icon or with <code>Alt+Shift+X</code> and pick the org in the dropdown.</li>
+          <li><strong>Choose the users</strong>: A is the source (the access you want to copy) and B the target. The swap button exchanges them.</li>
+          <li><strong>Click Compare</strong> and watch the stage and elapsed time in the progress indicator.</li>
+          <li><strong>Review the containers</strong>: adds in green, removals in red and common ones cancelled. Select or clear whole blocks with their buttons.</li>
+          <li><strong>Check the evidence</strong>: CRUD and View All / Modify All per object, and FLS per field, with the container granting each permission.</li>
+          <li><strong>Review the plan</strong>: one CSV per object, the Markdown summary and both Apex scripts. Use View to preview, Copy or Download.</li>
+          <li><strong>Apply carefully</strong>: first <code>accesslens-check.apex</code>, which only counts; then <code>accesslens-apply.apex</code> in Execute Anonymous. Import the CSVs with Salesforce Inspector.</li>
+        </ol>
+        <h3>Options and settings</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Safe selection</h3><p>Adds start selected; removals and profile or role changes start cleared because they take access away.</p></article>
+          <article class="detail-card"><h3>Per-block selection</h3><p>Buttons to select or clear every permission set, PSG, group, territory, profile or role at once, plus the global ones.</p></article>
+          <article class="detail-card"><h3>Field filter</h3><p>Search by object or field name when the diff brings hundreds of FLS rows.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark; Spanish or English interface. The language also changes file names and Apex comments.</p></article>
+          <article class="detail-card"><h3>Preview</h3><p>Every file opens in a dialog before downloading, and can be copied to the clipboard without downloading it.</p></article>
+          <article class="detail-card"><h3>Copy and open console</h3><p>On both Apex files, one button copies the script and opens the Developer Console to paste it into Execute Anonymous.</p></article>
+        </div>
+        <h3>What you can and cannot do</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>You can</h3>
+            <ul class="guide-list">
+              <li>Compare profile, role, permission sets, PSGs, groups, queues and territories.</li>
+              <li>See the resulting CRUD and FLS with the container it comes from.</li>
+              <li>Generate one CSV per object, ready for Salesforce Inspector.</li>
+              <li>Check the plan with Apex that writes nothing.</li>
+              <li>Apply it with idempotent Apex that logs the errors.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>It does not</h3>
+            <ul class="guide-list">
+              <li>Write to the org: it produces files and you run them.</li>
+              <li>Compare system or custom permissions.</li>
+              <li>Compare sharing rules, OWD, account teams or queue criteria.</li>
+              <li>Expand nested groups, resolve inactive territories or compare users across orgs.</li>
+              <li>Assign FLS field by field: it equalises the containers that grant it.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 

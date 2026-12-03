@@ -48,6 +48,7 @@
         <p class="lede lang-en">Keeps your Salesforce accounts by project and opens them with one click, without ORGanizer's 20-org limit. On Firefox and Zen it also picks which container each session is born in, before the tab reaches the network.</p>
         <div class="detail-actions">
           <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/containerlens/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
+          <a class="btn btn-secondary" href="#guia"><span class="lang-es">Guía de uso</span><span class="lang-en">User guide</span></a>
           <a class="btn btn-secondary" href="../privacy/containerlens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
         </div>
@@ -107,6 +108,103 @@
         <p>A main-frame request to a Salesforce domain is seen with <code>webRequest.onBeforeRequest</code> before it leaves. If the tab has no container and the prompt is on, it is cancelled and the picker opens with the pending work in its own URL, so it keeps working even if the background page is suspended. On selection the tab is created inside the container and the original closes; <strong>No container</strong> reuses the tab and stops asking in it.</p>
         <p>With an account, the target is its instance's host and a hidden form posts <code>un</code> and <code>pw</code> from that same tab. POSTs to Salesforce are not intercepted so the login does not cancel itself.</p>
         <p>Chromium has no interception and no picker: the popup opens the login tab and posts the form. That is why the Chrome manifest requests neither <code>webRequest</code>, <code>cookies</code> nor <code>contextualIdentities</code>.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="guia">
+      <div class="lang-es">
+        <h2>Guía de uso</h2>
+        <p>Dos usos con la misma extensión: abrir cada sesión dentro de su contenedor (Firefox y Zen) y lanzar cuentas guardadas con un clic (también en Chromium). Estos son los pasos, los ajustes y lo que no hace.</p>
+        <h3>Paso a paso</h3>
+        <ol class="step-list">
+          <li><strong>Crea tus contenedores</strong> en <strong>Ajustes → Contenedores</strong> del navegador, uno por org o por cliente, con su color. ContainerLens los lee de ahí; no inventa ninguno.</li>
+          <li><strong>Abre Salesforce</strong> desde ORGanizer, un marcador o un enlace del correo. Si la pestaña no tiene contenedor, la navegación se detiene y aparece el selector.</li>
+          <li><strong>Elige el contenedor</strong> con el ratón o el teclado (<code>↑</code> <code>↓</code>, <code>1</code>–<code>9</code>, <code>Enter</code>, <code>Esc</code>). La pestaña se recrea ya dentro y la original se cierra. <strong>Sin contenedor</strong> la deja como estaba y no vuelve a preguntar en ella.</li>
+          <li><strong>Guarda una cuenta</strong> en Opciones → <strong>Cuentas</strong>: nombre, grupo, instancia (producción o sandbox), usuario, contraseña, contenedor y página de destino.</li>
+          <li><strong>Abre la cuenta desde el popup</strong> con un clic o con <code>1</code>–<code>9</code>. El login se envía desde la pestaña de su contenedor y la sesión nace ahí.</li>
+          <li><strong>Importa de ORGanizer</strong> si vienes de ahí: Opciones → Cuentas → Importar, eligiendo el contenedor de destino. Las cuentas repetidas se actualizan, no se duplican.</li>
+          <li><strong>Ajusta o apaga</strong>: en Opciones puedes marcar el contenedor predeterminado, cambiar el tema y desactivar la pregunta para volver al comportamiento normal.</li>
+          <li><strong>Si algo falla</strong>, revisa Opciones → <strong>Actividad</strong>: guarda los últimos 80 eventos y permite copiarlos o descargarlos en JSON.</li>
+        </ol>
+        <h3>Opciones y ajustes</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Cuentas</h3><p>Alta, edición y borrado, con el contador de cuántas hay. Cada una lleva su grupo, instancia y contenedor.</p></article>
+          <article class="detail-card"><h3>Opciones</h3><p>El interruptor de la pregunta y el contenedor predeterminado, que aparece primero y ya seleccionado en el selector.</p></article>
+          <article class="detail-card"><h3>Actividad</h3><p>Registro de diagnóstico de los últimos 80 eventos, con estados de la pestaña a los 3 y 9 segundos y recarga sin caché si queda en blanco.</p></article>
+          <article class="detail-card"><h3>Acerca de</h3><p>Qué hace, qué permisos usa, dónde se gestionan los contenedores y enlaces a la ficha, la privacidad y el soporte.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Automático, claro u oscuro, aplicado también al popup y al selector; interfaz en español o inglés.</p></article>
+          <article class="detail-card"><h3>Teclado y grupos</h3><p>Flechas, números y <code>Enter</code>. Las cuentas se agrupan por proyecto en secciones que se contraen y se recuerdan.</p></article>
+        </div>
+        <h3>Qué puedes hacer y qué no</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>Sí puedes</h3>
+            <ul class="guide-list">
+              <li>Aislar cada org en su contenedor, sin mezclar cookies.</li>
+              <li>Lanzar cuentas por proyecto desde el popup, sin límite de orgs.</li>
+              <li>Elegir entre producción y sandbox por cuenta.</li>
+              <li>Importar las cuentas que ya tenías en ORGanizer.</li>
+              <li>Desactivar la intercepción cuando no la quieras.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>No hace</h3>
+            <ul class="guide-list">
+              <li>No hay contenedores en Chrome, Edge o Brave: allí solo lanza cuentas en el perfil normal.</li>
+              <li>No migra sesiones ya abiertas: mover una pestaña cargada pierde el login.</li>
+              <li>No completa el segundo factor: passkey o código se escriben a mano.</li>
+              <li>No cifra las contraseñas guardadas; quedan en el perfil del navegador.</li>
+              <li>No llama a la API de Salesforce ni aísla el OAuth que ORGanizer abre fuera del contenedor.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>User guide</h2>
+        <p>Two uses, one extension: open each session inside its container (Firefox and Zen) and launch saved accounts with one click (Chromium too). Here are the steps, the settings and what it does not do.</p>
+        <h3>Step by step</h3>
+        <ol class="step-list">
+          <li><strong>Create your containers</strong> in the browser's <strong>Settings → Containers</strong>, one per org or client, each with its colour. ContainerLens reads them from there; it invents none.</li>
+          <li><strong>Open Salesforce</strong> from ORGanizer, a bookmark or a link in an email. If the tab has no container, navigation stops and the picker appears.</li>
+          <li><strong>Pick the container</strong> with the mouse or the keyboard (<code>↑</code> <code>↓</code>, <code>1</code>–<code>9</code>, <code>Enter</code>, <code>Esc</code>). The tab is recreated inside it and the original closes. <strong>No container</strong> leaves it as it was and stops asking in that tab.</li>
+          <li><strong>Save an account</strong> in Options → <strong>Accounts</strong>: name, group, instance (production or sandbox), username, password, container and landing page.</li>
+          <li><strong>Open the account from the popup</strong> with one click or <code>1</code>–<code>9</code>. The login is posted from its container's tab and the session is born there.</li>
+          <li><strong>Import from ORGanizer</strong> if you come from it: Options → Accounts → Import, choosing the destination container. Existing accounts are updated, not duplicated.</li>
+          <li><strong>Tune or turn it off</strong>: in Options you can set the default container, change the theme and disable the prompt to go back to the normal behaviour.</li>
+          <li><strong>If something fails</strong>, check Options → <strong>Activity</strong>: it keeps the last 80 events and lets you copy or download them as JSON.</li>
+        </ol>
+        <h3>Options and settings</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Accounts</h3><p>Add, edit and delete, with a count of how many there are. Each one carries its group, instance and container.</p></article>
+          <article class="detail-card"><h3>Options</h3><p>The prompt switch and the default container, which appears first and already selected in the picker.</p></article>
+          <article class="detail-card"><h3>Activity</h3><p>Diagnostic log of the last 80 events, with tab state at 3 and 9 seconds and a cache-less reload if it stays blank.</p></article>
+          <article class="detail-card"><h3>About</h3><p>What it does, which permissions it uses, where containers are managed and links to the listing, privacy and support.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, also applied to the popup and picker; Spanish or English interface.</p></article>
+          <article class="detail-card"><h3>Keyboard and groups</h3><p>Arrows, numbers and <code>Enter</code>. Accounts are grouped by project in sections that collapse and stay that way.</p></article>
+        </div>
+        <h3>What you can and cannot do</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>You can</h3>
+            <ul class="guide-list">
+              <li>Keep each org in its own container, with no shared cookies.</li>
+              <li>Launch accounts by project from the popup, with no org cap.</li>
+              <li>Choose production or sandbox per account.</li>
+              <li>Import the accounts you already had in ORGanizer.</li>
+              <li>Turn the interception off when you do not want it.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>It does not</h3>
+            <ul class="guide-list">
+              <li>Provide containers on Chrome, Edge or Brave: there it only launches accounts in the normal profile.</li>
+              <li>Migrate sessions that are already open: moving a loaded tab loses the login.</li>
+              <li>Complete the second factor: passkeys or codes are typed by hand.</li>
+              <li>Encrypt saved passwords; they stay in the browser profile.</li>
+              <li>Call the Salesforce API or isolate the OAuth ORGanizer opens outside the container.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 

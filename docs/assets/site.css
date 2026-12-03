@@ -879,6 +879,75 @@ h3 {
   margin-top: 15px;
 }
 
+.detail-section > h3 {
+  margin: 28px 0 4px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.step-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step-list li {
+  position: relative;
+  padding: 13px 15px 13px 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  counter-increment: step;
+}
+
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 13px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.step-list strong {
+  color: var(--ink);
+}
+
+.guide-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.guide-list li {
+  margin-bottom: 6px;
+}
+
+.guide-list li::marker {
+  color: var(--brand);
+}
+
+.guide-yes {
+  border-left: 3px solid var(--green);
+}
+
+.guide-no {
+  border-left: 3px solid var(--amber);
+}
+
 @media (max-width: 900px) {
   .detail-hero {
     grid-template-columns: 1fr;

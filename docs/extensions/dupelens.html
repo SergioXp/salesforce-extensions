@@ -51,6 +51,7 @@
           <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/dupelens/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
           <a class="btn btn-secondary" href="../privacy/dupelens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+          <a class="btn btn-secondary" href="#guia"><span class="lang-es">Guía de uso</span><span class="lang-en">User guide</span></a>
         </div>
       </div>
       <aside class="detail-side">
@@ -128,6 +129,103 @@
       <div class="lang-en">
         <h2>How it works</h2>
         <p>One query groups by the chosen field and asks only for values with more than one record. It then fetches the records for the largest groups in batches, normalizes them in the browser and renders them. It only uses <code>GET</code> and <code>query</code>: no merging, deleting or modification.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="guia">
+      <div class="lang-es">
+        <h2>Guía de uso</h2>
+        <p>Encuentra los duplicados que ya existen en un objeto y un campo, revísalos por grupos y llévatelos en un CSV. La búsqueda se hace con tu sesión y no toca ningún registro.</p>
+        <h3>Paso a paso</h3>
+        <ol class="step-list">
+          <li><strong>Inicia sesión en la org</strong> en este navegador. DupeLens no pide credenciales: usa la sesión abierta.</li>
+          <li><strong>Abre DupeLens</strong> con el icono o con <code>Alt+Shift+D</code> y elige la org si hay más de una abierta.</li>
+          <li><strong>Elige el objeto</strong>: estándar o custom. La lista sale del <code>describe</code> de la org.</li>
+          <li><strong>Elige el campo</strong>: solo aparecen los agrupables (texto, email, teléfono o URL).</li>
+          <li><strong>Ajusta la búsqueda</strong>: omite NULL y vacíos, y excluye valores concretos separándolos por comas con <code>!=</code>.</li>
+          <li><strong>Busca duplicados</strong>. Cada grupo muestra el valor canónico, cuántos registros hay y sus variantes.</li>
+          <li><strong>Revisa un grupo</strong>: registro, valor, propietario, fechas y enlace directo a Lightning. Filtra por valor, nombre o propietario y ordena por tamaño o valor.</li>
+          <li><strong>Exporta</strong> el CSV o el resumen Markdown; se respetan los filtros y el orden en pantalla.</li>
+        </ol>
+        <h3>Opciones y ajustes</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Objeto y campo</h3><p>Cualquier objeto, estándar o custom, con un campo que Salesforce marque como agrupable.</p></article>
+          <article class="detail-card"><h3>Omite vacíos</h3><p>Los NULL y los valores en blanco no cuentan como duplicados; si no, un campo sin rellenar sería el grupo más grande.</p></article>
+          <article class="detail-card"><h3>Excluir valores</h3><p>Lista separada por comas con <code>!=</code>. Se compara el valor exacto normalizado, no prefijos.</p></article>
+          <article class="detail-card"><h3>Búsqueda y orden</h3><p>Filtra por valor, variante, nombre de registro o propietario; ordena por tamaño del grupo o por valor.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Auto, claro u oscuro, e interfaz completa en español o inglés.</p></article>
+          <article class="detail-card"><h3>Exportación</h3><p>CSV con BOM para Excel y Markdown para un ticket o Slack. Solo sale lo que estás viendo.</p></article>
+        </div>
+        <h3>Qué puedes hacer y qué no</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>Sí puedes</h3>
+            <ul class="guide-list">
+              <li>Buscar en cualquier objeto, también custom.</li>
+              <li>Agrupar mayúsculas, espacios, prefijos de teléfono, <code>www</code> y rutas de URL.</li>
+              <li>Saber cuántos registros tiene el grupo y cuántos se han traído.</li>
+              <li>Saltar al registro en Lightning desde cada fila.</li>
+              <li>Excluir valores conocidos y exportar el resultado filtrado.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>No hace</h3>
+            <ul class="guide-list">
+              <li>No fusiona, borra, actualiza ni crea registros.</li>
+              <li>No hace coincidencia difusa: «Acme Corp» y «Acme Corporation» quedan separados.</li>
+              <li>No compara objetos distintos (Lead con Contact) ni aplica las reglas de matching de Salesforce.</li>
+              <li>No revisa más de 250 grupos detectados, 120 traídos ni 3.000 registros por búsqueda.</li>
+              <li>No elige qué registro debería sobrevivir: eso es una decisión de negocio.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>User guide</h2>
+        <p>Find the duplicates that already exist in one object and field, review them by group and take them away in a CSV. The search uses your session and touches no record.</p>
+        <h3>Step by step</h3>
+        <ol class="step-list">
+          <li><strong>Sign in to the org</strong> in this browser. DupeLens asks for no credentials: it uses the open session.</li>
+          <li><strong>Open DupeLens</strong> from the icon or with <code>Alt+Shift+D</code> and pick the org if more than one is open.</li>
+          <li><strong>Pick the object</strong>: standard or custom. The list comes from the org's <code>describe</code>.</li>
+          <li><strong>Pick the field</strong>: only groupable ones appear (text, email, phone or URL).</li>
+          <li><strong>Tune the search</strong>: skip NULL and empty values, and exclude specific values separated by commas with <code>!=</code>.</li>
+          <li><strong>Scan for duplicates</strong>. Each group shows the canonical value, how many records it has and its variants.</li>
+          <li><strong>Review a group</strong>: record, value, owner, dates and a direct link to Lightning. Filter by value, name or owner and sort by size or value.</li>
+          <li><strong>Export</strong> the CSV or the Markdown summary; the on-screen filters and order are respected.</li>
+        </ol>
+        <h3>Options and settings</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Object and field</h3><p>Any object, standard or custom, with a field Salesforce marks as groupable.</p></article>
+          <article class="detail-card"><h3>Skip empty</h3><p>NULL and blank values do not count as duplicates; otherwise an empty field would be the largest group.</p></article>
+          <article class="detail-card"><h3>Exclude values</h3><p>A comma-separated list with <code>!=</code>. It matches the exact normalized value, not prefixes.</p></article>
+          <article class="detail-card"><h3>Search and order</h3><p>Filter by value, variant, record name or owner; sort by group size or value.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, with a full Spanish and English interface.</p></article>
+          <article class="detail-card"><h3>Export</h3><p>Excel-ready CSV and Markdown for a ticket or Slack. Only what you are looking at is exported.</p></article>
+        </div>
+        <h3>What you can and cannot do</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>You can</h3>
+            <ul class="guide-list">
+              <li>Search any object, including custom ones.</li>
+              <li>Group case, spaces, phone prefixes, <code>www</code> and URL paths.</li>
+              <li>See how many records the group has and how many were fetched.</li>
+              <li>Jump to the Lightning record from each row.</li>
+              <li>Exclude known values and export the filtered result.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>It does not</h3>
+            <ul class="guide-list">
+              <li>Merge, delete, update or create records.</li>
+              <li>Do fuzzy matching: “Acme Corp” and “Acme Corporation” stay apart.</li>
+              <li>Compare different objects (Lead with Contact) or apply Salesforce matching rules.</li>
+              <li>Review more than 250 detected groups, 120 fetched or 3,000 records per scan.</li>
+              <li>Decide which record should survive: that is a business call.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -51,6 +51,7 @@
           <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
           <a class="btn btn-secondary" href="../privacy/fastsalesforce.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+          <a class="btn btn-secondary" href="#guia"><span class="lang-es">Guía de uso</span><span class="lang-en">User guide</span></a>
         </div>
       </div>
       <aside class="detail-side">
@@ -130,6 +131,103 @@
       <div class="lang-en">
         <h2>How it works</h2>
         <p>Content scripts add the bar to the Lightning header. The inspector uses the open session to query that org's REST and Tooling APIs: describe, OWD, roles, groups, territories, rules and permissions. Everything is computed in the tab; there is no backend or OAuth and nothing is written to Salesforce.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="guia">
+      <div class="lang-es">
+        <h2>Guía de uso</h2>
+        <p>Dos herramientas con la misma sesión: atajos de Setup en el header y un inspector que explica el acceso a un registro. Así se usan, esto es lo que se puede configurar y estos son los límites.</p>
+        <h3>Paso a paso</h3>
+        <ol class="step-list">
+          <li><strong>Inicia sesión en la org</strong> y recarga la pestaña. La barra se añade al header de Lightning en los dominios de Salesforce.</li>
+          <li><strong>Personaliza los atajos</strong> desde el menú de la barra: marca las páginas que uses (Object Manager, Change Sets, Profiles, Permission Sets, Flows…). Se guardan en tu cuenta del navegador.</li>
+          <li><strong>Salta a un registro</strong> pegando un ID de 15 o 18 caracteres, o <code>Objeto/ID</code>, en el campo de la barra.</li>
+          <li><strong>Abre el inspector</strong> desde un registro: pulsa el botón de compartir de la barra. El informe se abre en una pestaña propia.</li>
+          <li><strong>Lee el acceso</strong>: propietario, jerarquía de roles, grupos con anidados, territorios, colas y equipos, y el origen de cada entrada.</li>
+          <li><strong>Baja al detalle</strong>: permisos de objeto, FLS del usuario consultado y las reglas de compartición y territorio que aplican.</li>
+          <li><strong>Diagnostica o compara</strong>: por qué un usuario no ve el registro, dos usuarios lado a lado y otros registros del mismo objeto.</li>
+          <li><strong>Exporta</strong> el informe en Markdown, JSON o CSV para adjuntarlo al ticket.</li>
+        </ol>
+        <h3>Opciones y ajustes</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Atajos a medida</h3><p>Elige qué enlaces de Setup aparecen y en qué orden. Se sincronizan con tu cuenta del navegador.</p></article>
+          <article class="detail-card"><h3>Ocultar la barra</h3><p>Si prefieres el header limpio, la barra se oculta y el inspector sigue disponible desde su propio acceso.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Auto, claro u oscuro, y barra, ajustes, ayuda e informe en español o inglés.</p></article>
+          <article class="detail-card"><h3>Recientes y filtros</h3><p>Guarda los últimos registros consultados por org y filtra las entradas del informe para encontrar una fila concreta.</p></article>
+          <article class="detail-card"><h3>Comparador</h3><p>Dos usuarios sobre el mismo registro, con sus permisos y el origen de cada uno, para ver la diferencia de un vistazo.</p></article>
+          <article class="detail-card"><h3>Teclado</h3><p><code>/</code> lleva al buscador del informe y <code>r</code> lo recarga sin tocar el ratón.</p></article>
+        </div>
+        <h3>Qué puedes hacer y qué no</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>Sí puedes</h3>
+            <ul class="guide-list">
+              <li>Llegar a Setup en un clic desde cualquier página de Lightning.</li>
+              <li>Ver quién ve un registro y con qué motivo.</li>
+              <li>Comprobar OWD, View All, Modify All y permisos de objeto.</li>
+              <li>Revisar el FLS del usuario y las reglas que explican el acceso.</li>
+              <li>Comparar dos usuarios y exportar el informe.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>No hace</h3>
+            <ul class="guide-list">
+              <li>No modifica registros, permisos ni reglas: es de solo lectura.</li>
+              <li>No calcula accesos por Apex <code>without sharing</code> ni por integraciones externas.</li>
+              <li>No enseña registros que tú no puedes ver en Salesforce.</li>
+              <li>No sustituye a Setup para cambiar sharing u OWD.</li>
+              <li>No garantiza un informe exhaustivo si se alcanza el tope de páginas: la vista lo avisa.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>User guide</h2>
+        <p>Two tools on the same session: Setup shortcuts in the header and an inspector that explains access to a record. Here is how to use them, what can be configured and where the limits are.</p>
+        <h3>Step by step</h3>
+        <ol class="step-list">
+          <li><strong>Sign in to the org</strong> and reload the tab. The bar is added to the Lightning header on Salesforce domains.</li>
+          <li><strong>Customize the shortcuts</strong> from the bar's menu: tick the pages you use (Object Manager, Change Sets, Profiles, Permission Sets, Flows…). They are saved to your browser account.</li>
+          <li><strong>Jump to a record</strong> by pasting a 15- or 18-character ID, or <code>Object/ID</code>, into the bar's field.</li>
+          <li><strong>Open the inspector</strong> from a record: click the share button in the bar. The report opens in its own tab.</li>
+          <li><strong>Read the access</strong>: owner, role hierarchy, groups with nested ones expanded, territories, queues and teams, plus each entry's source.</li>
+          <li><strong>Drill down</strong>: object permissions, the selected user's FLS and the sharing and territory rules that apply.</li>
+          <li><strong>Diagnose or compare</strong>: why a user cannot see the record, two users side by side and other records of the same object.</li>
+          <li><strong>Export</strong> the report as Markdown, JSON or CSV to attach it to the ticket.</li>
+        </ol>
+        <h3>Options and settings</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Custom shortcuts</h3><p>Choose which Setup links appear and in what order. They sync with your browser account.</p></article>
+          <article class="detail-card"><h3>Hide the bar</h3><p>If you prefer a clean header, hide the bar; the inspector stays reachable from its own entry point.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, with the bar, settings, help and report in Spanish or English.</p></article>
+          <article class="detail-card"><h3>Recents and filters</h3><p>Keeps the last records you checked per org and filters report entries to find a specific row.</p></article>
+          <article class="detail-card"><h3>Comparator</h3><p>Two users on the same record, with their permissions and each one's source, to see the difference at a glance.</p></article>
+          <article class="detail-card"><h3>Keyboard</h3><p><code>/</code> jumps to the report search and <code>r</code> reloads it without touching the mouse.</p></article>
+        </div>
+        <h3>What you can and cannot do</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>You can</h3>
+            <ul class="guide-list">
+              <li>Reach Setup in one click from any Lightning page.</li>
+              <li>See who can see a record and why.</li>
+              <li>Check OWD, View All, Modify All and object permissions.</li>
+              <li>Review the user's FLS and the rules that explain the access.</li>
+              <li>Compare two users and export the report.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>It does not</h3>
+            <ul class="guide-list">
+              <li>Modify records, permissions or rules: it is read-only.</li>
+              <li>Compute access granted by Apex <code>without sharing</code> or external integrations.</li>
+              <li>Show records you cannot see in Salesforce.</li>
+              <li>Replace Setup for changing sharing or OWD.</li>
+              <li>Guarantee an exhaustive report when the page cap is reached: the view warns you.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 

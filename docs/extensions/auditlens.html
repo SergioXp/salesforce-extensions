@@ -51,6 +51,7 @@
           <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/auditlens/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
           <a class="btn btn-secondary" href="../privacy/auditlens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
+          <a class="btn btn-secondary" href="#guia"><span class="lang-es">Guía de uso</span><span class="lang-en">User guide</span></a>
         </div>
       </div>
       <aside class="detail-side">
@@ -128,6 +129,101 @@
       <div class="lang-en">
         <h2>How it works</h2>
         <p>It uses the <code>sid</code> cookie of the org you are already signed into to query its REST API, read-only. There is no backend, OAuth or account: data is processed in the extension tab and never leaves your machine. There are no content scripts and nothing is injected into Lightning.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="guia">
+      <div class="lang-es">
+        <h2>Guía de uso</h2>
+        <p>De abrir la org a tener el informe en un CSV: los pasos, las opciones que hay y lo que la extensión no hace. Todo ocurre en tu navegador, con la sesión de Salesforce que ya tienes abierta.</p>
+        <h3>Paso a paso</h3>
+        <ol class="step-list">
+          <li><strong>Inicia sesión en la org</strong> en este navegador. AuditLens no pide usuario ni contraseña: reutiliza la sesión que Salesforce ya tiene abierta.</li>
+          <li><strong>Abre AuditLens</strong> con el icono de la barra o con <code>Alt+Shift+A</code>. La app se abre en su propia pestaña y detecta la org.</li>
+          <li><strong>Elige el rango</strong>: 24 horas, 7, 30, 90 o 180 días, o dos fechas a medida. Se leen hasta 20.000 entradas, paginando la API hasta el final.</li>
+          <li><strong>Filtra</strong> por texto libre, sección de Setup, usuario, tipo de cambio, «solo sensibles» o «sin paquetes». Los totales de arriba se recalculan con cada filtro.</li>
+          <li><strong>Lee el cambio</strong>: al abrir una entrada se ve el antes tachado en rojo y el después en verde. Pulsa el autor para abrir su ficha de usuario.</li>
+          <li><strong>Investiga a una persona</strong>: la ficha resume su actividad, las secciones que más tocó y, si eliges objetos, los registros que creó o modificó.</li>
+          <li><strong>Exporta</strong> el CSV para Excel o el resumen en Markdown y pégalo en el ticket.</li>
+        </ol>
+        <h3>Opciones y ajustes</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Rango y fechas</h3><p>Cinco rangos rápidos y un rango manual. El máximo real lo pone Salesforce: 180 días de histórico.</p></article>
+          <article class="detail-card"><h3>Filtros</h3><p>Texto, sección de Setup, usuario, tipo de cambio (creado, modificado, eliminado, acceso) y paquete instalado. Se combinan entre sí.</p></article>
+          <article class="detail-card"><h3>Solo sensibles</h3><p>Deja borrados, permisos, sharing, login, SSO y cambios de rol: lo que de verdad rompe cosas un lunes.</p></article>
+          <article class="detail-card"><h3>Avisos</h3><p>Contador en el icono cada 15 minutos, 30 minutos, 1 hora o 6 horas. Apagado por defecto; con el navegador cerrado no hay aviso.</p></article>
+          <article class="detail-card"><h3>Tema e idioma</h3><p>Auto, claro u oscuro, y toda la interfaz en español o inglés. El ajuste se guarda en el navegador.</p></article>
+          <article class="detail-card"><h3>Teclado</h3><p><code>/</code> busca, <code>r</code> recarga, <code>?</code> abre la ayuda integrada y <code>Esc</code> la cierra.</p></article>
+        </div>
+        <h3>Qué puedes hacer y qué no</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>Sí puedes</h3>
+            <ul class="guide-list">
+              <li>Ver todo el rango de una vez, agrupado por día.</li>
+              <li>Saber quién hizo cada cambio, incluida una suplantación.</li>
+              <li>Comparar el valor anterior y el nuevo cuando la API los trae.</li>
+              <li>Revisar la actividad completa de una persona y sus registros.</li>
+              <li>Exportar a CSV o Markdown y programar avisos de cambios nuevos.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>No hace</h3>
+            <ul class="guide-list">
+              <li>No modifica nada: solo hace <code>GET</code> y <code>query</code>.</li>
+              <li>No lee más de 180 días: es la retención de Salesforce.</li>
+              <li>No funciona sin sesión abierta ni sin API Enabled.</li>
+              <li>No cruza objetos en una sola consulta de registros.</li>
+              <li>No ve cambios posteriores de otro usuario en un registro.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>User guide</h2>
+        <p>From opening your org to having the report in a CSV: the steps, the available options and what the extension does not do. Everything runs in your browser, with the Salesforce session you already have open.</p>
+        <h3>Step by step</h3>
+        <ol class="step-list">
+          <li><strong>Sign in to the org</strong> in this browser. AuditLens never asks for a username or password: it reuses the Salesforce session that is already open.</li>
+          <li><strong>Open AuditLens</strong> from the toolbar icon or with <code>Alt+Shift+A</code>. The app opens in its own tab and detects the org.</li>
+          <li><strong>Pick the range</strong>: 24 hours, 7, 30, 90 or 180 days, or two custom dates. Up to 20,000 entries are read, paging the API to the end.</li>
+          <li><strong>Filter</strong> by free text, Setup section, user, change type, “sensitive only” or “no packages”. The totals at the top recompute with every filter.</li>
+          <li><strong>Read the change</strong>: opening an entry shows the before struck in red and the after in green. Click the author to open their user card.</li>
+          <li><strong>Investigate a person</strong>: the card sums up their activity, the busiest sections and, if you choose objects, the records they created or modified.</li>
+          <li><strong>Export</strong> the Excel-ready CSV or the Markdown summary and paste it into the ticket.</li>
+        </ol>
+        <h3>Options and settings</h3>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Range and dates</h3><p>Five quick ranges and a manual one. Salesforce sets the real maximum: 180 days of history.</p></article>
+          <article class="detail-card"><h3>Filters</h3><p>Text, Setup section, user, change type (created, changed, deleted, access) and installed package. They combine.</p></article>
+          <article class="detail-card"><h3>Sensitive only</h3><p>Keeps deletions, permissions, sharing, login, SSO and role changes: what actually breaks things on a Monday.</p></article>
+          <article class="detail-card"><h3>Alerts</h3><p>A badge counter every 15 minutes, 30 minutes, 1 hour or 6 hours. Off by default; no alert while the browser is closed.</p></article>
+          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, and the whole interface in Spanish or English. The choice is stored in the browser.</p></article>
+          <article class="detail-card"><h3>Keyboard</h3><p><code>/</code> searches, <code>r</code> reloads, <code>?</code> opens the built-in help and <code>Esc</code> closes it.</p></article>
+        </div>
+        <h3>What you can and cannot do</h3>
+        <div class="detail-grid">
+          <article class="detail-card guide-yes">
+            <h3>You can</h3>
+            <ul class="guide-list">
+              <li>See the whole range at once, grouped by day.</li>
+              <li>Know who made each change, including an impersonation.</li>
+              <li>Compare the old and new value when the API returns them.</li>
+              <li>Review one person's full activity and their records.</li>
+              <li>Export to CSV or Markdown and schedule alerts for new changes.</li>
+            </ul>
+          </article>
+          <article class="detail-card guide-no">
+            <h3>It does not</h3>
+            <ul class="guide-list">
+              <li>Change anything: it only uses <code>GET</code> and <code>query</code>.</li>
+              <li>Read beyond 180 days: that is Salesforce's retention.</li>
+              <li>Work without an open session or without API Enabled.</li>
+              <li>Cross objects in a single record query.</li>
+              <li>Show later edits by another user on a record.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
