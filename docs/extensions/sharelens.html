@@ -47,7 +47,7 @@
         <p class="lede lang-es">Quién ve un registro, por qué y con qué permisos de campo. La respuesta que Lightning no da, en una pestaña y con la sesión que ya tienes abierta.</p>
         <p class="lede lang-en">Who sees a record, why and with which field permissions. The answer Lightning does not give, in one tab and with the session you already have open.</p>
         <div class="detail-actions">
-          <a class="btn btn-primary" href="../privacy/sharelens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-primary" href="../privacy/lens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
           <a class="btn btn-secondary" href="#como-funciona"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a>
           <a class="btn btn-secondary" href="#permisos"><span class="lang-es">Permisos</span><span class="lang-en">Permissions</span></a>
         </div>
@@ -55,20 +55,20 @@
       <aside class="detail-side">
         <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
         <dl class="detail-facts">
-          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">1.0.0 empaquetada · pendiente de subir a AMO y Chrome</span><span class="lang-en">1.0.0 packaged · ready for AMO and Chrome</span></dd></div>
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">1.1.0 empaquetada · pendiente de subir a AMO y Chrome</span><span class="lang-en">1.1.0 packaged · ready for AMO and Chrome</span></dd></div>
           <div><dt>Chromium</dt><dd>Chrome, Edge, Brave 123+ · MV3</dd></div>
           <div><dt>Firefox</dt><dd>140+ y Zen · MV3</dd></div>
           <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
           <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
         </dl>
-        <p class="detail-note"><span class="lang-es">Es la mitad de FastSalesforce dedicada a compartición, como extensión aparte. FastSalesforce sigue teniendo las dos cosas.</span><span class="lang-en">It is the sharing half of FastSalesforce, as its own extension. FastSalesforce still has both.</span></p>
+        <p class="detail-note"><span class="lang-es">Es el módulo de Compartición de Lens Suite como producto independiente, generado desde la misma fuente. FastSalesforce conserva su propio inspector.</span><span class="lang-en">It is the Sharing module of Lens Suite as a standalone product, built from the same source. FastSalesforce keeps its own inspector.</span></p>
       </aside>
     </section>
 
     <section class="detail-section">
       <div class="lang-es">
         <h2>Qué responde</h2>
-        <p>Abres un registro, pulsas el botón «Compartición» y el inspector se abre con el registro y su org ya cargados. Todo se calcula contra la API de tu org, con tu propia sesión.</p>
+        <p>Abres un registro y pulsas el botón flotante «Compartición» para abrir el hub; dentro, «Abrir» lanza el inspector con el registro y su org ya cargados. Todo se calcula contra la API de tu org, con tu propia sesión.</p>
         <div class="detail-grid">
           <article class="detail-card"><h3>Acceso efectivo</h3><p>Propietario, jerarquía de roles, grupos —con anidados resueltos—, territorios, colas, equipos y sharing sets.</p></article>
           <article class="detail-card"><h3>Origen de cada permiso</h3><p>Entrada por entrada: OWD del objeto, permisos de sistema y de objeto, View All y Modify All, y por qué aplica una compartición.</p></article>
@@ -82,7 +82,7 @@
       </div>
       <div class="lang-en">
         <h2>What it answers</h2>
-        <p>Open a record, click the “Sharing” button and the inspector opens with the record and its org already loaded. Everything is computed against your org's API with your own session.</p>
+        <p>Open a record and click the floating “Sharing” button to open the hub; inside, “Open” launches the inspector with the record and its org already loaded. Everything is computed against your org's API with your own session.</p>
         <div class="detail-grid">
           <article class="detail-card"><h3>Effective access</h3><p>Owner, role hierarchy, groups (nested ones resolved), territories, queues, teams and sharing sets.</p></article>
           <article class="detail-card"><h3>Where each permission comes from</h3><p>Entry by entry: object OWD, system and object permissions, View All and Modify All, and why a share applies.</p></article>
@@ -101,7 +101,7 @@
         <h2>Cómo funciona</h2>
         <ol class="steps">
           <li><strong>Inicia sesión en la org</strong> como siempre, en Firefox o en Chrome.</li>
-          <li><strong>Abre un registro</strong> y pulsa el botón flotante <strong>Compartición</strong>. Solo aparece en páginas de registro.</li>
+          <li><strong>Abre un registro</strong>, pulsa el botón flotante <strong>Compartición</strong> y luego <strong>Abrir</strong> en el hub. El botón solo aparece en páginas de registro.</li>
           <li><strong>Consulta como otro usuario</strong> con el buscador del panel derecho, o quédate en tu propio usuario.</li>
           <li><strong>Lee el informe</strong>: acceso, motivos, comparticiones, audiencia, reglas, campos y metadatos. Exporta si lo necesitas.</li>
         </ol>
@@ -113,7 +113,7 @@
         <h2>How it works</h2>
         <ol class="steps">
           <li><strong>Sign in to the org</strong> as usual, in Firefox or Chrome.</li>
-          <li><strong>Open a record</strong> and click the floating <strong>Sharing</strong> button. It only appears on record pages.</li>
+          <li><strong>Open a record</strong>, click the floating <strong>Sharing</strong> button and then <strong>Open</strong> in the hub. The button only appears on record pages.</li>
           <li><strong>Inspect as another user</strong> with the search box on the right, or stay on your own user.</li>
           <li><strong>Read the report</strong>: access, reasons, shares, audience, rules, fields and metadata. Export it if you need to.</li>
         </ol>
@@ -127,12 +127,12 @@
       <div class="lang-es">
         <h2>Permisos y privacidad</h2>
         <p><code>cookies</code> para leer solo la cookie <code>sid</code> de la org; <code>storage</code> para la sesión por org (host y versión), la caché de metadatos, los recientes y el tema; y acceso a los dominios de Salesforce para mostrar el botón y consultar la API. No se piden <code>tabs</code>, <code>scripting</code> ni <code>activeTab</code>.</p>
-        <p>La extensión no modifica registros, metadatos ni comparticiones, no lee el contenido de la página y no envía nada al desarrollador. La política completa está en <a href="../privacy/sharelens.html">Privacidad de ShareLens</a>.</p>
+        <p>La extensión no modifica registros, metadatos ni comparticiones, no lee el contenido de la página y no envía nada al desarrollador. La política completa está en <a href="../privacy/lens.html">Privacidad de Lens Suite</a>.</p>
       </div>
       <div class="lang-en">
         <h2>Permissions and privacy</h2>
         <p><code>cookies</code> to read only the org's <code>sid</code> cookie; <code>storage</code> for the per-org session (host and version), the metadata cache, recents and theme; and access to Salesforce domains to show the button and query the API. No <code>tabs</code>, <code>scripting</code> or <code>activeTab</code>.</p>
-        <p>The extension does not modify records, metadata or sharing, does not read page content and sends nothing to the developer. The full policy is in <a href="../privacy/sharelens.html">ShareLens Privacy</a>.</p>
+        <p>The extension does not modify records, metadata or sharing, does not read page content and sends nothing to the developer. The full policy is in <a href="../privacy/lens.html">Lens Suite Privacy</a>.</p>
       </div>
     </section>
   </main>

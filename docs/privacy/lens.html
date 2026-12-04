@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad de Lens Suite y ShareLens / Privacy Policy</title>
+  <meta name="description" content="Política de privacidad de Lens Suite y ShareLens: extensión modular de Salesforce, solo lectura, sin backend ni telemetría. Privacy policy in Spanish and English.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/lens.png" type="image/png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>
+          Salesforce Extensions
+          <small>Privacy · Lens Suite</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../"><span lang="es">Inicio</span> / <span lang="en">Home</span></a>
+        <a href="#es">Español</a>
+        <a href="#en">English</a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap policy-page">
+    <div class="policy-shell">
+      <div class="policy-head">
+        <h1>Lens Suite &amp; ShareLens · Privacy</h1>
+        <p>Política de privacidad / Privacy policy · Lens Suite 1.0.0 · ShareLens 1.1.0</p>
+        <div class="jump-links" aria-label="Idioma / Language">
+          <a href="#es">Leer en español</a>
+          <a href="#en">Read in English</a>
+        </div>
+      </div>
+
+      <article class="policy">
+        <section class="policy-lang" id="es" lang="es">
+          <h2>Política de privacidad de Lens Suite y ShareLens</h2>
+          <p class="policy-meta"><span><strong>Última actualización:</strong> 4 de diciembre de 2026</span><span><strong>Versiones:</strong> Lens Suite 1.0.0 · ShareLens 1.1.0</span></p>
+
+          <p>Lens Suite es una extensión modular para administradores de Salesforce. Su primer módulo, Compartición, explica por qué un usuario ve —o no ve— un registro. ShareLens es ese mismo inspector como producto independiente. Esta política cubre ambos productos.</p>
+
+          <h3>No hay servidores propios</h3>
+          <p>La extensión no envía información a ningún servicio del desarrollador ni de terceros: no hay backend, ni analítica, ni telemetría, ni publicidad, ni cuentas de usuario. Las peticiones van del navegador a la org de Salesforce en la que ya has iniciado sesión.</p>
+
+          <h3>Qué se guarda en el navegador (solo en tu equipo)</h3>
+          <ul>
+            <li>La sesión de API de la org abierta (cookie <code>sid</code>), por org y con caducidad corta, para llamar a la API de esa org en tu nombre. Solo se guardan el host y la versión de la API; el valor de la cookie se lee del navegador cada vez, también cuando la sesión vive en un contenedor de Firefox.</li>
+            <li>Una caché temporal de los metadatos (<code>describe</code>) de los objetos consultados.</li>
+            <li>La lista de los últimos registros abiertos en el inspector.</li>
+            <li>Tus preferencias de tema e idioma, y qué módulos están activos.</li>
+            <li>El contenedor del navegador desde el que abriste el inspector, para volver a encontrar la sesión.</li>
+          </ul>
+          <p>Todo vive en <code>storage.local</code> del navegador. Se borra al desinstalar la extensión o al cerrar sesión en la org (la extensión descarta la sesión guardada cuando la cookie <code>sid</code> desaparece).</p>
+
+          <h3>A qué se accede</h3>
+          <ul>
+            <li>La URL de las páginas de Salesforce, solo para saber qué registro estás viendo y mostrar el botón.</li>
+            <li>La cookie <code>sid</code> de la org abierta, para autenticar las llamadas. El permiso <code>cookies</code> es <strong>opcional</strong>: no se lee ninguna cookie hasta que lo concedes desde el hub de la extensión.</li>
+            <li>Si Salesforce rechaza la sesión de Lightning para la API, la extensión puede abrir en segundo plano una página de la propia org en <code>my.salesforce.com</code> (incluida una página de Setup) y cerrarla, solo para que Salesforce emita la cookie de API. No se envía nada fuera de la org.</li>
+            <li>La API REST y Tooling de esa misma org, para leer la configuración de compartición y los permisos que ya puedes ver en Salesforce.</li>
+          </ul>
+          <p>La extensión <strong>no modifica</strong> registros, metadatos ni comparticiones. No lee el contenido de la página, no captura formularios y no accede a otros sitios.</p>
+
+          <h3>Con quién se comparte</h3>
+          <p>Con nadie. Las peticiones van del navegador a la org de Salesforce del usuario; el desarrollador no recibe ni puede recibir esos datos. No se venden, alquilan ni ceden a terceros, y no se usan para publicidad, perfilado ni evaluación de solvencia.</p>
+
+          <h3>Permisos</h3>
+          <ul>
+            <li><code>storage</code>: guardar la sesión por org (host y versión), la caché de metadatos, los recientes, los módulos activos y las preferencias.</li>
+            <li><code>cookies</code> (opcional): leer solo la cookie <code>sid</code> de la org para autenticar las llamadas a su API. Se solicita desde el hub y se puede retirar desde el navegador.</li>
+            <li>Dominios de Salesforce: mostrar el botón del registro y consultar la API de la propia org.</li>
+          </ul>
+          <p>No se piden <code>tabs</code>, <code>scripting</code> ni <code>activeTab</code>.</p>
+
+          <h3>Conservación y control</h3>
+          <p>Los datos locales permanecen hasta que desinstalas la extensión o cierras sesión en la org. Puedes retirar el permiso de cookies en cualquier momento desde el navegador; sin él la extensión no consulta la API. No hay copia remota que borrar.</p>
+
+          <h3>Contacto</h3>
+          <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a> · <a href="https://github.com/SergioXp/salesforce-extensions/issues">Soporte</a></p>
+          <p>Lens Suite y ShareLens son proyectos independientes y no están afiliados a Salesforce, Inc. «Salesforce» es una marca de Salesforce, Inc.</p>
+        </section>
+
+        <section class="policy-lang" id="en" lang="en">
+          <h2>Lens Suite &amp; ShareLens Privacy Policy</h2>
+          <p class="policy-meta"><span><strong>Last updated:</strong> December 4, 2026</span><span><strong>Versions:</strong> Lens Suite 1.0.0 · ShareLens 1.1.0</span></p>
+
+          <p>Lens Suite is a modular extension for Salesforce administrators. Its first module, Sharing, explains why a user can —or cannot— see a record. ShareLens is the same inspector as a standalone product. This policy covers both.</p>
+
+          <h3>No servers of our own</h3>
+          <p>The extension does not send information to any service run by the developer or by third parties: there is no backend, analytics, telemetry, advertising or user account. Requests go from the browser to the Salesforce org you are already signed into.</p>
+
+          <h3>What is stored in the browser (on your machine only)</h3>
+          <ul>
+            <li>The API session of the open org (the <code>sid</code> cookie), per org and with a short lifetime, so requests to that org's API can be made on your behalf. Only the host and API version are stored; the cookie value is read from the browser each time, including when the session lives in a Firefox container.</li>
+            <li>A temporary cache of the metadata (<code>describe</code>) of the objects you inspect.</li>
+            <li>The list of the last records opened in the inspector.</li>
+            <li>Your theme and language preferences, and which modules are enabled.</li>
+            <li>The browser container you opened the inspector from, so the session can be found again.</li>
+          </ul>
+          <p>All of it lives in the browser's <code>storage.local</code>. It is removed when you uninstall the extension or sign out of the org (the extension drops the stored session when the <code>sid</code> cookie disappears).</p>
+
+          <h3>What is accessed</h3>
+          <ul>
+            <li>The URL of Salesforce pages, only to know which record you are viewing and to show the button.</li>
+            <li>The org's <code>sid</code> cookie, to authenticate requests. The <code>cookies</code> permission is <strong>optional</strong>: no cookie is read until you grant it from the extension hub.</li>
+            <li>If Salesforce rejects the Lightning session for API use, the extension may open a page of the org on <code>my.salesforce.com</code> (including a Setup page) in a background tab and close it, only so Salesforce can issue the API cookie. Nothing is sent outside the org.</li>
+            <li>That same org's REST and Tooling API, to read sharing configuration and permissions you can already see in Salesforce.</li>
+          </ul>
+          <p>The extension <strong>does not modify</strong> records, metadata or sharing. It does not read page content, capture forms or access any other site.</p>
+
+          <h3>Who it is shared with</h3>
+          <p>Nobody. Requests go from your browser to your own Salesforce org; the developer neither receives nor can receive that data. It is not sold, rented or disclosed to third parties, and is not used for advertising, profiling or creditworthiness.</p>
+
+          <h3>Permissions</h3>
+          <ul>
+            <li><code>storage</code>: keep the per-org session (host and version), metadata cache, recents, enabled modules and preferences.</li>
+            <li><code>cookies</code> (optional): read only the org's <code>sid</code> cookie to authenticate API requests. Requested from the hub and revocable in the browser.</li>
+            <li>Salesforce domains: show the record button and query the user's own org API.</li>
+          </ul>
+          <p>No <code>tabs</code>, <code>scripting</code> or <code>activeTab</code>.</p>
+
+          <h3>Retention and control</h3>
+          <p>Local data remains until you uninstall the extension or sign out of the org. You can revoke the cookies permission at any time in the browser; without it the extension does not query the API. There is no remote copy to delete.</p>
+
+          <h3>Contact</h3>
+          <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a> · <a href="https://github.com/SergioXp/salesforce-extensions/issues">Support</a></p>
+          <p>Lens Suite and ShareLens are independent projects and are not affiliated with Salesforce, Inc. “Salesforce” is a trademark of Salesforce, Inc.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><a href="https://github.com/SergioXp/salesforce-extensions">Código y soporte / Source and support ↗</a></p>
+    </div>
+  </footer>
+</body>
+</html>

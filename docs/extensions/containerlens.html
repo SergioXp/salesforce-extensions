@@ -63,7 +63,7 @@
           <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
           <div><dt><span class="lang-es">Interfaz</span><span class="lang-en">UI</span></dt><dd><span class="lang-es">Popup · selector · opciones</span><span class="lang-en">Popup · picker · options</span></dd></div>
         </dl>
-        <p class="detail-note"><span class="lang-es">La ficha de Firefox (AMO) está aprobada con la 1.2.0 desde el 3 de diciembre de 2026, y la 1.5.2 está empaquetada y lista para subir: rediseña el alta de cuentas en un modal por secciones, lleva el idioma a la cabecera como en el resto de la suite, muestra con un hueco fantasma dónde caería una org al arrastrarla y convierte Actividad en un historial de sesiones (hora, usuario, org y punto de entrada). El build de Chromium espera un hueco en la Chrome Web Store, donde la cuenta está en el tope de tres. Mientras tanto, el paquete de Gecko se carga como complemento temporal desde <code>about:debugging</code> y la carpeta <code>dist/chromium/</code> desde <code>chrome://extensions</code>.</span><span class="lang-en">The Firefox (AMO) listing has been approved with 1.2.0 since 3 December 2026, and 1.5.2 is packaged and ready to upload: it redesigns the account form into a sectioned modal, moves the language switch to the header like the rest of the suite, shows a ghost slot where an org would land while dragging, and turns Activity into a session history (time, user, org and entry point). The Chromium build is waiting for a slot in the Chrome Web Store, where the account is at its three-extension limit. Meanwhile, the Gecko package loads as a temporary add-on from <code>about:debugging</code> and <code>dist/chromium/</code> from <code>chrome://extensions</code>.</span></p>
+        <p class="detail-note"><span class="lang-es">La ficha de Firefox (AMO) está aprobada con la 1.2.0 desde el 3 de diciembre de 2026, y la 1.5.2 está empaquetada y lista para subir: rediseña el alta de cuentas en un modal por secciones, lleva el idioma a la cabecera como en el resto de la suite, muestra con un hueco fantasma dónde caería una org al arrastrarla y convierte Actividad en un historial de sesiones (hora, usuario, org y punto de entrada) y añade un botón para reiniciar la sesión de cada cuenta desde el popup y desde Opciones. El build de Chromium espera un hueco en la Chrome Web Store, donde la cuenta está en el tope de tres. Mientras tanto, el paquete de Gecko se carga como complemento temporal desde <code>about:debugging</code> y la carpeta <code>dist/chromium/</code> desde <code>chrome://extensions</code>.</span><span class="lang-en">The Firefox (AMO) listing has been approved with 1.2.0 since 3 December 2026, and 1.5.2 is packaged and ready to upload: it redesigns the account form into a sectioned modal, moves the language switch to the header like the rest of the suite, shows a ghost slot where an org would land while dragging, and turns Activity into a session history (time, user, org and entry point) and adds a reset button for each account in the popup and in Options. The Chromium build is waiting for a slot in the Chrome Web Store, where the account is at its three-extension limit. Meanwhile, the Gecko package loads as a temporary add-on from <code>about:debugging</code> and <code>dist/chromium/</code> from <code>chrome://extensions</code>.</span></p>
       </aside>
     </section>
 
@@ -81,6 +81,7 @@
           <article class="detail-card"><h3>Teclado e importación</h3><p>Flechas para mover, <code>1</code>–<code>9</code> para abrir directo, <code>Enter</code> y <code>Esc</code>. Importa las cuentas de ORGanizer y guarda un registro de actividad para diagnosticar.</p></article>
           <article class="detail-card"><h3>Grupos con arrastre</h3><p>En Opciones, cada grupo es una sección con su lista: crea uno con el campo de arriba y arrastra una org de un grupo a otro, o dentro del suyo para cambiarle el sitio. El modal de cuenta evita salir de la página para editar.</p></article>
           <article class="detail-card"><h3>Sin repetir el login</h3><p>Tras el primer acceso, la extensión recuerda el dominio de la org y abre ahí directamente, así que la sesión del contenedor se reutiliza. Si esa org ya está abierta, trae su pestaña al frente en vez de abrir otra y volver a pedir credenciales.</p></article>
+          <article class="detail-card"><h3>Reiniciar sesión</h3><p>El botón de reinicio de cada cuenta, en el popup y en Opciones, borra sus cookies de Salesforce del contenedor, olvida el dominio aprendido y vuelve a pedir el login desde cero.</p></article>
         </div>
       </div>
       <div class="lang-en">
@@ -96,6 +97,7 @@
           <article class="detail-card"><h3>Keyboard and import</h3><p>Arrows to move, <code>1</code>–<code>9</code> to open directly, <code>Enter</code> and <code>Esc</code>. It imports ORGanizer accounts and keeps an activity log for troubleshooting.</p></article>
           <article class="detail-card"><h3>Draggable groups</h3><p>In Options every group is a section with its own list: create one with the field above and drag an org from one group to another, or inside its own to reorder it. The account modal keeps you on the page while editing.</p></article>
           <article class="detail-card"><h3>No repeated login</h3><p>After the first sign-in the extension remembers the org's own domain and opens it directly, so the container session is reused. If that org is already open, its tab comes to the front instead of opening another and asking for credentials again.</p></article>
+          <article class="detail-card"><h3>Reset session</h3><p>The reset button on each account, in the popup and in Options, clears its Salesforce cookies from the container, forgets the learned domain and starts the login from scratch.</p></article>
         </div>
       </div>
     </section>
@@ -161,6 +163,7 @@
               <li>Abrir Setup, Object Manager, Flows, Permission Sets o Users directamente desde el desplegable de la cuenta.</li>
               <li>Abrir la web y Setup a la vez, en dos pestañas, cuando trabajas en las dos.</li>
               <li>Buscar entre muchas cuentas por nombre, grupo o usuario.</li>
+              <li>Reiniciar la sesión de una cuenta para empezar su login desde cero.</li>
               <li>Desactivar la intercepción cuando no la quieras.</li>
             </ul>
           </article>
@@ -221,6 +224,7 @@
               <li>Open Setup, Object Manager, Flows, Permission Sets or Users straight from the account's chevron.</li>
               <li>Open the app and Setup at once, in two tabs, when you work in both.</li>
               <li>Search across many accounts by name, group or username.</li>
+              <li>Reset an account's session to start its login from scratch.</li>
               <li>Turn the interception off when you do not want it.</li>
             </ul>
           </article>

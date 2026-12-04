@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lens Suite — Cinco herramientas de administración de Salesforce</title>
+  <meta name="description" content="Lens Suite reúne compartición, atajos de Setup, comparación de accesos, Setup Audit Trail y búsqueda de duplicados en un solo hub. Solo lectura, sin backend, con la sesión que ya tienes abierta.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" href="../assets/lens.png" type="image/png">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+        </span>
+        <span>Salesforce Extensions <small>Lens Suite</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal / Main">
+        <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
+        <a href="../#privacidad"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+        <a href="https://github.com/SergioXp/salesforce-extensions" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap detail-page">
+    <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
+      <a href="../">Salesforce Extensions</a><span>/</span><span>Lens Suite</span>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="lang-es">Salesforce · Cinco herramientas · Solo lectura</span>
+          <span class="lang-en">Salesforce · Five tools · Read-only</span>
+        </p>
+        <h1>Lens Suite</h1>
+        <p class="lede lang-es">Compartición, Setup, accesos, auditoría y duplicados en un solo hub. Cinco tareas de administración que comparten sesión, ajustes y una interfaz en español e inglés, sin backend ni cuentas.</p>
+        <p class="lede lang-en">Sharing, Setup, access, audit and duplicates in one hub. Five admin tasks that share a session, settings and a Spanish/English interface, with no backend and no accounts.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="../privacy/lens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
+          <a class="btn btn-secondary" href="#incluye"><span class="lang-es">Qué incluye</span><span class="lang-en">What it includes</span></a>
+          <a class="btn btn-secondary" href="#como-funciona"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a>
+        </div>
+      </div>
+      <aside class="detail-side">
+        <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
+        <dl class="detail-facts">
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">1.1.0 empaquetada · pendiente de subir a Chrome y AMO</span><span class="lang-en">1.1.0 packaged · ready for Chrome and AMO</span></dd></div>
+          <div><dt>Chromium</dt><dd>Chrome, Edge, Brave 123+ · MV3</dd></div>
+          <div><dt>Firefox</dt><dd>140+ y Zen · MV3</dd></div>
+          <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
+          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
+          <div><dt><span class="lang-es">Interfaz</span><span class="lang-en">UI</span></dt><dd><span class="lang-es">Hub en lista o cuadrícula</span><span class="lang-en">Hub in list or grid view</span></dd></div>
+        </dl>
+        <p class="detail-note"><span class="lang-es">ShareLens es el módulo de Compartición con su propio paquete, generado desde la misma fuente. ContainerLens queda fuera de la suite y sigue siendo una extensión aparte.</span><span class="lang-en">ShareLens is the Sharing module as its own package, built from the same source. ContainerLens is not part of the suite and remains a separate extension.</span></p>
+      </aside>
+    </section>
+
+    <section class="detail-section" id="incluye">
+      <div class="lang-es">
+        <h2>Qué incluye</h2>
+        <p>El hub detecta la org y el registro de la pestaña activa. Cada tarjeta abre su herramienta en una pestaña propia; la vista se recuerda y puede alternar entre lista y cuadrícula.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Compartición</h3><p>Quién ve un registro, por qué y con qué permisos de campo: acceso efectivo, reglas, territorios, equipos, FLS y comparador de usuarios. Es el mismo informe de ShareLens.</p></article>
+          <article class="detail-card"><h3>Setup</h3><p>Atajos a Object Manager, change sets, perfiles, permission sets, usuarios, grupos, flujos y otras páginas de Setup de la org abierta.</p></article>
+          <article class="detail-card"><h3>Acceso</h3><p>Compara el acceso efectivo de dos usuarios —perfil, rol, permission sets, grupos y territorios— y descarga un plan de igualación en CSV o Apex anónimo.</p></article>
+          <article class="detail-card"><h3>Auditoría</h3><p>Lee el Setup Audit Trail con filtros, agrupación por día, diferencias de valores y avisos de cambios sensibles.</p></article>
+          <article class="detail-card"><h3>Duplicados</h3><p>Agrupa registros que coinciden en un campo de texto, email, teléfono o URL y revisa los grupos antes de tocar nada.</p></article>
+          <article class="detail-card"><h3>Un solo hub</h3><p>Misma sesión, misma org y mismos ajustes para las cinco herramientas. Sin interruptores que apagar: todas están disponibles desde el primer día.</p></article>
+        </div>
+      </div>
+      <div class="lang-en">
+        <h2>What it includes</h2>
+        <p>The hub detects the org and record of the active tab. Each card opens its tool in its own tab; the view is remembered and can switch between list and grid.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Sharing</h3><p>Who sees a record, why and with which field permissions: effective access, rules, territories, teams, FLS and a user comparison. It is the same report as ShareLens.</p></article>
+          <article class="detail-card"><h3>Setup</h3><p>Shortcuts to Object Manager, change sets, profiles, permission sets, users, groups, flows and other Setup pages of the open org.</p></article>
+          <article class="detail-card"><h3>Access</h3><p>Compares two users' effective access —profile, role, permission sets, groups and territories— and downloads an equalisation plan as CSV or anonymous Apex.</p></article>
+          <article class="detail-card"><h3>Audit</h3><p>Reads the Setup Audit Trail with filters, day grouping, value diffs and warnings for sensitive changes.</p></article>
+          <article class="detail-card"><h3>Duplicates</h3><p>Groups records that match on a text, email, phone or URL field and lets you review the groups before touching anything.</p></article>
+          <article class="detail-card"><h3>One hub</h3><p>The same session, org and settings for all five tools. No switches to turn off: every tool is available from day one.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="como-funciona">
+      <div class="lang-es">
+        <h2>Cómo funciona</h2>
+        <ol class="steps">
+          <li><strong>Inicia sesión en la org</strong> como siempre, en Chrome o en Firefox/Zen.</li>
+          <li><strong>Abre el hub</strong> desde el icono de la extensión o con el botón flotante de la página.</li>
+          <li><strong>Concede el permiso de cookies</strong> si quieres que consulte la API con tu sesión. Es opcional y se pide desde el propio hub.</li>
+          <li><strong>Elige una tarjeta</strong>. En Compartición, abre un registro y pulsa «Abrir»; el informe se carga con el registro y la org ya puestos.</li>
+        </ol>
+        <h3>Sesión y contenedores</h3>
+        <p>La suite lee la cookie <code>sid</code> de la org abierta en todas las tiendas de cookies del navegador —contenedores de Firefox incluidos— y la usa como <code>Authorization: Bearer</code> contra la API de esa misma org. Si Salesforce solo dejó la sesión en el dominio de Lightning, la extensión crea una sesión de API en segundo plano a través de una página de Setup de la org. El token no sale del navegador.</p>
+        <p>No hay backend, ni OAuth, ni cuentas, ni analítica. La suite no crea, edita ni borra nada en la org.</p>
+      </div>
+      <div class="lang-en">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Sign in to the org</strong> as usual, in Chrome or Firefox/Zen.</li>
+          <li><strong>Open the hub</strong> from the extension icon or the floating button on the page.</li>
+          <li><strong>Grant the cookies permission</strong> if you want it to query the API with your session. It is optional and requested from the hub.</li>
+          <li><strong>Pick a card</strong>. In Sharing, open a record and click “Open”; the report loads with the record and org already in place.</li>
+        </ol>
+        <h3>Session and containers</h3>
+        <p>The suite reads the <code>sid</code> cookie of the open org across every cookie store in the browser —Firefox containers included— and uses it as <code>Authorization: Bearer</code> against that same org's API. If Salesforce only left the session on the Lightning domain, the extension creates an API session in the background through a Setup page of the org. The token never leaves the browser.</p>
+        <p>No backend, OAuth, accounts or analytics. The suite never creates, edits or deletes anything in the org.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="permisos">
+      <div class="lang-es">
+        <h2>Permisos y privacidad</h2>
+        <p><code>storage</code> para la sesión por org (host y versión), la caché de metadatos, los recientes y las preferencias; <code>alarms</code> solo si activas los avisos de Auditoría; y <code>cookies</code> <strong>opcional</strong> para leer únicamente la cookie <code>sid</code> de la org. No se piden <code>tabs</code>, <code>scripting</code> ni <code>activeTab</code>.</p>
+        <p>La política completa, que cubre Lens Suite y ShareLens, está en <a href="../privacy/lens.html">Privacidad de Lens Suite</a>.</p>
+      </div>
+      <div class="lang-en">
+        <h2>Permissions and privacy</h2>
+        <p><code>storage</code> for the per-org session (host and version), metadata cache, recents and preferences; <code>alarms</code> only if you enable Audit alerts; and <code>cookies</code> <strong>optional</strong> to read only the org's <code>sid</code> cookie. No <code>tabs</code>, <code>scripting</code> or <code>activeTab</code>.</p>
+        <p>The full policy, covering both Lens Suite and ShareLens, is in <a href="../privacy/lens.html">Lens Suite Privacy</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
+      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

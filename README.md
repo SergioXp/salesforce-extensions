@@ -1,9 +1,9 @@
 # Salesforce Extensions
 
-Public hub for five small extensions for Salesforce: **AuditLens**, **FastSalesforce**, **DupeLens**,
-**AccessLens** and **ContainerLens**. It hosts the landing page and the centralized privacy policies used
-in the Chrome Web Store and AMO listings. All five ship Chromium and Gecko builds; ContainerLens adds
-Firefox/Zen containers on top of the account launcher.
+Public hub for seven Salesforce extensions: **Lens Suite**, **AuditLens**, **FastSalesforce**, **ShareLens**,
+**DupeLens**, **AccessLens** and **ContainerLens**. It hosts the landing page and the centralized privacy
+policies used in the Chrome Web Store and AMO listings. All of them ship Chromium and Gecko builds;
+ContainerLens adds Firefox/Zen containers on top of the account launcher.
 
 - **Site:** https://sergioxp.github.io/salesforce-extensions/
 - **Source of the site:** [`docs/`](docs/)
@@ -18,11 +18,13 @@ Firefox/Zen containers on top of the account launcher.
 | --- | --- | --- | --- | --- |
 | **AuditLens** | Reads the Salesforce Setup Audit Trail: what changed, who did it and when, with filters, diffs, alerts and export. | Published | [Listing](https://chromewebstore.google.com/detail/auditlens-%E2%80%94-salesforce-au/bdeekaoecfeoecolkdbmgdmkjngmghnc) | [1.3.5 in review](https://addons.mozilla.org/es-ES/firefox/addon/auditlens/) |
 | **FastSalesforce** | Setup shortcuts in the Lightning header plus a sharing inspector: who sees a record, why, field permissions, rules and comparison. | Published | [Listing](https://chromewebstore.google.com/detail/fastsalesforce/lhaaiaigdddccindojgiohffdnkakeec) | [5.2.4 in review](https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/) |
+| **Lens Suite** | Five admin tools in one hub: sharing, Setup shortcuts, access comparison, Setup Audit Trail and duplicates. | Packaged 1.1.0, not submitted | — | — |
+| **ShareLens** | The Sharing module of Lens Suite as a standalone extension: effective access, rules, field permissions and comparison. | Packaged 1.1.0, not submitted | — | — |
 | **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | [Listing](https://chromewebstore.google.com/detail/dupelens-%E2%80%94-find-duplicate/cidkhaalinpccnhhiaidgljkbomlnppg) | [1.0.4 in review](https://addons.mozilla.org/es-ES/firefox/addon/dupelens/) |
 | **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, not published in Chrome (account limit) | — | [1.0.1 in review](https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/) |
-| **ContainerLens** | Salesforce accounts by project with one-click login; on Firefox/Zen it also asks which container each tab opens in and signs in inside it. | Private repo, not published in Chrome (account limit) · 1.2.0 | — | [1.2.0 in review](https://addons.mozilla.org/es-ES/firefox/addon/containerlens/) |
+| **ContainerLens** | Salesforce accounts by project with one-click login; on Firefox/Zen it also asks which container each tab opens in and signs in inside it. | Private repo, Chrome not published (account limit) · 1.5.2 | — | [1.2.0 approved · 1.5.2 ready](https://addons.mozilla.org/es-ES/firefox/addon/containerlens/) |
 
-The four that query Salesforce are **read-only**, use the session already open in the browser, have **no
+The six that query Salesforce are **read-only**, use the session already open in the browser, have **no
 backend, no accounts, no analytics and no telemetry**, and keep their local data in the browser.
 ContainerLens does not call the Salesforce API at all: it opens the account you pick, posts the login form
 you saved (inside its container on Firefox/Zen) and keeps everything local. The Chromium build has no
@@ -38,6 +40,7 @@ centralized pages (Spanish and English on the same page):
 - **DupeLens:** https://sergioxp.github.io/salesforce-extensions/privacy/dupelens.html
 - **AccessLens:** https://sergioxp.github.io/salesforce-extensions/privacy/accesslens.html
 - **ContainerLens:** https://sergioxp.github.io/salesforce-extensions/privacy/containerlens.html
+- **Lens Suite / ShareLens 1.1:** https://sergioxp.github.io/salesforce-extensions/privacy/lens.html
 
 Each extension also has a detail page with a full explanation and screenshot gallery:
 
@@ -46,6 +49,8 @@ Each extension also has a detail page with a full explanation and screenshot gal
 - https://sergioxp.github.io/salesforce-extensions/extensions/dupelens.html
 - https://sergioxp.github.io/salesforce-extensions/extensions/accesslens.html
 - https://sergioxp.github.io/salesforce-extensions/extensions/containerlens.html
+- https://sergioxp.github.io/salesforce-extensions/extensions/lens.html
+- https://sergioxp.github.io/salesforce-extensions/extensions/sharelens.html
 
 Use the matching URL as the **Privacy policy URL** in each Chrome Web Store listing. The pages are
 static, public and do not depend on JavaScript.
@@ -56,10 +61,12 @@ static, public and do not depend on JavaScript.
 salesforce-extensions/
 ├── README.md
 └── docs/                       GitHub Pages root
-    ├── index.html              landing: the five extensions
+    ├── index.html              landing: the seven extensions
     ├── extensions/
     │   ├── auditlens.html      detail page + screenshot gallery
     │   ├── fastsalesforce.html
+    │   ├── lens.html
+    │   ├── sharelens.html
     │   ├── dupelens.html
     │   ├── accesslens.html
     │   └── containerlens.html
@@ -68,6 +75,8 @@ salesforce-extensions/
     │   ├── site.js             ES/EN switch on the landing page
     │   ├── auditlens.png
     │   ├── fastsalesforce.png
+    │   ├── lens.png
+    │   ├── sharelens.png
     │   ├── dupelens.png
     │   ├── accesslens.png
     │   ├── containerlens.png
@@ -75,6 +84,8 @@ salesforce-extensions/
     └── privacy/
         ├── auditlens.html
         ├── fastsalesforce.html
+        ├── lens.html
+        ├── sharelens.html
         ├── dupelens.html
         ├── accesslens.html
         └── containerlens.html
