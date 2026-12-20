@@ -42,9 +42,11 @@
       <h1>¿Quién puede ver este registro de Salesforce y por qué?</h1>
       <p>Mira el acceso efectivo, las reglas de compartición, la jerarquía de roles y los permisos de campo de cualquier registro de Salesforce. Solo lectura.</p>
       <div class="install">
-        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-edge="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Instalar ↗</a>
-        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">También en Firefox (AMO) ↗</a>
-        <small>El botón detecta tu navegador y abre la ficha correcta: Chrome/Edge o Firefox.</small>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
+        <!-- EDGE_PLACEHOLDER: cuando Microsoft apruebe la ficha de Edge, sustituye data-edge-url-placeholder por la URL pública y convierte este span en un enlace <a class="btn btn-secondary" href="URL" target="_blank" rel="noopener">Edge ↗</a>. -->
+        <span class="btn btn-secondary" aria-disabled="true" data-edge-url-placeholder="https://microsoftedge.microsoft.com/addons/detail/PENDIENTE_FICHA_EDGE_LENS_SUITE">Edge · próximamente</span>
+        <small>Botones directos por navegador. La ficha de Edge se enlazará cuando Microsoft la apruebe.</small>
       </div>
       <h2>El problema</h2>
       <p>Un registro es visible para alguien que no debería verlo, o está oculto para quien debería verlo. Leer a mano las reglas de compartición, la jerarquía de roles, los grupos y los permisos de campo lleva mucho tiempo y deja dudas.</p>
@@ -66,18 +68,5 @@
       <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← Todas las extensiones de Salesforce</a></p>
     </article>
   </main>
-  <script>
-  (function () {
-    var btn = document.getElementById('install-btn');
-    if (!btn) return;
-    var ua = navigator.userAgent || '';
-    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
-    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
-    btn.href = url;
-    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
-    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
-    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
-  })();
-  </script>
 </body>
 </html>

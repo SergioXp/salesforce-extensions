@@ -42,9 +42,11 @@
       <h1>Match two users access without checking permission by permission</h1>
       <p>Compare two Salesforce users access and export an equalisation plan as Inspector CSV and anonymous Apex. Included in Lens Suite, read-only.</p>
       <div class="install">
-        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-edge="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Install ↗</a>
-        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">Also on Firefox (AMO) ↗</a>
-        <small>The button detects your browser and opens the right listing: Chrome/Edge or Firefox.</small>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
+        <!-- EDGE_PLACEHOLDER: cuando Microsoft apruebe la ficha de Edge, sustituye data-edge-url-placeholder por la URL pública y convierte este span en un enlace <a class="btn btn-secondary" href="URL" target="_blank" rel="noopener">Edge ↗</a>. -->
+        <span class="btn btn-secondary" aria-disabled="true" data-edge-url-placeholder="https://microsoftedge.microsoft.com/addons/detail/PENDIENTE_FICHA_EDGE_LENS_SUITE">Edge · coming soon</span>
+        <small>Direct buttons per browser. The Edge listing will be linked when Microsoft approves it.</small>
       </div>
       <h2>The problem</h2>
       <p>A new team member must have the same access as a colleague, or an audit asks why two users differ. Opening profiles, permission sets, permission set groups, objects and fields one by one is slow and error-prone.</p>
@@ -66,18 +68,5 @@
       <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← All Salesforce extensions</a></p>
     </article>
   </main>
-  <script>
-  (function () {
-    var btn = document.getElementById('install-btn');
-    if (!btn) return;
-    var ua = navigator.userAgent || '';
-    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
-    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
-    btn.href = url;
-    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
-    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
-    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
-  })();
-  </script>
 </body>
 </html>

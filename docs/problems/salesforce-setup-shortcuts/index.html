@@ -42,9 +42,11 @@
       <h1>Salesforce Setup shortcuts, one click from Lightning</h1>
       <p>Open Setup pages from shortcuts in the Lightning header, search Setup faster and inspect who sees a record and why. Read-only, no backend.</p>
       <div class="install">
-        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" data-edge="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/" href="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" target="_blank" rel="noopener">Install ↗</a>
-        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/" target="_blank" rel="noopener">Also on Firefox (AMO) ↗</a>
-        <small>The button detects your browser and opens the right listing: Chrome/Edge or Firefox.</small>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
+        <!-- EDGE_PLACEHOLDER: cuando Microsoft apruebe la ficha de Edge, sustituye data-edge-url-placeholder por la URL pública y convierte este span en un enlace <a class="btn btn-secondary" href="URL" target="_blank" rel="noopener">Edge ↗</a>. -->
+        <span class="btn btn-secondary" aria-disabled="true" data-edge-url-placeholder="https://microsoftedge.microsoft.com/addons/detail/PENDIENTE_FICHA_EDGE_FASTSALESFORCE">Edge · coming soon</span>
+        <small>Direct buttons per browser. The Edge listing will be linked when Microsoft approves it.</small>
       </div>
       <h2>The problem</h2>
       <p>Admin work means opening Setup many times a day: Sharing Settings, Permission Sets, Login History, Setup Audit Trail. Each visit takes several clicks away from the record you were reviewing.</p>
@@ -66,18 +68,5 @@
       <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← All Salesforce extensions</a></p>
     </article>
   </main>
-  <script>
-  (function () {
-    var btn = document.getElementById('install-btn');
-    if (!btn) return;
-    var ua = navigator.userAgent || '';
-    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
-    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
-    btn.href = url;
-    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
-    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
-    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
-  })();
-  </script>
 </body>
 </html>
