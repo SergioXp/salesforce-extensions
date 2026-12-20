@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AuditLens — Salesforce Setup Audit Trail, legible</title>
-  <meta name="description" content="AuditLens convierte el Setup Audit Trail de Salesforce en una línea de tiempo filtrable, con diffs, ficha de usuario, alertas y exportación. Solo lectura, sin backend.">
+  <title>AuditLens se integra en Lens Suite — Migración</title>
+  <meta name="description" content="AuditLens se retira como extensión independiente: el Setup Audit Trail ahora es un módulo de Lens Suite. Consulta la guía para exportar el historial de auditoría de Salesforce.">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="icon" href="../assets/auditlens.png" type="image/png">
+  <link rel="icon" href="../assets/lens.png" type="image/png">
   <script src="../assets/site.js" defer></script>
   <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/extensions/auditlens.html">
 </head>
@@ -17,9 +17,9 @@
     <div class="wrap">
       <a class="brand" href="../">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg>
         </span>
-        <span>Salesforce Extensions <small>AuditLens</small></span>
+        <span>Salesforce Extensions <small>AuditLens → Lens Suite</small></span>
       </a>
       <nav class="nav" aria-label="Principal / Main">
         <a href="../#extensiones"><span class="lang-es">Extensiones</span><span class="lang-en">Extensions</span></a>
@@ -35,204 +35,71 @@
 
   <main id="main" class="wrap detail-page">
     <nav class="breadcrumb" aria-label="Migas de pan / Breadcrumb">
-      <a href="../">Salesforce Extensions</a><span>/</span><span>AuditLens</span>
+      <a href="../">Salesforce Extensions</a><span>/</span><span>AuditLens → Lens Suite</span>
     </nav>
 
     <section class="detail-hero">
       <div>
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span>
-          <span class="lang-es">Salesforce · Setup Audit Trail</span>
-          <span class="lang-en">Salesforce · Setup Audit Trail</span>
+          <span class="lang-es">Migración · Auditoría</span>
+          <span class="lang-en">Migration · Audit</span>
         </p>
-        <h1>AuditLens</h1>
-        <p class="lede lang-es">El Setup Audit Trail de Salesforce, por fin legible: una línea de tiempo con filtros, diffs y la actividad de cada persona.</p>
-        <p class="lede lang-en">The Salesforce Setup Audit Trail, finally readable: a timeline with filters, diffs and each person's activity.</p>
+        <h1>
+          <span class="lang-es">AuditLens se integra en Lens Suite</span>
+          <span class="lang-en">AuditLens has moved into Lens Suite</span>
+        </h1>
+        <p class="lede lang-es">AuditLens ya no se publica como extensión independiente. El módulo Setup Audit Trail es ahora parte de Lens Suite: la misma línea de tiempo, con una sola instalación y una sola versión para toda la suite.</p>
+        <p class="lede lang-en">AuditLens is no longer published as a standalone extension. The Setup Audit Trail module is now part of Lens Suite: the same timeline, with one install and one version for the whole suite.</p>
         <div class="detail-actions">
-          <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/auditlens/" target="_blank" rel="noopener">Firefox (AMO) ↗</a>
-          <a class="btn btn-secondary" href="../privacy/auditlens.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a>
-          <a class="btn btn-secondary" href="#capturas"><span class="lang-es">Ver capturas</span><span class="lang-en">See screenshots</span></a>
-          <a class="btn btn-secondary" href="#guia"><span class="lang-es">Guía de uso</span><span class="lang-en">User guide</span></a>
+          <a class="btn btn-primary" href="lens.html"><span class="lang-es">Ver Lens Suite</span><span class="lang-en">See Lens Suite</span></a>
+          <a class="btn btn-secondary lang-es" href="../es/problems/salesforce-setup-audit-trail-export/">Guía: exportar el Setup Audit Trail</a>
+          <a class="btn btn-secondary lang-en" href="../problems/salesforce-setup-audit-trail-export/">Guide: export the Setup Audit Trail</a>
+          <a class="btn btn-secondary" href="../privacy/lens.html"><span class="lang-es">Privacidad de Lens Suite</span><span class="lang-en">Lens Suite privacy</span></a>
+          <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Todas las extensiones</span><span class="lang-en">All extensions</span></a>
         </div>
       </div>
       <aside class="detail-side">
         <h2><span class="lang-es">La ficha, en corto</span><span class="lang-en">The short version</span></h2>
         <dl class="detail-facts">
-          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">AMO · 1.3.7 publicada · Chrome sin ficha</span><span class="lang-en">AMO · 1.3.7 live · no Chrome listing</span></dd></div>
-          <div><dt>Chrome</dt><dd>123+ · MV3</dd></div>
+          <div><dt><span class="lang-es">Estado</span><span class="lang-en">Status</span></dt><dd><span class="lang-es">Retirada como extensión independiente</span><span class="lang-en">Retired as a standalone extension</span></dd></div>
+          <div><dt><span class="lang-es">Ahora</span><span class="lang-en">Now</span></dt><dd><span class="lang-es">Módulo Setup Audit Trail de Lens Suite</span><span class="lang-en">Setup Audit Trail module in Lens Suite</span></dd></div>
           <div><dt><span class="lang-es">Modo</span><span class="lang-en">Mode</span></dt><dd><span class="lang-es">Solo lectura</span><span class="lang-en">Read-only</span></dd></div>
-          <div><dt><span class="lang-es">Idiomas</span><span class="lang-en">Languages</span></dt><dd>ES / EN</dd></div>
-          <div><dt><span class="lang-es">Backend</span><span class="lang-en">Backend</span></dt><dd><span class="lang-es">Ninguno</span><span class="lang-en">None</span></dd></div>
+          <div><dt><span class="lang-es">Guía</span><span class="lang-en">Guide</span></dt><dd><span class="lang-es">Exportar el Setup Audit Trail</span><span class="lang-en">Export the Setup Audit Trail</span></dd></div>
         </dl>
-        <p class="detail-note"><span class="lang-es">Necesita una org con API Enabled y View Setup and Configuration.</span><span class="lang-en">Requires an org with API Enabled and View Setup and Configuration.</span></p>
+        <p class="detail-note"><span class="lang-es">La <a href="../privacy/auditlens.html">política de privacidad de AuditLens</a> sigue publicada sin cambios.</span><span class="lang-en">The <a href="../privacy/auditlens.html">AuditLens privacy policy</a> is still published without changes.</span></p>
       </aside>
     </section>
 
     <section class="detail-section">
       <div class="lang-es">
-        <h2>Qué resuelve</h2>
-        <p>Salesforce guarda 180 días de cambios de configuración, pero su pantalla nativa los enseña de 20 en 20, sin búsqueda y sin una vista por persona. AuditLens lee esa misma información con la sesión que ya tienes abierta y la convierte en algo que se puede revisar.</p>
+        <h2>Qué cambia</h2>
+        <p>AuditLens se retiró del catálogo de extensiones. Su módulo de auditoría vive ahora dentro de Lens Suite, junto al resto de herramientas de administración de Salesforce.</p>
         <div class="detail-grid">
-          <article class="detail-card"><h3>Todo el rango, de una vez</h3><p>24 horas, 7, 30, 90 o 180 días, o fechas a medida, con paginación hasta 20.000 entradas.</p></article>
-          <article class="detail-card"><h3>Diferencias legibles</h3><p>Cuando la API trae valor anterior y nuevo, muestra el antes tachado en rojo y el después en verde.</p></article>
-          <article class="detail-card"><h3>Filtros que sirven</h3><p>Texto libre, sección de Setup, usuario, tipo de cambio, «solo sensibles» y «sin paquetes».</p></article>
-          <article class="detail-card"><h3>Ficha de usuario</h3><p>Actividad completa de una persona: creado, modificado, eliminado, accesos, secciones y cambios sensibles.</p></article>
-          <article class="detail-card"><h3>Sus registros</h3><p>Consulta los objetos que elijas y enseña qué registros de negocio creó o modificó esa persona, con enlace directo.</p></article>
-          <article class="detail-card"><h3>Avisos y exportación</h3><p>Contador opcional cada 15 minutos, 30 minutos, 1 hora o 6 horas; CSV para Excel y resumen Markdown.</p></article>
+          <article class="detail-card"><h3>Antes</h3><p>AuditLens era una extensión aparte, con su propia instalación y su propia versión.</p></article>
+          <article class="detail-card"><h3>Ahora</h3><p>Instalas Lens Suite una vez y abres el módulo Setup Audit Trail desde su hub.</p></article>
+          <article class="detail-card"><h3>La misma función</h3><p>Convierte el Setup Audit Trail en una línea de tiempo filtrable, con diffs, ficha de usuario, alertas y exportación. Solo lectura.</p></article>
         </div>
-      </div>
-      <div class="lang-en">
-        <h2>What it solves</h2>
-        <p>Salesforce keeps 180 days of Setup changes, but its native page shows them 20 at a time, with no search and no per-person view. AuditLens reads that same data with the session you already have open and turns it into something you can review.</p>
-        <div class="detail-grid">
-          <article class="detail-card"><h3>The whole range at once</h3><p>24 hours, 7, 30, 90 or 180 days, or custom dates, paging up to 20,000 entries.</p></article>
-          <article class="detail-card"><h3>Readable diffs</h3><p>When the API returns old and new values, it shows the before struck in red and the after in green.</p></article>
-          <article class="detail-card"><h3>Filters that work</h3><p>Free text, Setup section, user, change type, “sensitive only” and “no packages”.</p></article>
-          <article class="detail-card"><h3>User card</h3><p>One person's full activity: created, changed, deleted, access, sections and sensitive changes.</p></article>
-          <article class="detail-card"><h3>Their records</h3><p>Queries the objects you choose and shows which business records that person created or modified, with a direct link.</p></article>
-          <article class="detail-card"><h3>Alerts and export</h3><p>Optional badge every 15 minutes, 30 minutes, 1 hour or 6 hours; Excel-ready CSV and Markdown summary.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="detail-section" id="capturas">
-      <div class="lang-es"><h2>Capturas</h2><p>La interfaz real con una org ficticia y datos inventados. Ninguna captura contiene datos de clientes.</p></div>
-      <div class="lang-en"><h2>Screenshots</h2><p>The real interface with a fictional org and made-up data. No screenshot contains customer data.</p></div>
-      <div class="shot-grid">
-        <figure class="shot shot-wide">
-          <a href="../assets/screenshots/auditlens/01-linea-de-tiempo.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/01-linea-de-tiempo.png" width="1280" height="800" alt="AuditLens: línea de tiempo del Setup Audit Trail"></a>
-          <figcaption><strong><span class="lang-es">Línea de tiempo</span><span class="lang-en">Timeline</span></strong><span class="lang-es">Estadísticas, días agrupados, diffs y etiquetas de riesgo.</span><span class="lang-en">Stats, grouped days, diffs and risk tags.</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <a href="../assets/screenshots/auditlens/02-ficha-usuario.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/02-ficha-usuario.png" width="1280" height="800" loading="lazy" alt="AuditLens: ficha de actividad de un usuario"></a>
-          <figcaption><strong><span class="lang-es">Ficha de usuario</span><span class="lang-en">User card</span></strong><span class="lang-es">Actividad, secciones más tocadas y registros de negocio.</span><span class="lang-en">Activity, busiest sections and business records.</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <a href="../assets/screenshots/auditlens/03-solo-sensibles.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/03-solo-sensibles.png" width="1280" height="800" loading="lazy" alt="AuditLens: filtro Solo sensibles"></a>
-          <figcaption><strong><span class="lang-es">Solo sensibles</span><span class="lang-en">Sensitive only</span></strong><span class="lang-es">Deja borrados, permisos, sharing, login, SSO y cambios de roles.</span><span class="lang-en">Keeps deletions, permissions, sharing, login, SSO and role changes.</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <a href="../assets/screenshots/auditlens/04-detalle.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/04-detalle.png" width="1280" height="800" loading="lazy" alt="AuditLens: detalle con diff antes y después"></a>
-          <figcaption><strong><span class="lang-es">Detalle y diff</span><span class="lang-en">Detail and diff</span></strong><span class="lang-es">El cambio completo y el salto a todo lo de ese usuario.</span><span class="lang-en">The full change and a jump to everything by that user.</span></figcaption>
-        </figure>
-        <figure class="shot shot-wide">
-          <a href="../assets/screenshots/auditlens/05-ayuda-oscuro.png" target="_blank" rel="noopener"><img src="../assets/screenshots/auditlens/05-ayuda-oscuro.png" width="1280" height="800" loading="lazy" alt="AuditLens: tema oscuro y ayuda integrada"></a>
-          <figcaption><strong><span class="lang-es">Tema oscuro y ayuda</span><span class="lang-en">Dark theme and help</span></strong><span class="lang-es">La misma vista en oscuro, con la ayuda que explica filtros y etiquetas.</span><span class="lang-en">The same view in dark mode, with help explaining filters and tags.</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="detail-section">
-      <div class="lang-es">
-        <h2>Cómo funciona</h2>
-        <p>Usa la cookie <code>sid</code> de la org en la que ya tienes sesión para consultar su API REST, en modo solo lectura. No hay backend, OAuth ni cuenta: los datos se procesan en la pestaña de la extensión y no salen del equipo. No hay content scripts ni se inyecta nada en Lightning.</p>
-      </div>
-      <div class="lang-en">
-        <h2>How it works</h2>
-        <p>It uses the <code>sid</code> cookie of the org you are already signed into to query its REST API, read-only. There is no backend, OAuth or account: data is processed in the extension tab and never leaves your machine. There are no content scripts and nothing is injected into Lightning.</p>
-      </div>
-    </section>
-
-    <section class="detail-section" id="guia">
-      <div class="lang-es">
-        <h2>Guía de uso</h2>
-        <p>De abrir la org a tener el informe en un CSV: los pasos, las opciones que hay y lo que la extensión no hace. Todo ocurre en tu navegador, con la sesión de Salesforce que ya tienes abierta.</p>
-        <h3>Paso a paso</h3>
-        <ol class="step-list">
-          <li><strong>Inicia sesión en la org</strong> en este navegador. AuditLens no pide usuario ni contraseña: reutiliza la sesión que Salesforce ya tiene abierta.</li>
-          <li><strong>Abre AuditLens</strong> con el icono de la barra o con <code>Alt+Shift+A</code>. La app se abre en su propia pestaña y detecta la org.</li>
-          <li><strong>Elige el rango</strong>: 24 horas, 7, 30, 90 o 180 días, o dos fechas a medida. Se leen hasta 20.000 entradas, paginando la API hasta el final.</li>
-          <li><strong>Filtra</strong> por texto libre, sección de Setup, usuario, tipo de cambio, «solo sensibles» o «sin paquetes». Los totales de arriba se recalculan con cada filtro.</li>
-          <li><strong>Lee el cambio</strong>: al abrir una entrada se ve el antes tachado en rojo y el después en verde. Pulsa el autor para abrir su ficha de usuario.</li>
-          <li><strong>Investiga a una persona</strong>: la ficha resume su actividad, las secciones que más tocó y, si eliges objetos, los registros que creó o modificó.</li>
-          <li><strong>Exporta</strong> el CSV para Excel o el resumen en Markdown y pégalo en el ticket.</li>
+        <h2>Cómo seguir</h2>
+        <ol>
+          <li>Instala o actualiza Lens Suite desde su <a href="lens.html">página de detalles</a>.</li>
+          <li>Abre el módulo Setup Audit Trail dentro de Lens Suite.</li>
+          <li>Si necesitas el detalle del problema, consulta la <a href="../es/problems/salesforce-setup-audit-trail-export/">guía para exportar el Setup Audit Trail</a>.</li>
         </ol>
-        <h3>Opciones y ajustes</h3>
-        <div class="detail-grid">
-          <article class="detail-card"><h3>Rango y fechas</h3><p>Cinco rangos rápidos y un rango manual. El máximo real lo pone Salesforce: 180 días de histórico.</p></article>
-          <article class="detail-card"><h3>Filtros</h3><p>Texto, sección de Setup, usuario, tipo de cambio (creado, modificado, eliminado, acceso) y paquete instalado. Se combinan entre sí.</p></article>
-          <article class="detail-card"><h3>Solo sensibles</h3><p>Deja borrados, permisos, sharing, login, SSO y cambios de rol: lo que de verdad rompe cosas un lunes.</p></article>
-          <article class="detail-card"><h3>Avisos</h3><p>Contador en el icono cada 15 minutos, 30 minutos, 1 hora o 6 horas. Apagado por defecto; con el navegador cerrado no hay aviso.</p></article>
-          <article class="detail-card"><h3>Tema e idioma</h3><p>Auto, claro u oscuro, y toda la interfaz en español o inglés. El ajuste se guarda en el navegador.</p></article>
-          <article class="detail-card"><h3>Teclado</h3><p><code>/</code> busca, <code>r</code> recarga, <code>?</code> abre la ayuda integrada y <code>Esc</code> la cierra.</p></article>
-        </div>
-        <h3>Qué puedes hacer y qué no</h3>
-        <div class="detail-grid">
-          <article class="detail-card guide-yes">
-            <h3>Sí puedes</h3>
-            <ul class="guide-list">
-              <li>Ver todo el rango de una vez, agrupado por día.</li>
-              <li>Saber quién hizo cada cambio, incluida una suplantación.</li>
-              <li>Comparar el valor anterior y el nuevo cuando la API los trae.</li>
-              <li>Revisar la actividad completa de una persona y sus registros.</li>
-              <li>Exportar a CSV o Markdown y programar avisos de cambios nuevos.</li>
-            </ul>
-          </article>
-          <article class="detail-card guide-no">
-            <h3>No hace</h3>
-            <ul class="guide-list">
-              <li>No modifica nada: solo hace <code>GET</code> y <code>query</code>.</li>
-              <li>No lee más de 180 días: es la retención de Salesforce.</li>
-              <li>No funciona sin sesión abierta ni sin API Enabled.</li>
-              <li>No cruza objetos en una sola consulta de registros.</li>
-              <li>No ve cambios posteriores de otro usuario en un registro.</li>
-            </ul>
-          </article>
-        </div>
       </div>
       <div class="lang-en">
-        <h2>User guide</h2>
-        <p>From opening your org to having the report in a CSV: the steps, the available options and what the extension does not do. Everything runs in your browser, with the Salesforce session you already have open.</p>
-        <h3>Step by step</h3>
-        <ol class="step-list">
-          <li><strong>Sign in to the org</strong> in this browser. AuditLens never asks for a username or password: it reuses the Salesforce session that is already open.</li>
-          <li><strong>Open AuditLens</strong> from the toolbar icon or with <code>Alt+Shift+A</code>. The app opens in its own tab and detects the org.</li>
-          <li><strong>Pick the range</strong>: 24 hours, 7, 30, 90 or 180 days, or two custom dates. Up to 20,000 entries are read, paging the API to the end.</li>
-          <li><strong>Filter</strong> by free text, Setup section, user, change type, “sensitive only” or “no packages”. The totals at the top recompute with every filter.</li>
-          <li><strong>Read the change</strong>: opening an entry shows the before struck in red and the after in green. Click the author to open their user card.</li>
-          <li><strong>Investigate a person</strong>: the card sums up their activity, the busiest sections and, if you choose objects, the records they created or modified.</li>
-          <li><strong>Export</strong> the Excel-ready CSV or the Markdown summary and paste it into the ticket.</li>
+        <h2>What changes</h2>
+        <p>AuditLens was retired from the extension catalog. Its audit module now lives inside Lens Suite, next to the rest of the Salesforce admin tools.</p>
+        <div class="detail-grid">
+          <article class="detail-card"><h3>Before</h3><p>AuditLens was a separate extension, with its own install and its own version.</p></article>
+          <article class="detail-card"><h3>Now</h3><p>You install Lens Suite once and open the Setup Audit Trail module from its hub.</p></article>
+          <article class="detail-card"><h3>The same function</h3><p>Turns Setup Audit Trail into a filterable timeline with diffs, user details, alerts and export. Read-only.</p></article>
+        </div>
+        <h2>How to continue</h2>
+        <ol>
+          <li>Install or update Lens Suite from its <a href="lens.html">detail page</a>.</li>
+          <li>Open the Setup Audit Trail module inside Lens Suite.</li>
+          <li>If you need the full problem guide, read <a href="../problems/salesforce-setup-audit-trail-export/">how to export the Setup Audit Trail</a>.</li>
         </ol>
-        <h3>Options and settings</h3>
-        <div class="detail-grid">
-          <article class="detail-card"><h3>Range and dates</h3><p>Five quick ranges and a manual one. Salesforce sets the real maximum: 180 days of history.</p></article>
-          <article class="detail-card"><h3>Filters</h3><p>Text, Setup section, user, change type (created, changed, deleted, access) and installed package. They combine.</p></article>
-          <article class="detail-card"><h3>Sensitive only</h3><p>Keeps deletions, permissions, sharing, login, SSO and role changes: what actually breaks things on a Monday.</p></article>
-          <article class="detail-card"><h3>Alerts</h3><p>A badge counter every 15 minutes, 30 minutes, 1 hour or 6 hours. Off by default; no alert while the browser is closed.</p></article>
-          <article class="detail-card"><h3>Theme and language</h3><p>Auto, light or dark, and the whole interface in Spanish or English. The choice is stored in the browser.</p></article>
-          <article class="detail-card"><h3>Keyboard</h3><p><code>/</code> searches, <code>r</code> reloads, <code>?</code> opens the built-in help and <code>Esc</code> closes it.</p></article>
-        </div>
-        <h3>What you can and cannot do</h3>
-        <div class="detail-grid">
-          <article class="detail-card guide-yes">
-            <h3>You can</h3>
-            <ul class="guide-list">
-              <li>See the whole range at once, grouped by day.</li>
-              <li>Know who made each change, including an impersonation.</li>
-              <li>Compare the old and new value when the API returns them.</li>
-              <li>Review one person's full activity and their records.</li>
-              <li>Export to CSV or Markdown and schedule alerts for new changes.</li>
-            </ul>
-          </article>
-          <article class="detail-card guide-no">
-            <h3>It does not</h3>
-            <ul class="guide-list">
-              <li>Change anything: it only uses <code>GET</code> and <code>query</code>.</li>
-              <li>Read beyond 180 days: that is Salesforce's retention.</li>
-              <li>Work without an open session or without API Enabled.</li>
-              <li>Cross objects in a single record query.</li>
-              <li>Show later edits by another user on a record.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="detail-callout">
-      <div class="lang-es"><h2>Privacidad y límites</h2><p>Sin analítica, publicidad ni telemetría. La retención de Salesforce es de 180 días: pedir más no devuelve más histórico. Necesita API Enabled y permiso para ver Setup.</p></div>
-      <div class="lang-en"><h2>Privacy and limits</h2><p>No analytics, advertising or telemetry. Salesforce retention is 180 days: asking for more does not return more history. Requires API Enabled and permission to view Setup.</p></div>
-      <div class="detail-actions">
-        <a class="btn btn-secondary" href="../privacy/auditlens.html"><span class="lang-es">Leer la política</span><span class="lang-en">Read the policy</span></a>
-        <a class="btn btn-secondary" href="../#extensiones"><span class="lang-es">Volver a las extensiones</span><span class="lang-en">Back to extensions</span></a>
       </div>
     </section>
   </main>
@@ -240,7 +107,8 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
-      <p><span class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</span><span class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</span></p>
+      <p class="lang-es">Proyecto independiente. No afiliado a Salesforce, Inc.</p>
+      <p class="lang-en">Independent project. Not affiliated with Salesforce, Inc.</p>
       <p><a href="https://ko-fi.com/sergioxp" target="_blank" rel="noopener"><span class="lang-es">Apoya el proyecto en Ko-fi ↗</span><span class="lang-en">Support the project on Ko-fi ↗</span></a></p>
     </div>
   </footer>
