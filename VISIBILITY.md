@@ -9,6 +9,17 @@ archivo solo guarda lo comprobable públicamente y deja columnas vacías para qu
 > Regla: no se inventan métricas. Si un dato no se puede ver desde fuera, la celda queda vacía hasta
 > que Sergio lo copie del panel.
 
+## Estado a 20-12-2026
+
+- **AMO:** publicadas todas las versiones activas: Lens Suite 1.1.4, ContainerLens 1.5.4,
+  FastSalesforce 5.2.9, AccessLens 1.3.2 y X Focus 1.3.1.
+- **Microsoft Edge Add-ons:** **2 de 4 en revisión**: Lens Suite 1.1.4 y ContainerLens 1.5.4. Las fichas
+  de FastSalesforce 5.2.9 y X Focus 1.3.1 se crean a mano en Partner Center esta tarde.
+- **Chrome Web Store:** las tres fichas (FastSalesforce 5.2.9, Lens Suite 1.1.4 y ContainerLens 1.5.4)
+  siguen **en revisión**. La ampliación del límite de publicaciones se **denegó por poco tráfico**;
+  reintentar solo si crece la actividad.
+- **Difusión:** nada publicado fuera sin aprobación de Sergio. Sin telemetría nueva.
+
 ## 1. Inventario de repositorios y despliegue
 
 | Producto | Carpeta / repo | Empaquetado (comando exacto) | Salida | Despliegue |
@@ -42,11 +53,12 @@ node tools/publish-all.mjs --apply               # pide confirmar "publicar"
 - Chrome Web Store: API v2 con service account; solo actualiza ítems existentes (no crea fichas).
 - AMO: `web-ext sign --channel listed` con JWT de la API; adjunta source ZIP donde aplique.
 - La copia a `releases/` es independiente del envío y no se hace sin confirmación explícita.
-- **Edge Add-ons:** API v1.1 con `EDGE_CLIENT_ID` y `EDGE_API_KEY`. El registro ya tiene `edge` para
+- **Edge Add-ons:** API v1.1 con `EDGE_CLIENT_ID` y `EDGE_API_KEY`. El registro tiene `edge` para
   Lens Suite, ContainerLens, FastSalesforce y X Focus; `./suite --plan` y `./suite --doctor` hacen una
-  lectura para comprobar que las credenciales responden, sin subir paquetes. Lens Suite 1.1.4 está
-  enviada y en revisión; ContainerLens, FastSalesforce y X Focus esperan su ficha manual en Partner
-  Center (`productId` y `crxId`).
+  lectura para comprobar que las credenciales responden, sin subir paquetes. **Lens Suite 1.1.4 y
+  ContainerLens 1.5.4 están enviadas y en revisión (2 de 4).** FastSalesforce 5.2.9 y X Focus 1.3.1
+  esperan su ficha manual en Partner Center esta tarde; sus `productId` y `crxId` están marcados como
+  `PENDIENTE_*` en `releases/publish.json` y el script avisa sin fallar al desplegar.
 
 ## 2. Contraste de versiones (20 dic 2026, antes de los cambios de visibilidad)
 
@@ -127,10 +139,43 @@ Cuenta de Partner Center creada y Publish API configurada (credenciales en `edge
 repo). Estado a 20-12-2026:
 
 - **Lens Suite 1.1.4:** enviada y en revisión.
-- **ContainerLens 1.5.4, FastSalesforce 5.2.9 y X Focus 1.3.1:** fichas pendientes de crear a mano en
-  Partner Center. El plan las muestra como pendientes y no falla.
-- Sin métricas de Edge hasta que haya una ficha publicada. La preparación de fichas está en cada
-  `store/EDGE_LISTING.md`.
+- **ContainerLens 1.5.4:** enviada y en revisión.
+- **FastSalesforce 5.2.9 y X Focus 1.3.1:** fichas pendientes de crear a mano en Partner Center esta
+  tarde. El plan las muestra como pendientes, con aviso de `productId` y `crxId` en
+  `releases/publish.json`, y no falla.
+- **Edge: 2 de 4 en revisión.** Sin métricas de Edge hasta que haya una ficha publicada. La preparación
+  de fichas está en cada `store/EDGE_LISTING.md`.
+
+### Plantilla de foto semanal
+
+Copiar esta tabla cada semana y rellenar solo los datos visibles en los paneles. **No se anotan
+instalaciones:** se ignoran por el patrón automatizado de Rumanía (~24/día, SO «Otros», sin usuarios
+semanales). Las métricas útiles son impresiones, vistas y usuarios semanales por tienda.
+
+**Semana:** AAAA-MM-DD a AAAA-MM-DD · **Responsable:** Sergio
+
+| Tienda | Producto | Impresiones | Vistas (Chrome) / Vistas de página (AMO) | Usuarios semanales | Notas |
+| --- | --- | --- | --- | --- | --- |
+| Chrome Web Store | FastSalesforce |  |  |  |  |
+| Chrome Web Store | Lens Suite |  |  |  |  |
+| Chrome Web Store | ContainerLens |  |  |  |  |
+| AMO | Lens Suite |  |  |  |  |
+| AMO | ContainerLens |  |  |  |  |
+| AMO | FastSalesforce |  |  |  |  |
+| AMO | AccessLens |  |  |  |  |
+| AMO | X Focus |  |  |  |  |
+| Edge Add-ons | Lens Suite |  |  |  |  |
+| Edge Add-ons | ContainerLens |  |  |  |  |
+| Edge Add-ons | FastSalesforce |  |  |  |  |
+| Edge Add-ons | X Focus |  |  |  |  |
+
+- **Instalaciones:** celda vacía a propósito; no usar el total de instalaciones para valorar
+  crecimiento por el patrón de Rumanía.
+- **Edge:** rellenar solo cuando la ficha esté aprobada y pública; hasta entonces, dejar la fila vacía.
+- **Chrome:** recordar que la ampliación del límite se denegó por poco tráfico; no pedir otra hasta que
+  crezcan usuarios semanales e impresiones.
+- **Cierre:** apuntar la fecha de la foto y cualquier cambio de versión o de estado de tienda en
+  `## Registro de cambios de visibilidad`.
 
 ## 4. Registro de cambios de visibilidad
 
@@ -139,6 +184,7 @@ repo). Estado a 20-12-2026:
 | 20-12-2026 | 0 | `salesforce-extensions` | Línea base, inventario, comandos y contradicciones documentadas. |
 | 20-12-2026 | 1–6 | Todos | Fichas EN/ES, locales, capturas, Edge, crecimiento en producto, landing por problema, `launch/` y verificación. Ver detalle en cada repo y en el resumen de sesión. |
 | 20-12-2026 | Línea base | `salesforce-extensions` | Métricas del panel de Chrome (20-12-2026), aclaración de AccessLens y estado de Edge. Políticas de privacidad actualizadas. |
+| 20-12-2026 | Foto semanal | `salesforce-extensions` | Plantilla de foto semanal (impresiones, vistas y usuarios semanales; instalaciones ignoradas) y estado de hoy: AMO publicado todo, Edge 2 de 4 en revisión, Chrome en revisión y ampliación denegada por poco tráfico. |
 
 ---
 
@@ -161,15 +207,15 @@ repo). Estado a 20-12-2026:
 - **Bloque 5 — Difusión:** `salesforce/salesforce-extensions/launch/` con 6 piezas EN/ES, capturas y enlaces UTM; versiones por canal (LinkedIn, Trailblazer, r/salesforce, X y plantilla Stack Exchange). Todo en borrador, sin publicar.
 - **Bloque 6 — Empaquetado:** ZIP nuevos en `releases/`: Lens Suite 1.1.4 (Chromium/Gecko), ContainerLens 1.5.4 (Chromium/Gecko), FastSalesforce 5.2.9 (Chromium/Gecko), AccessLens 1.3.2 (solo Gecko), X Focus 1.3.1 (Chromium/Gecko). Manifest en la raíz, versión correcta, sin datos reales ni secretos. `web-ext lint` con 0 errores en Gecko. Tests de Lens Suite: 25/25.
 
-### Pendiente de Sergio
+### Pendiente de Sergio (estado a 20-12-2026)
 
-1. Confirmar en el panel de Chrome el estado de las fichas y subir Lens Suite 1.1.4, ContainerLens 1.5.4 y FastSalesforce 5.2.9.
-2. Subir a AMO Lens Suite 1.1.4, ContainerLens 1.5.4, FastSalesforce 5.2.9 y X Focus 1.3.1; subir AccessLens 1.3.2 (solo AMO, con aviso de migración). Retirar o despublicar las fichas de ShareLens, AuditLens y DupeLens cuando lo decida.
-3. Edge: Lens Suite ya está enviada y en revisión. Crear a mano en Partner Center las fichas de ContainerLens, FastSalesforce y X Focus con sus ZIP de Chromium y añadir sus `productId` y `crxId` a `releases/publish.json`.
-4. Completar las métricas de AMO y Edge; la línea base de Chrome ya está en este documento.
-5. Revisar y aprobar pieza a pieza los borradores de `launch/`. No se ha publicado nada.
+1. **AMO:** ya publicado todo (Lens Suite 1.1.4, ContainerLens 1.5.4, FastSalesforce 5.2.9, AccessLens 1.3.2 y X Focus 1.3.1). Retirar o despublicar las fichas antiguas de ShareLens, AuditLens y DupeLens cuando lo decida.
+2. **Chrome:** las tres fichas siguen en revisión (FastSalesforce 5.2.9, Lens Suite 1.1.4 y ContainerLens 1.5.4). Confirmar su estado en el panel. La ampliación del límite está denegada por poco tráfico.
+3. **Edge:** Lens Suite 1.1.4 y ContainerLens 1.5.4 están en revisión (2 de 4). Crear a mano en Partner Center las fichas de FastSalesforce 5.2.9 y X Focus 1.3.1 con sus ZIP de Chromium y pasar `productId` y `crxId` para sustituir los `PENDIENTE_*` de `releases/publish.json`.
+4. **Métricas:** rellenar la plantilla de foto semanal con los paneles de Chrome, AMO y Edge cuando haya datos; la línea base de Chrome ya está en este documento.
+5. **Difusión:** revisar y aprobar pieza a pieza `launch/`. La pieza 01 está final ES/EN; nada se ha publicado.
 6. Decidir si quiere dominio propio; `DOMAIN.md` deja el plan sin ejecutar.
 
 ### Próxima foto de métricas
 
-**20-01-2027** (panel de Chrome/AMO/Edge: usuarios, impresiones, vistas de página, valoraciones y reseñas; revisión de usuarios de AccessLens a ~1 mes de quedar solo en AMO).
+**Semanal:** usar la plantilla de foto semanal. **Revisión amplia: 20-01-2027** (panel de Chrome/AMO/Edge: usuarios, impresiones, vistas de página, valoraciones y reseñas; revisión de usuarios de AccessLens a ~1 mes de quedar solo en AMO).
