@@ -135,9 +135,9 @@ instalaciones, impresiones, clics, valoraciones y reseñas. La preparación est�
 
 - **Catálogo final (todas las tiendas):** Lens Suite, ContainerLens y FastSalesforce. Fuera de Salesforce: X Focus.
 - **Retiradas como productos separados:** ShareLens, AuditLens y DupeLens. Sus módulos (Sharing inspector, Setup Audit Trail, Duplicate finder) viven dentro de Lens Suite. Sus `store/CHROME_WEB_STORE.md` y `store/AMO_LISTING.md` son ahora avisos de retirada, sin fichas ni envíos nuevos. No hay ZIP suyos en `releases/`.
-- **AccessLens:** temporalmente solo en AMO (Firefox), con aviso de migración a Lens Suite en la ficha y en la ayuda de la extensión. Sin ficha de Chrome ni Edge. Versión 1.1.3 (unificada con la suite).
+- **AccessLens:** temporalmente solo en AMO (Firefox), con aviso de migración a Lens Suite en la ficha y en la ayuda de la extensión. Sin ficha de Chrome ni Edge. Versión 1.3.2 (renumerada desde 1.1.3 porque AMO publica la 1.3.1).
 - **Edge Add-ons:** solo Lens Suite, ContainerLens, FastSalesforce y X Focus tienen `store/EDGE_LISTING.md`.
-- **Código y versión de la suite:** un único repo, `salesforce/lens-suite`, versión 1.1.3. Se eliminó el target ShareLens del build. Los repos ShareLens/AuditLens/DupeLens quedan congelados como históricos.
+- **Código y versión de la suite:** un único repo, `salesforce/lens-suite`, versión 1.1.4. Se eliminó el target ShareLens del build. Los repos ShareLens/AuditLens/DupeLens quedan congelados como históricos. Paridad funcional auditada y diferencias portadas a los módulos de la suite.
 
 ### Bloques completados
 
@@ -146,12 +146,12 @@ instalaciones, impresiones, clics, valoraciones y reseñas. La preparación est�
 - **Bloque 3 — Crecimiento:** kit común `growth.js` en Lens Suite (Chromium/Gecko), ContainerLens, FastSalesforce, AccessLens y X Focus: onboarding una vez, reseña tras valor o 3.ª sesión (una vez, con «No volver a mostrar», enlace según navegador), «Más herramientas» y soporte, novedades solo en cambios mayor/menor. Verificado con harness Node y `web-ext lint` sin errores; no se probó la instalación interactiva en Chrome/Firefox reales.
 - **Bloque 4 — Landing:** 6 guías por problema EN/ES en `salesforce-extensions/docs/problems/<slug>/` y `docs/es/problems/<slug>/`, más `hide-x-sidebars` en el hub de X Focus. Incluyen hreflang/canonical, OG, JSON-LD SoftwareApplication + FAQPage, botón que detecta navegador, captura ficticia y FAQ. `sitemap.xml`, `robots.txt` y canonical en todas las páginas. Políticas en las mismas URLs. Documento de dominio propio en `salesforce/salesforce-extensions/DOMAIN.md`.
 - **Bloque 5 — Difusión:** `salesforce/salesforce-extensions/launch/` con 6 piezas EN/ES, capturas y enlaces UTM; versiones por canal (LinkedIn, Trailblazer, r/salesforce, X y plantilla Stack Exchange). Todo en borrador, sin publicar.
-- **Bloque 6 — Empaquetado:** ZIP nuevos en `releases/`: Lens Suite 1.1.3 (Chromium/Gecko), ContainerLens 1.5.4 (Chromium/Gecko), FastSalesforce 5.2.9 (Chromium/Gecko), AccessLens 1.1.3 (solo Gecko), X Focus 1.3.1 (Chromium/Gecko). Manifest en la raíz, versión correcta, sin datos reales ni secretos. `web-ext lint` con 0 errores en Gecko. Tests de Lens Suite: 20/20.
+- **Bloque 6 — Empaquetado:** ZIP nuevos en `releases/`: Lens Suite 1.1.4 (Chromium/Gecko), ContainerLens 1.5.4 (Chromium/Gecko), FastSalesforce 5.2.9 (Chromium/Gecko), AccessLens 1.3.2 (solo Gecko), X Focus 1.3.1 (Chromium/Gecko). Manifest en la raíz, versión correcta, sin datos reales ni secretos. `web-ext lint` con 0 errores en Gecko. Tests de Lens Suite: 25/25.
 
 ### Pendiente de Sergio
 
-1. Confirmar en el panel de Chrome el estado de las fichas y subir Lens Suite 1.1.3, ContainerLens 1.5.4 y FastSalesforce 5.2.9.
-2. Subir a AMO Lens Suite 1.1.3, ContainerLens 1.5.4, FastSalesforce 5.2.9 y X Focus 1.3.1; subir AccessLens 1.1.3 (solo AMO, con aviso de migración). Retirar o despublicar las fichas de ShareLens, AuditLens y DupeLens cuando lo decida.
+1. Confirmar en el panel de Chrome el estado de las fichas y subir Lens Suite 1.1.4, ContainerLens 1.5.4 y FastSalesforce 5.2.9.
+2. Subir a AMO Lens Suite 1.1.4, ContainerLens 1.5.4, FastSalesforce 5.2.9 y X Focus 1.3.1; subir AccessLens 1.3.2 (solo AMO, con aviso de migración). Retirar o despublicar las fichas de ShareLens, AuditLens y DupeLens cuando lo decida.
 3. Crear la cuenta de Microsoft Partner Center y publicar manualmente Lens Suite, ContainerLens, FastSalesforce y X Focus con los ZIP de Chromium; después se puede activar la API de Edge.
 4. Rellenar las métricas del panel en las tablas de línea base de este documento.
 5. Revisar y aprobar pieza a pieza los borradores de `launch/`. No se ha publicado nada.
