@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salesforce Setup Audit Trail export: who changed what and when · Salesforce Extensions</title>
+  <meta name="description" content="Read the 180-day Setup Audit Trail with diffs, filters, alerts and CSV export. Included in Lens Suite, read-only and with no backend.">
+  <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">
+  <link rel="alternate" hreflang="en" href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">
+  <link rel="alternate" hreflang="es" href="https://sergioxp.github.io/salesforce-extensions/es/problems/salesforce-setup-audit-trail-export/">
+  <link rel="alternate" hreflang="x-default" href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">
+  <meta property="og:title" content="Salesforce Setup Audit Trail export: who changed what and when">
+  <meta property="og:description" content="Read the 180-day Setup Audit Trail with diffs, filters, alerts and CSV export. Included in Lens Suite, read-only and with no backend.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">
+  <meta property="og:image" content="https://sergioxp.github.io/salesforce-extensions/assets/problems/salesforce-setup-audit-trail-export.png">
+  <link rel="icon" href="https://sergioxp.github.io/salesforce-extensions/assets/lens.png" type="image/png">
+  <link rel="stylesheet" href="https://sergioxp.github.io/salesforce-extensions/assets/site.css">
+  <style>
+.legal{max-width:820px;margin:0 auto;padding:28px 22px 60px;line-height:1.65}
+.legal h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .4em}
+.legal h2{margin-top:1.8em;font-size:1.3rem}
+.legal ul{padding-left:1.2em}.legal li{margin:.35em 0}
+.legal .install{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.legal .install small{display:block;color:var(--ink-soft);margin-top:6px}
+.legal figure{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.legal figure img{display:block;width:100%;height:auto}
+.legal figcaption{padding:10px 14px;font-size:.88rem;color:var(--ink-soft)}
+.legal .faq details{border-top:1px solid var(--line);padding:12px 0}
+.legal .faq summary{font-weight:700;cursor:pointer}
+.legal .callout{padding:14px 16px;border-radius:12px;background:var(--brand-soft);margin:18px 0}
+.legal nav.crumbs{font-size:.9rem;margin-bottom:12px}
+.legal nav.crumbs a{color:var(--brand)}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Lens Suite — Salesforce Sharing, Audit & Admin Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Edge, Firefox","url":"https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/","image":"https://sergioxp.github.io/salesforce-extensions/assets/problems/salesforce-setup-audit-trail-export.png","description":"Read the 180-day Setup Audit Trail with diffs, filters, alerts and CSV export. Included in Lens Suite, read-only and with no backend.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sergio González Hidalgo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the CSV export local?","acceptedAnswer":{"@type":"Answer","text":"Yes. The CSV is created in your browser and downloaded to your computer. Nothing is sent to a server."}},{"@type":"Question","name":"Does it require extra permissions?","acceptedAnswer":{"@type":"Answer","text":"It reads Salesforce with your current session and uses local storage and alarms for local alert checks. No new backend or account."}},{"@type":"Question","name":"Where is the standalone AuditLens extension?","acceptedAnswer":{"@type":"Answer","text":"It is retired. The Setup Audit Trail module now lives in Lens Suite, with the same author and one version for the whole suite."}}]}]}</script>
+</head>
+<body>
+  <main id="main" class="legal" lang="en">
+    <nav class="crumbs"><a href="https://sergioxp.github.io/salesforce-extensions/">Salesforce Extensions</a> · <a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">All Salesforce extensions</a></nav>
+    <article>
+      <p class="eyebrow">Lens Suite · Problem guide</p>
+      <h1>Salesforce Setup Audit Trail export, readable at last</h1>
+      <p>Read the 180-day Setup Audit Trail with diffs, filters, alerts and CSV export. Included in Lens Suite, read-only and with no backend.</p>
+      <div class="install">
+        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-edge="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Install ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">Also on Firefox (AMO) ↗</a>
+        <small>The button detects your browser and opens the right listing: Chrome/Edge or Firefox.</small>
+      </div>
+      <h2>The problem</h2>
+      <p>Setup changes are hard to review. The audit trail lists many rows, and a field change often looks like one long text line. Finding who changed a permission set or a sharing rule takes too long.</p>
+      <h2>How people solve it by hand today</h2>
+      <p>Review Setup Audit Trail in Setup, filter by date, open rows one by one and copy the text to a spreadsheet. Rebuilding a before/after view and finding sensitive changes is manual work.</p>
+      <h2>How the extension solves it</h2>
+      <p>Lens Suite includes the Setup Audit Trail module: a full 180-day timeline with field-level diffs, filters by user, date and action, alerts for sensitive changes and CSV export. It uses the Setup Audit Trail you already have access to.</p>
+      <figure>
+        <img src="https://sergioxp.github.io/salesforce-extensions/assets/problems/salesforce-setup-audit-trail-export.png" alt="Salesforce Setup Audit Trail export: who changed what and when — screenshot with fictional data" loading="lazy">
+        <figcaption>Screenshot with fictional data. Read-only, no backend, no accounts and no telemetry.</figcaption>
+      </figure>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Is the CSV export local?</summary><p>Yes. The CSV is created in your browser and downloaded to your computer. Nothing is sent to a server.</p></details>
+<details><summary>Does it require extra permissions?</summary><p>It reads Salesforce with your current session and uses local storage and alarms for local alert checks. No new backend or account.</p></details>
+<details><summary>Where is the standalone AuditLens extension?</summary><p>It is retired. The Setup Audit Trail module now lives in Lens Suite, with the same author and one version for the whole suite.</p></details></div>
+      <div class="callout">
+        <a href="https://sergioxp.github.io/salesforce-extensions/privacy/lens.html">Privacy policy</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/">Who can see this record</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">Find existing duplicates</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/compare-two-salesforce-users-permissions/">Compare two users</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/multiple-salesforce-orgs-same-browser-containers/">Multiple orgs with containers</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">Setup shortcuts</a>
+      </div>
+      <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← All Salesforce extensions</a></p>
+    </article>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById('install-btn');
+    if (!btn) return;
+    var ua = navigator.userAgent || '';
+    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
+    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
+    btn.href = url;
+    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
+    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salesforce Setup shortcuts in the Lightning header · Salesforce Extensions</title>
+  <meta name="description" content="Open Setup pages from shortcuts in the Lightning header, search Setup faster and inspect who sees a record and why. Read-only, no backend.">
+  <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">
+  <link rel="alternate" hreflang="en" href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">
+  <link rel="alternate" hreflang="es" href="https://sergioxp.github.io/salesforce-extensions/es/problems/salesforce-setup-shortcuts/">
+  <link rel="alternate" hreflang="x-default" href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">
+  <meta property="og:title" content="Salesforce Setup shortcuts in the Lightning header">
+  <meta property="og:description" content="Open Setup pages from shortcuts in the Lightning header, search Setup faster and inspect who sees a record and why. Read-only, no backend.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">
+  <meta property="og:image" content="https://sergioxp.github.io/salesforce-extensions/assets/problems/salesforce-setup-shortcuts.png">
+  <link rel="icon" href="https://sergioxp.github.io/salesforce-extensions/assets/lens.png" type="image/png">
+  <link rel="stylesheet" href="https://sergioxp.github.io/salesforce-extensions/assets/site.css">
+  <style>
+.legal{max-width:820px;margin:0 auto;padding:28px 22px 60px;line-height:1.65}
+.legal h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .4em}
+.legal h2{margin-top:1.8em;font-size:1.3rem}
+.legal ul{padding-left:1.2em}.legal li{margin:.35em 0}
+.legal .install{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.legal .install small{display:block;color:var(--ink-soft);margin-top:6px}
+.legal figure{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.legal figure img{display:block;width:100%;height:auto}
+.legal figcaption{padding:10px 14px;font-size:.88rem;color:var(--ink-soft)}
+.legal .faq details{border-top:1px solid var(--line);padding:12px 0}
+.legal .faq summary{font-weight:700;cursor:pointer}
+.legal .callout{padding:14px 16px;border-radius:12px;background:var(--brand-soft);margin:18px 0}
+.legal nav.crumbs{font-size:.9rem;margin-bottom:12px}
+.legal nav.crumbs a{color:var(--brand)}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"FastSalesforce — Salesforce Setup Shortcuts & Sharing","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Edge, Firefox","url":"https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/","image":"https://sergioxp.github.io/salesforce-extensions/assets/problems/salesforce-setup-shortcuts.png","description":"Open Setup pages from shortcuts in the Lightning header, search Setup faster and inspect who sees a record and why. Read-only, no backend.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sergio González Hidalgo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work in Chrome, Edge and Firefox?","acceptedAnswer":{"@type":"Answer","text":"Yes. FastSalesforce is published on the Chrome Web Store and on AMO for Firefox. The same Chromium package is prepared for Edge Add-ons."}},{"@type":"Question","name":"Is it read-only?","acceptedAnswer":{"@type":"Answer","text":"Yes. It reads with the session already open in your browser and does not change records or Setup."}},{"@type":"Question","name":"Does it send data anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. There is no telemetry, no analytics and no backend."}}]}]}</script>
+</head>
+<body>
+  <main id="main" class="legal" lang="en">
+    <nav class="crumbs"><a href="https://sergioxp.github.io/salesforce-extensions/">Salesforce Extensions</a> · <a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">All Salesforce extensions</a></nav>
+    <article>
+      <p class="eyebrow">Lens Suite · Problem guide</p>
+      <h1>Salesforce Setup shortcuts, one click from Lightning</h1>
+      <p>Open Setup pages from shortcuts in the Lightning header, search Setup faster and inspect who sees a record and why. Read-only, no backend.</p>
+      <div class="install">
+        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" data-edge="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/" href="https://chromewebstore.google.com/detail/fastsalesforce-%E2%80%94-setup-sh/lhaaiaigdddccindojgiohffdnkakeec" target="_blank" rel="noopener">Install ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/fastsalesforce/" target="_blank" rel="noopener">Also on Firefox (AMO) ↗</a>
+        <small>The button detects your browser and opens the right listing: Chrome/Edge or Firefox.</small>
+      </div>
+      <h2>The problem</h2>
+      <p>Admin work means opening Setup many times a day: Sharing Settings, Permission Sets, Login History, Setup Audit Trail. Each visit takes several clicks away from the record you were reviewing.</p>
+      <h2>How people solve it by hand today</h2>
+      <p>Keep browser bookmarks to Setup pages, open a new tab, find the page again and return to the record. Context is lost on every switch.</p>
+      <h2>How the extension solves it</h2>
+      <p>FastSalesforce adds Setup shortcuts to the Lightning header and includes a sharing inspector: who sees a record, why, and with which field permissions. It works with your current Salesforce session and has no backend.</p>
+      <figure>
+        <img src="https://sergioxp.github.io/salesforce-extensions/assets/problems/salesforce-setup-shortcuts.png" alt="Salesforce Setup shortcuts in the Lightning header — screenshot with fictional data" loading="lazy">
+        <figcaption>Screenshot with fictional data. Read-only, no backend, no accounts and no telemetry.</figcaption>
+      </figure>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Does it work in Chrome, Edge and Firefox?</summary><p>Yes. FastSalesforce is published on the Chrome Web Store and on AMO for Firefox. The same Chromium package is prepared for Edge Add-ons.</p></details>
+<details><summary>Is it read-only?</summary><p>Yes. It reads with the session already open in your browser and does not change records or Setup.</p></details>
+<details><summary>Does it send data anywhere?</summary><p>No. There is no telemetry, no analytics and no backend.</p></details></div>
+      <div class="callout">
+        <a href="https://sergioxp.github.io/salesforce-extensions/privacy/fastsalesforce.html">Privacy policy</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/">Who can see this record</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">Setup Audit Trail export</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">Find existing duplicates</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/compare-two-salesforce-users-permissions/">Compare two users</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/multiple-salesforce-orgs-same-browser-containers/">Multiple orgs with containers</a>
+      </div>
+      <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← All Salesforce extensions</a></p>
+    </article>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById('install-btn');
+    if (!btn) return;
+    var ua = navigator.userAgent || '';
+    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
+    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
+    btn.href = url;
+    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
+    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
+  })();
+  </script>
+</body>
+</html>

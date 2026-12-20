@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find existing duplicate records in Salesforce · Salesforce Extensions</title>
+  <meta name="description" content="Find duplicate records that already exist in any Salesforce object and field. Read-only: nothing is merged or deleted. Included in Lens Suite.">
+  <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">
+  <link rel="alternate" hreflang="en" href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">
+  <link rel="alternate" hreflang="es" href="https://sergioxp.github.io/salesforce-extensions/es/problems/find-existing-duplicate-records-salesforce/">
+  <link rel="alternate" hreflang="x-default" href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">
+  <meta property="og:title" content="Find existing duplicate records in Salesforce">
+  <meta property="og:description" content="Find duplicate records that already exist in any Salesforce object and field. Read-only: nothing is merged or deleted. Included in Lens Suite.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">
+  <meta property="og:image" content="https://sergioxp.github.io/salesforce-extensions/assets/problems/find-existing-duplicate-records-salesforce.png">
+  <link rel="icon" href="https://sergioxp.github.io/salesforce-extensions/assets/lens.png" type="image/png">
+  <link rel="stylesheet" href="https://sergioxp.github.io/salesforce-extensions/assets/site.css">
+  <style>
+.legal{max-width:820px;margin:0 auto;padding:28px 22px 60px;line-height:1.65}
+.legal h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .4em}
+.legal h2{margin-top:1.8em;font-size:1.3rem}
+.legal ul{padding-left:1.2em}.legal li{margin:.35em 0}
+.legal .install{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.legal .install small{display:block;color:var(--ink-soft);margin-top:6px}
+.legal figure{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.legal figure img{display:block;width:100%;height:auto}
+.legal figcaption{padding:10px 14px;font-size:.88rem;color:var(--ink-soft)}
+.legal .faq details{border-top:1px solid var(--line);padding:12px 0}
+.legal .faq summary{font-weight:700;cursor:pointer}
+.legal .callout{padding:14px 16px;border-radius:12px;background:var(--brand-soft);margin:18px 0}
+.legal nav.crumbs{font-size:.9rem;margin-bottom:12px}
+.legal nav.crumbs a{color:var(--brand)}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Lens Suite — Salesforce Sharing, Audit & Admin Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Edge, Firefox","url":"https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/","image":"https://sergioxp.github.io/salesforce-extensions/assets/problems/find-existing-duplicate-records-salesforce.png","description":"Find duplicate records that already exist in any Salesforce object and field. Read-only: nothing is merged or deleted. Included in Lens Suite.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sergio González Hidalgo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will it merge or delete my records?","acceptedAnswer":{"@type":"Answer","text":"No. The module is strictly read-only. You decide what to do with each group outside the extension."}},{"@type":"Question","name":"Can I scan custom objects and fields?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick the object and the field you want to check. Standard and custom objects use the same flow."}},{"@type":"Question","name":"Is DupeLens still available?","acceptedAnswer":{"@type":"Answer","text":"DupeLens is retired as a standalone extension. Its module is part of Lens Suite."}}]}]}</script>
+</head>
+<body>
+  <main id="main" class="legal" lang="en">
+    <nav class="crumbs"><a href="https://sergioxp.github.io/salesforce-extensions/">Salesforce Extensions</a> · <a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">All Salesforce extensions</a></nav>
+    <article>
+      <p class="eyebrow">Lens Suite · Problem guide</p>
+      <h1>Duplicates that already exist: duplicate rules act too late</h1>
+      <p>Find duplicate records that already exist in any Salesforce object and field. Read-only: nothing is merged or deleted. Included in Lens Suite.</p>
+      <div class="install">
+        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-edge="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Install ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">Also on Firefox (AMO) ↗</a>
+        <small>The button detects your browser and opens the right listing: Chrome/Edge or Firefox.</small>
+      </div>
+      <h2>The problem</h2>
+      <p>Duplicate rules check records when someone creates or edits them. The duplicates already in your org stay there and break reports, assignments and customer history.</p>
+      <h2>How people solve it by hand today</h2>
+      <p>Run SOQL queries or reports per object and field, export the results and compare values in a spreadsheet. Repeating this for every field is slow and easy to get wrong.</p>
+      <h2>How the extension solves it</h2>
+      <p>Lens Suite includes the Duplicate finder module: scan any object and field for repeated values, review groups side by side and export a CSV. Nothing is merged, updated or deleted.</p>
+      <figure>
+        <img src="https://sergioxp.github.io/salesforce-extensions/assets/problems/find-existing-duplicate-records-salesforce.png" alt="Find existing duplicate records in Salesforce — screenshot with fictional data" loading="lazy">
+        <figcaption>Screenshot with fictional data. Read-only, no backend, no accounts and no telemetry.</figcaption>
+      </figure>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Will it merge or delete my records?</summary><p>No. The module is strictly read-only. You decide what to do with each group outside the extension.</p></details>
+<details><summary>Can I scan custom objects and fields?</summary><p>Yes. Pick the object and the field you want to check. Standard and custom objects use the same flow.</p></details>
+<details><summary>Is DupeLens still available?</summary><p>DupeLens is retired as a standalone extension. Its module is part of Lens Suite.</p></details></div>
+      <div class="callout">
+        <a href="https://sergioxp.github.io/salesforce-extensions/privacy/lens.html">Privacy policy</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/">Who can see this record</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">Setup Audit Trail export</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/compare-two-salesforce-users-permissions/">Compare two users</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/multiple-salesforce-orgs-same-browser-containers/">Multiple orgs with containers</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">Setup shortcuts</a>
+      </div>
+      <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← All Salesforce extensions</a></p>
+    </article>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById('install-btn');
+    if (!btn) return;
+    var ua = navigator.userAgent || '';
+    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
+    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
+    btn.href = url;
+    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
+    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
+  })();
+  </script>
+</body>
+</html>

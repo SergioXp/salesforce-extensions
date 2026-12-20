@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Salesforce Extensions — Lens Suite, AuditLens, FastSalesforce, ShareLens, DupeLens, AccessLens y ContainerLens</title>
+  <title>Salesforce Extensions — Lens Suite, ContainerLens y FastSalesforce</title>
   <meta name="description" content="Extensiones para Salesforce: suite de administración con compartición, Setup, accesos, auditoría y duplicados; Setup Audit Trail, atajos de Setup, inspector de compartición, búsqueda de duplicados, comparación de accesos y cuentas por proyecto con una sesión por contenedor en Firefox/Zen. Sin backend y sin telemetría.">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" href="assets/auditlens.png" type="image/png">
   <script src="assets/site.js" defer></script>
+  <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido / Skip to content</a>
@@ -41,8 +42,8 @@
       <section class="hero" aria-labelledby="hero-title">
         <p class="eyebrow">
           <span class="dot" aria-hidden="true"></span>
-          <span class="lang-es">7 extensiones · Salesforce · sin backend</span>
-          <span class="lang-en">7 extensions · Salesforce · no backend</span>
+          <span class="lang-es">3 extensiones · Salesforce · sin backend</span>
+          <span class="lang-en">3 extensions · Salesforce · no backend</span>
         </p>
 
         <h1 id="hero-title">
@@ -83,53 +84,11 @@
       <section id="extensiones" aria-labelledby="extensions-title">
         <div class="section-head">
           <h2 id="extensions-title"><span class="lang-es">Las extensiones</span><span class="lang-en">The extensions</span></h2>
-          <p class="lang-es">Cada una resuelve una cosa. Se instalan por separado y no comparten datos entre sí.</p>
-          <p class="lang-en">Each one solves one thing. They install separately and do not share data with each other.</p>
+          <p class="lang-es">Tres productos: Lens Suite reúne compartición, Setup, auditoría, accesos y duplicados. ContainerLens y FastSalesforce cubren cuentas y atajos de Setup.</p>
+          <p class="lang-en">Three products: Lens Suite brings sharing, Setup, audit, access and duplicates together. ContainerLens and FastSalesforce cover accounts and Setup shortcuts.</p>
         </div>
 
         <div class="cards">
-          <article class="card" id="auditlens">
-            <div class="card-top">
-              <img class="card-icon" src="assets/auditlens.png" width="52" height="52" alt="AuditLens">
-              <span class="status status-live">
-                <span class="lang-es">Publicada</span>
-                <span class="lang-en">Live</span>
-              </span>
-            </div>
-
-            <div class="lang-es">
-              <h3>AuditLens</h3>
-              <p class="tagline">El Setup Audit Trail, por fin legible.</p>
-              <ul class="feature-list">
-                <li>Hasta 180 días y 20.000 cambios, agrupados por día.</li>
-                <li>Diff de valores, filtros por usuario, sección y riesgo.</li>
-                <li>Ficha de actividad por persona y sus registros.</li>
-                <li>CSV para Excel, resumen Markdown y avisos opcionales.</li>
-              </ul>
-            </div>
-            <div class="lang-en">
-              <h3>AuditLens</h3>
-              <p class="tagline">The Setup Audit Trail, finally readable.</p>
-              <ul class="feature-list">
-                <li>Up to 180 days and 20,000 changes, grouped by day.</li>
-                <li>Value diffs, filters by user, section and risk.</li>
-                <li>Per-person activity card and their records.</li>
-                <li>Excel-ready CSV, Markdown summary and optional alerts.</li>
-              </ul>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/auditlens/" target="_blank" rel="noopener">
-                Firefox (AMO) ↗
-              </a>
-              <a class="btn btn-secondary" href="extensions/auditlens.html">
-                <span class="lang-es">Ver detalles</span><span class="lang-en">Learn more</span>
-              </a>
-              <a class="btn btn-secondary" href="privacy/auditlens.html">
-                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
-              </a>
-            </div>
-          </article>
 
           <article class="card" id="fastsalesforce">
             <div class="card-top">
@@ -223,135 +182,6 @@
             </div>
           </article>
 
-          <article class="card" id="sharelens">
-            <div class="card-top">
-              <img class="card-icon" src="assets/sharelens.png" width="52" height="52" alt="ShareLens">
-              <span class="status status-live">
-                <span class="lang-es">Publicada</span>
-                <span class="lang-en">Live</span>
-              </span>
-            </div>
-
-            <div class="lang-es">
-              <h3>ShareLens</h3>
-              <p class="tagline">Solo compartición: quién ve un registro y por qué.</p>
-              <ul class="feature-list">
-                <li>Acceso efectivo, jerarquía, grupos, territorios y equipos.</li>
-                <li>Origen de cada permiso y diagnóstico de la denegación.</li>
-                <li>Reglas, permisos de campo y comparador de dos usuarios.</li>
-                <li>El módulo de Compartición de Lens Suite, en su propio paquete.</li>
-              </ul>
-            </div>
-            <div class="lang-en">
-              <h3>ShareLens</h3>
-              <p class="tagline">Sharing only: who sees a record and why.</p>
-              <ul class="feature-list">
-                <li>Effective access, hierarchy, groups, territories and teams.</li>
-                <li>Where each permission comes from, plus denial diagnosis.</li>
-                <li>Rules, field permissions and two-user comparison.</li>
-                <li>The Sharing module of Lens Suite, as its own package.</li>
-              </ul>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/sharelens-salesforce-sharing/" target="_blank" rel="noopener">
-                Firefox (AMO) ↗
-              </a>
-              <a class="btn btn-secondary" href="extensions/sharelens.html">
-                <span class="lang-es">Ver detalles</span><span class="lang-en">Learn more</span>
-              </a>
-              <a class="btn btn-secondary" href="privacy/lens.html">
-                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="card" id="dupelens">
-            <div class="card-top">
-              <img class="card-icon" src="assets/dupelens.png" width="52" height="52" alt="DupeLens">
-              <span class="status status-live">
-                <span class="lang-es">Publicada</span>
-                <span class="lang-en">Live</span>
-              </span>
-            </div>
-
-            <div class="lang-es">
-              <h3>DupeLens</h3>
-              <p class="tagline">Buscador de duplicados de Salesforce: los que ya existen.</p>
-              <ul class="feature-list">
-                <li>Cualquier objeto y campo agrupable, estándar o custom.</li>
-                <li>Normaliza emails, teléfonos, URLs y texto para agrupar variantes.</li>
-                <li>Grupos revisables con propietario, fechas y enlace al registro.</li>
-                <li>CSV, resumen Markdown y solo lectura: no fusiona ni borra.</li>
-              </ul>
-            </div>
-            <div class="lang-en">
-              <h3>DupeLens</h3>
-              <p class="tagline">Salesforce duplicate finder: the ones already there.</p>
-              <ul class="feature-list">
-                <li>Any groupable standard or custom object and field.</li>
-                <li>Normalizes emails, phones, URLs and text to group variants.</li>
-                <li>Reviewable groups with owner, dates and a record link.</li>
-                <li>CSV, Markdown summary and read-only: no merge, no delete.</li>
-              </ul>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/dupelens/" target="_blank" rel="noopener">
-                Firefox (AMO) ↗
-              </a>
-              <a class="btn btn-secondary" href="extensions/dupelens.html">
-                <span class="lang-es">Ver detalles</span><span class="lang-en">Learn more</span>
-              </a>
-              <a class="btn btn-secondary" href="privacy/dupelens.html">
-                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="card" id="accesslens">
-            <div class="card-top">
-              <img class="card-icon" src="assets/accesslens.png" width="52" height="52" alt="AccessLens">
-              <span class="status status-live">
-                <span class="lang-es">AMO publicada · 1.0.3</span>
-                <span class="lang-en">AMO live · 1.0.3</span>
-              </span>
-            </div>
-
-            <div class="lang-es">
-              <h3>AccessLens</h3>
-              <p class="tagline">El acceso de dos usuarios, comparado.</p>
-              <ul class="feature-list">
-                <li>Perfil, rol, permission sets, PSG, grupos, colas y territorios.</li>
-                <li>CRUD y FLS como evidencia, con el contenedor que concede cada permiso.</li>
-                <li>Altas marcadas; bajas y cambio de perfil/rol, desmarcados.</li>
-                <li>Plan en CSV para Inspector y Apex de comprobación y aplicación.</li>
-              </ul>
-            </div>
-            <div class="lang-en">
-              <h3>AccessLens</h3>
-              <p class="tagline">Two users' access, compared.</p>
-              <ul class="feature-list">
-                <li>Profile, role, permission sets, PSGs, groups, queues and territories.</li>
-                <li>CRUD and FLS as evidence, with the container that grants each permission.</li>
-                <li>Adds selected by default; removals and profile/role changes are not.</li>
-                <li>Inspector CSV plan plus check and apply Apex scripts.</li>
-              </ul>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-primary" href="https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/" target="_blank" rel="noopener">
-                Firefox (AMO) ↗
-              </a>
-              <a class="btn btn-secondary" href="extensions/accesslens.html">
-                <span class="lang-es">Ver detalles</span><span class="lang-en">Learn more</span>
-              </a>
-              <a class="btn btn-secondary" href="privacy/accesslens.html">
-                <span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span>
-              </a>
-            </div>
-          </article>
-
           <article class="card" id="containerlens">
             <div class="card-top">
               <img class="card-icon" src="assets/containerlens.png" width="52" height="52" alt="ContainerLens">
@@ -397,6 +227,43 @@
               </a>
             </div>
           </article>
+
+          <article class="card" id="modulos">
+            <div class="card-top">
+              <span class="status status-live"><span class="lang-es">Integrados</span><span class="lang-en">Integrated</span></span>
+            </div>
+            <div class="lang-es">
+              <h3>Módulos dentro de Lens Suite</h3>
+              <p class="tagline">ShareLens, AuditLens y DupeLens se retiran como extensiones separadas. Sus módulos (Sharing inspector, Setup Audit Trail y Duplicate finder) están dentro de Lens Suite.</p>
+              <p class="tagline">AccessLens se mantiene temporalmente solo en Firefox (AMO) con un aviso de migración a Lens Suite.</p>
+            </div>
+            <div class="lang-en">
+              <h3>Modules inside Lens Suite</h3>
+              <p class="tagline">ShareLens, AuditLens and DupeLens are retired as standalone extensions. Their modules (Sharing inspector, Setup Audit Trail and Duplicate finder) live inside Lens Suite.</p>
+              <p class="tagline">AccessLens stays temporarily on Firefox (AMO) only, with a migration notice to Lens Suite.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="extensions/lens.html"><span class="lang-es">Ver Lens Suite</span><span class="lang-en">See Lens Suite</span> ↗</a>
+              <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/" target="_blank" rel="noopener">AccessLens (AMO) ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="guias" aria-labelledby="guides-title">
+        <div class="section-head">
+          <h2 id="guides-title"><span class="lang-es">Guías por problema</span><span class="lang-en">Problem guides</span></h2>
+          <p class="lang-es">Cada guía explica el problema, cómo se resuelve a mano y cómo lo resuelve Lens Suite, ContainerLens o FastSalesforce.</p>
+          <p class="lang-en">Each guide explains the problem, how people solve it by hand and how Lens Suite, ContainerLens or FastSalesforce solves it.</p>
+        </div>
+        <div class="privacy-links">
+          <a href="problems/who-can-see-this-salesforce-record/"><span class="lang-es">Quién puede ver este registro</span><span class="lang-en">Who can see this record</span></a>
+          <a href="problems/salesforce-setup-audit-trail-export/"><span class="lang-es">Exportar Setup Audit Trail</span><span class="lang-en">Setup Audit Trail export</span></a>
+          <a href="problems/find-existing-duplicate-records-salesforce/"><span class="lang-es">Buscar duplicados existentes</span><span class="lang-en">Find existing duplicates</span></a>
+          <a href="problems/compare-two-salesforce-users-permissions/"><span class="lang-es">Comparar dos usuarios</span><span class="lang-en">Compare two users</span></a>
+          <a href="problems/multiple-salesforce-orgs-same-browser-containers/"><span class="lang-es">Varias orgs con contenedores</span><span class="lang-en">Multiple orgs with containers</span></a>
+          <a href="problems/salesforce-setup-shortcuts/"><span class="lang-es">Atajos de Setup</span><span class="lang-en">Setup shortcuts</span></a>
+          <a href="es/problems/who-can-see-this-salesforce-record/">ES · <span class="lang-es">Quién ve este registro</span><span class="lang-en">Spanish guide</span></a>
         </div>
       </section>
 

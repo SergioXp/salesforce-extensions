@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparar los permisos de dos usuarios de Salesforce · Salesforce Extensions</title>
+  <meta name="description" content="Compara el acceso de dos usuarios de Salesforce y exporta un plan de igualación en CSV para Inspector y Apex anónimo. Incluido en Lens Suite, solo lectura.">
+  <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/es/problems/compare-two-salesforce-users-permissions/">
+  <link rel="alternate" hreflang="en" href="https://sergioxp.github.io/salesforce-extensions/problems/compare-two-salesforce-users-permissions/">
+  <link rel="alternate" hreflang="es" href="https://sergioxp.github.io/salesforce-extensions/es/problems/compare-two-salesforce-users-permissions/">
+  <link rel="alternate" hreflang="x-default" href="https://sergioxp.github.io/salesforce-extensions/problems/compare-two-salesforce-users-permissions/">
+  <meta property="og:title" content="Comparar los permisos de dos usuarios de Salesforce">
+  <meta property="og:description" content="Compara el acceso de dos usuarios de Salesforce y exporta un plan de igualación en CSV para Inspector y Apex anónimo. Incluido en Lens Suite, solo lectura.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sergioxp.github.io/salesforce-extensions/es/problems/compare-two-salesforce-users-permissions/">
+  <meta property="og:image" content="https://sergioxp.github.io/salesforce-extensions/assets/problems/compare-two-salesforce-users-permissions.png">
+  <link rel="icon" href="https://sergioxp.github.io/salesforce-extensions/assets/lens.png" type="image/png">
+  <link rel="stylesheet" href="https://sergioxp.github.io/salesforce-extensions/assets/site.css">
+  <style>
+.legal{max-width:820px;margin:0 auto;padding:28px 22px 60px;line-height:1.65}
+.legal h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .4em}
+.legal h2{margin-top:1.8em;font-size:1.3rem}
+.legal ul{padding-left:1.2em}.legal li{margin:.35em 0}
+.legal .install{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.legal .install small{display:block;color:var(--ink-soft);margin-top:6px}
+.legal figure{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.legal figure img{display:block;width:100%;height:auto}
+.legal figcaption{padding:10px 14px;font-size:.88rem;color:var(--ink-soft)}
+.legal .faq details{border-top:1px solid var(--line);padding:12px 0}
+.legal .faq summary{font-weight:700;cursor:pointer}
+.legal .callout{padding:14px 16px;border-radius:12px;background:var(--brand-soft);margin:18px 0}
+.legal nav.crumbs{font-size:.9rem;margin-bottom:12px}
+.legal nav.crumbs a{color:var(--brand)}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Lens Suite — Salesforce Sharing, Audit & Admin Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Edge, Firefox","url":"https://sergioxp.github.io/salesforce-extensions/es/problems/compare-two-salesforce-users-permissions/","image":"https://sergioxp.github.io/salesforce-extensions/assets/problems/compare-two-salesforce-users-permissions.png","description":"Compara el acceso de dos usuarios de Salesforce y exporta un plan de igualación en CSV para Inspector y Apex anónimo. Incluido en Lens Suite, solo lectura.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sergio González Hidalgo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿El Apex se ejecuta solo?","acceptedAnswer":{"@type":"Answer","text":"No. Obtienes los archivos para revisarlos y ejecutarlos tú cuando decidas. La extensión solo lee."}},{"@type":"Question","name":"¿Qué pasa con AccessLens?","acceptedAnswer":{"@type":"Answer","text":"AccessLens se mantiene temporalmente en AMO (Firefox) con un aviso de migración. Compare user access está ahora dentro de Lens Suite en Chrome, Edge y Firefox."}},{"@type":"Question","name":"¿Necesito un permiso especial?","acceptedAnswer":{"@type":"Answer","text":"Necesitas acceso a los datos de usuarios y permisos que ya puedes ver en Setup. La extensión no salta los permisos de Salesforce."}}]}]}</script>
+</head>
+<body>
+  <main id="main" class="legal" lang="es">
+    <nav class="crumbs"><a href="https://sergioxp.github.io/salesforce-extensions/">Salesforce Extensions</a> · <a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">Todas las extensiones de Salesforce</a></nav>
+    <article>
+      <p class="eyebrow">Lens Suite · Guía del problema</p>
+      <h1>Igualar el acceso de dos usuarios sin ir permiso a permiso</h1>
+      <p>Compara el acceso de dos usuarios de Salesforce y exporta un plan de igualación en CSV para Inspector y Apex anónimo. Incluido en Lens Suite, solo lectura.</p>
+      <div class="install">
+        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-edge="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Instalar ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">También en Firefox (AMO) ↗</a>
+        <small>El botón detecta tu navegador y abre la ficha correcta: Chrome/Edge o Firefox.</small>
+      </div>
+      <h2>El problema</h2>
+      <p>Un nuevo miembro del equipo debe tener el mismo acceso que un compañero, o una auditoría pregunta por qué dos usuarios difieren. Abrir perfiles, permission sets, grupos, objetos y campos uno a uno es lento y propenso a errores.</p>
+      <h2>Cómo se resuelve hoy a mano</h2>
+      <p>Listar permission sets y perfiles de ambos usuarios, comparar permisos de objetos y campos en Setup, apuntar las diferencias y preparar los cambios a mano.</p>
+      <h2>Cómo lo resuelve la extensión</h2>
+      <p>Lens Suite incluye Compare user access: elige dos usuarios, mira las diferencias en permission sets, objetos y campos y genera un plan de igualación en CSV para Inspector y Apex anónimo. La extensión nunca aplica cambios por sí sola.</p>
+      <figure>
+        <img src="https://sergioxp.github.io/salesforce-extensions/assets/problems/compare-two-salesforce-users-permissions.png" alt="Comparar los permisos de dos usuarios de Salesforce — captura con datos ficticios" loading="lazy">
+        <figcaption>Captura con datos ficticios. Solo lectura, sin backend, sin cuentas y sin telemetría.</figcaption>
+      </figure>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿El Apex se ejecuta solo?</summary><p>No. Obtienes los archivos para revisarlos y ejecutarlos tú cuando decidas. La extensión solo lee.</p></details>
+<details><summary>¿Qué pasa con AccessLens?</summary><p>AccessLens se mantiene temporalmente en AMO (Firefox) con un aviso de migración. Compare user access está ahora dentro de Lens Suite en Chrome, Edge y Firefox.</p></details>
+<details><summary>¿Necesito un permiso especial?</summary><p>Necesitas acceso a los datos de usuarios y permisos que ya puedes ver en Setup. La extensión no salta los permisos de Salesforce.</p></details></div>
+      <div class="callout">
+        <a href="https://sergioxp.github.io/salesforce-extensions/privacy/lens.html">Política de privacidad</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/">Quién ve este registro</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">Exportar Setup Audit Trail</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">Buscar duplicados existentes</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/multiple-salesforce-orgs-same-browser-containers/">Varias orgs con contenedores</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">Atajos de Setup</a>
+      </div>
+      <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← Todas las extensiones de Salesforce</a></p>
+    </article>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById('install-btn');
+    if (!btn) return;
+    var ua = navigator.userAgent || '';
+    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
+    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
+    btn.href = url;
+    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
+    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Quién puede ver este registro de Salesforce y por qué? · Salesforce Extensions</title>
+  <meta name="description" content="Mira el acceso efectivo, las reglas de compartición, la jerarquía de roles y los permisos de campo de cualquier registro de Salesforce. Solo lectura.">
+  <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/es/problems/who-can-see-this-salesforce-record/">
+  <link rel="alternate" hreflang="en" href="https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/">
+  <link rel="alternate" hreflang="es" href="https://sergioxp.github.io/salesforce-extensions/es/problems/who-can-see-this-salesforce-record/">
+  <link rel="alternate" hreflang="x-default" href="https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/">
+  <meta property="og:title" content="¿Quién puede ver este registro de Salesforce y por qué?">
+  <meta property="og:description" content="Mira el acceso efectivo, las reglas de compartición, la jerarquía de roles y los permisos de campo de cualquier registro de Salesforce. Solo lectura.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sergioxp.github.io/salesforce-extensions/es/problems/who-can-see-this-salesforce-record/">
+  <meta property="og:image" content="https://sergioxp.github.io/salesforce-extensions/assets/problems/who-can-see-this-salesforce-record.png">
+  <link rel="icon" href="https://sergioxp.github.io/salesforce-extensions/assets/lens.png" type="image/png">
+  <link rel="stylesheet" href="https://sergioxp.github.io/salesforce-extensions/assets/site.css">
+  <style>
+.legal{max-width:820px;margin:0 auto;padding:28px 22px 60px;line-height:1.65}
+.legal h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:.2em 0 .4em}
+.legal h2{margin-top:1.8em;font-size:1.3rem}
+.legal ul{padding-left:1.2em}.legal li{margin:.35em 0}
+.legal .install{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.legal .install small{display:block;color:var(--ink-soft);margin-top:6px}
+.legal figure{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.legal figure img{display:block;width:100%;height:auto}
+.legal figcaption{padding:10px 14px;font-size:.88rem;color:var(--ink-soft)}
+.legal .faq details{border-top:1px solid var(--line);padding:12px 0}
+.legal .faq summary{font-weight:700;cursor:pointer}
+.legal .callout{padding:14px 16px;border-radius:12px;background:var(--brand-soft);margin:18px 0}
+.legal nav.crumbs{font-size:.9rem;margin-bottom:12px}
+.legal nav.crumbs a{color:var(--brand)}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Lens Suite — Salesforce Sharing, Audit & Admin Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Edge, Firefox","url":"https://sergioxp.github.io/salesforce-extensions/es/problems/who-can-see-this-salesforce-record/","image":"https://sergioxp.github.io/salesforce-extensions/assets/problems/who-can-see-this-salesforce-record.png","description":"Mira el acceso efectivo, las reglas de compartición, la jerarquía de roles y los permisos de campo de cualquier registro de Salesforce. Solo lectura.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sergio González Hidalgo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cambia algo en mi org?","acceptedAnswer":{"@type":"Answer","text":"No. Es de solo lectura. No actualiza registros, compartición ni metadatos."}},{"@type":"Question","name":"¿Necesito una cuenta o un servidor?","acceptedAnswer":{"@type":"Answer","text":"No. No hay backend, ni cuenta, ni telemetría. La extensión usa la sesión que ya está abierta en tu navegador."}},{"@type":"Question","name":"¿Está también como extensión separada?","acceptedAnswer":{"@type":"Answer","text":"El inspector de compartición es un módulo dentro de Lens Suite. Hay un solo repositorio y una sola versión (1.1.3)."}}]}]}</script>
+</head>
+<body>
+  <main id="main" class="legal" lang="es">
+    <nav class="crumbs"><a href="https://sergioxp.github.io/salesforce-extensions/">Salesforce Extensions</a> · <a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">Todas las extensiones de Salesforce</a></nav>
+    <article>
+      <p class="eyebrow">Lens Suite · Guía del problema</p>
+      <h1>¿Quién puede ver este registro de Salesforce y por qué?</h1>
+      <p>Mira el acceso efectivo, las reglas de compartición, la jerarquía de roles y los permisos de campo de cualquier registro de Salesforce. Solo lectura.</p>
+      <div class="install">
+        <a id="install-btn" class="btn btn-primary" data-chrome="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-edge="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" data-firefox="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" href="https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd" target="_blank" rel="noopener">Instalar ↗</a>
+        <a class="btn btn-secondary" href="https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/" target="_blank" rel="noopener">También en Firefox (AMO) ↗</a>
+        <small>El botón detecta tu navegador y abre la ficha correcta: Chrome/Edge o Firefox.</small>
+      </div>
+      <h2>El problema</h2>
+      <p>Un registro es visible para alguien que no debería verlo, o está oculto para quien debería verlo. Leer a mano las reglas de compartición, la jerarquía de roles, los grupos y los permisos de campo lleva mucho tiempo y deja dudas.</p>
+      <h2>Cómo se resuelve hoy a mano</h2>
+      <p>Abre Setup, revisa la compartición del objeto, mira la jerarquía de roles, inspecciona los grupos públicos y después comprueba la seguridad de campo de cada perfil o permission set. Es fácil olvidar una vía.</p>
+      <h2>Cómo lo resuelve la extensión</h2>
+      <p>Lens Suite abre un registro y muestra el acceso efectivo con el motivo de cada vía: propiedad, jerarquía de roles, reglas de compartición y grupos. También muestra el acceso denegado. Solo lee con la sesión de Salesforce que ya tienes abierta.</p>
+      <figure>
+        <img src="https://sergioxp.github.io/salesforce-extensions/assets/problems/who-can-see-this-salesforce-record.png" alt="¿Quién puede ver este registro de Salesforce y por qué? — captura con datos ficticios" loading="lazy">
+        <figcaption>Captura con datos ficticios. Solo lectura, sin backend, sin cuentas y sin telemetría.</figcaption>
+      </figure>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cambia algo en mi org?</summary><p>No. Es de solo lectura. No actualiza registros, compartición ni metadatos.</p></details>
+<details><summary>¿Necesito una cuenta o un servidor?</summary><p>No. No hay backend, ni cuenta, ni telemetría. La extensión usa la sesión que ya está abierta en tu navegador.</p></details>
+<details><summary>¿Está también como extensión separada?</summary><p>El inspector de compartición es un módulo dentro de Lens Suite. Hay un solo repositorio y una sola versión (1.1.3).</p></details></div>
+      <div class="callout">
+        <a href="https://sergioxp.github.io/salesforce-extensions/privacy/lens.html">Política de privacidad</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-audit-trail-export/">Exportar Setup Audit Trail</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/find-existing-duplicate-records-salesforce/">Buscar duplicados existentes</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/compare-two-salesforce-users-permissions/">Comparar dos usuarios</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/multiple-salesforce-orgs-same-browser-containers/">Varias orgs con contenedores</a> · <a href="https://sergioxp.github.io/salesforce-extensions/problems/salesforce-setup-shortcuts/">Atajos de Setup</a>
+      </div>
+      <p><a href="https://sergioxp.github.io/salesforce-extensions/#extensiones">← Todas las extensiones de Salesforce</a></p>
+    </article>
+  </main>
+  <script>
+  (function () {
+    var btn = document.getElementById('install-btn');
+    if (!btn) return;
+    var ua = navigator.userAgent || '';
+    var browser = /Firefox\//.test(ua) ? 'firefox' : (/Edg\//.test(ua) ? 'edge' : 'chrome');
+    var url = btn.getAttribute('data-' + browser) || btn.getAttribute('data-chrome');
+    btn.href = url;
+    var lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    var names = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
+    btn.textContent = (lang === 'es' ? 'Instalar en ' : 'Install on ') + names[browser] + ' ↗';
+  })();
+  </script>
+</body>
+</html>

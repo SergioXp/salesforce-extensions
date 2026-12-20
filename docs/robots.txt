@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sergioxp.github.io/salesforce-extensions/sitemap.xml
