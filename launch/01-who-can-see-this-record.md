@@ -1,91 +1,63 @@
-# Pieza 01 · Who can see this record, and why / ¿Quién puede ver este registro y por qué?
+# Pieza 01 · Who can see this record, and why? / ¿Quién puede ver este registro y por qué?
 
 - Producto: **Lens Suite**
 - Captura: [`img/who-can-see-this-salesforce-record.png`](img/who-can-see-this-salesforce-record.png) (1280×800, datos ficticios)
-- Guía con UTM: https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=linkedin&utm_medium=social&utm_campaign=visibility
-- Estado: **borrador**. No publicado. Requiere aprobación de Sergio pieza a pieza.
+- Primera ubicación recomendada: **LinkedIn (ES y EN)**. Reutilizable en Trailblazer Community.
+- Estado: **final, listo para aprobación de Sergio**. No publicado.
+- Nota de uso: en Stack Exchange, responde primero con los pasos manuales y deja el enlace al final; solo si la respuesta resuelve de verdad la pregunta.
 
-## LinkedIn (ES)
+## Versión final ES
 
-Abres una Account con el cliente. Un usuario dice que no la ve. Otro la ve y no debería. Leer a mano reglas de compartición, jerarquía de roles, grupos y permisos de campo lleva una hora y deja dudas.
+![Captura de Lens Suite: quién puede ver un registro de Salesforce y por qué, con datos ficticios](img/who-can-see-this-salesforce-record.png)
 
-Lens Suite responde en el registro: acceso efectivo, el motivo de cada vía y los permisos de campo. Solo lectura, con la sesión de Salesforce ya abierta en el navegador. Sin backend, sin cuenta, sin telemetría.
+**¿Quién puede ver este registro de Salesforce y por qué?**
 
-Probarlo gratis, sin cuenta y sin backend: https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=linkedin&utm_medium=social&utm_campaign=visibility
+Abrir una Account con el cliente y descubrir que un usuario no la ve —o que la ve quien no debería— suele acabar en una hora revisando Setup. Estas son las comprobaciones que puedes hacer a mano, sin instalar nada:
 
-*Autoría: Sergio González Hidalgo. Extensión gratuita; no hay incentivos por reseñas.*
+1. Abre **Setup → Sharing Settings** del objeto y revisa el OWD, las reglas de compartición y el acceso de invitados.
+2. Mira la **jerarquía de roles**: el propietario del registro y quién está por encima.
+3. Revisa **grupos públicos, territorios, colas y equipos** del usuario.
+4. Comprueba si tiene **View All** o **Modify All** por perfil o permission set.
+5. Baja al detalle y revisa los **permisos de campo (FLS)** del perfil y de sus permission sets.
 
----
+Si con eso ya lo tienes claro, no necesitas ninguna herramienta. Cuando el caso se repite, Lens Suite muestra el acceso efectivo en el propio registro y explica el motivo de cada vía —propietario, jerarquía, reglas, grupos, territorios y FLS—, incluido por qué se deniega. Es de solo lectura y usa la sesión de Salesforce que ya tienes abierta en el navegador.
 
-## LinkedIn (EN)
+Probarlo gratis: https://sergioxp.github.io/salesforce-extensions/es/problems/who-can-see-this-salesforce-record/?utm_source=linkedin&utm_medium=social&utm_campaign=visibility
 
-You open an Account with the client. A user says they cannot see it. Another user sees it and should not. Reading sharing rules, role hierarchy, groups and field permissions by hand takes an hour and still leaves doubt.
-
-Lens Suite answers the question in the record: effective access, the reason for each path and field permissions. Read-only, using the Salesforce session already open in the browser. No backend, no account, no telemetry.
-
-Try it free, no account and no backend: https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=linkedin&utm_medium=social&utm_campaign=visibility
-
-*Author: Sergio González Hidalgo. Free extension; no review incentives.*
-
----
-
-## Trailblazer Community (ES)
-
-Abres una Account con el cliente. Un usuario dice que no la ve. Otro la ve y no debería. Leer a mano reglas de compartición, jerarquía de roles, grupos y permisos de campo lleva una hora y deja dudas.
-
-Lens Suite responde en el registro: acceso efectivo, el motivo de cada vía y los permisos de campo. Solo lectura, con la sesión de Salesforce ya abierta en el navegador. Sin backend, sin cuenta, sin telemetría.
-
-Instalación y preguntas frecuentes: https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=trailblazer&utm_medium=community&utm_campaign=visibility
-
-Soy el autor de la extensión (Sergio González Hidalgo). Es gratuita y de solo lectura; no pido datos ni hay backend.
+*Autoría: Sergio González Hidalgo. Extensión gratuita y de solo lectura; sin backend, sin cuenta y sin telemetría. No hay incentivos por reseñas.*
 
 ---
 
-## Trailblazer Community (EN)
+## Versión final EN
 
-You open an Account with the client. A user says they cannot see it. Another user sees it and should not. Reading sharing rules, role hierarchy, groups and field permissions by hand takes an hour and still leaves doubt.
+![Lens Suite screenshot: who can see a Salesforce record and why, with fictional data](img/who-can-see-this-salesforce-record.png)
 
-Lens Suite answers the question in the record: effective access, the reason for each path and field permissions. Read-only, using the Salesforce session already open in the browser. No backend, no account, no telemetry.
+**Who can see this Salesforce record, and why?**
 
-Install and FAQ: https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=trailblazer&utm_medium=community&utm_campaign=visibility
+You open an Account with the client and find that one user cannot see it — or that someone who should not see it can. Checking it by hand usually takes an hour in Setup. These are the checks you can run yourself, without installing anything:
 
-I am the author of the extension (Sergio González Hidalgo). It is free and read-only; no data is requested and there is no backend.
+1. Open **Setup → Sharing Settings** for the object and review the OWD, sharing rules and guest access.
+2. Check the **role hierarchy**: who owns the record and who sits above them.
+3. Review the user's **public groups, territories, queues and teams**.
+4. Check whether the user has **View All** or **Modify All** through a profile or permission set.
+5. Go one level deeper and review **field-level security (FLS)** for the profile and its permission sets.
 
----
+If that settles it, you do not need a tool. When the case repeats, Lens Suite shows effective access on the record itself and explains the reason for every path — owner, hierarchy, rules, groups, territories and FLS — including why access is denied. It is read-only and uses the Salesforce session already open in your browser.
 
-## r/salesforce (EN)
+Try it free: https://sergioxp.github.io/salesforce-extensions/problems/who-can-see-this-salesforce-record/?utm_source=linkedin&utm_medium=social&utm_campaign=visibility
 
-You open an Account with the client. A user says they cannot see it. Another user sees it and should not. Reading sharing rules, role hierarchy, groups and field permissions by hand takes an hour and still leaves doubt.
-
-Lens Suite answers the question in the record: effective access, the reason for each path and field permissions. Read-only, using the Salesforce session already open in the browser. No backend, no account, no telemetry.
-
-Guide and install: https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=reddit&utm_medium=social&utm_campaign=visibility
-
-I am the author (Sergio González Hidalgo). The extension is free, read-only and has no backend, no account and no telemetry. Feedback is welcome.
+*Author: Sergio González Hidalgo. Free, read-only extension; no backend, no account and no telemetry. No review incentives.*
 
 ---
 
-## X (ES / EN)
+## Variantes UTM para el resto de canales
 
-ES: Lens Suite responde en el registro: acceso efectivo, el motivo de cada vía y los permisos de campo. Solo lectura, con la sesión de Salesforce ya abierta en el navegador. Sin backend, sin cuenta, sin telemetría.
+Cambia solo `utm_source` y `utm_medium`; conserva `utm_campaign=visibility`.
 
-https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=x&utm_medium=social&utm_campaign=visibility
-
-EN: Lens Suite answers the question in the record: effective access, the reason for each path and field permissions. Read-only, using the Salesforce session already open in the browser. No backend, no account, no telemetry.
-
-https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=x&utm_medium=social&utm_campaign=visibility
-
----
-
-## Plantilla de respuesta para Salesforce Stack Exchange
-
-> Regla: responder primero el problema, sin enlace hasta el final, y declarar la autoría. Solo usar si la respuesta resuelve de verdad la pregunta.
-
-**ES**
-
-Para saber qué ocurre, revisa primero [paso manual concreto]. Si quieres verlo en un solo sitio, Lens Suite muestra [resultado] en solo lectura con la sesión abierta. Es gratuita y sin backend. Soy el autor de la extensión; la guía está en https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=stackexchange&utm_medium=answer&utm_campaign=visibility por si te sirve, y la respuesta manual de arriba funciona sin instalar nada.
-
-**EN**
-
-To check this, start with [specific manual step]. If you want it in one place, Lens Suite shows [result] read-only with your open session. It is free and has no backend. I am the author of the extension; the guide is at https://sergioxp.github.io/salesforce-extensions/who-can-see-this-salesforce-record?utm_source=stackexchange&utm_medium=answer&utm_campaign=visibility if useful, and the manual answer above works without installing anything.
-
+| Canal | `utm_source` | `utm_medium` |
+| --- | --- | --- |
+| LinkedIn | `linkedin` | `social` |
+| Trailblazer Community | `trailblazer` | `community` |
+| Reddit | `reddit` | `social` |
+| X | `x` | `social` |
+| Salesforce Stack Exchange | `stackexchange` | `answer` |
