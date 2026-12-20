@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacidad de ContainerLens / ContainerLens Privacy Policy</title>
-  <meta name="description" content="Política de privacidad de ContainerLens, extensión de Salesforce para Chromium y Firefox/Zen: cuentas por proyecto y, en Gecko, una sesión por contenedor. ContainerLens privacy policy, in Spanish and English.">
+  <meta name="description" content="Política de privacidad de ContainerLens para Microsoft Edge (Chromium) y, con las diferencias del build Gecko, Firefox/Zen: cuentas por proyecto, contraseña local y contenedores. ContainerLens privacy policy, in Spanish and English.">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" href="../assets/containerlens.png" type="image/png">
   <link rel="canonical" href="https://sergioxp.github.io/salesforce-extensions/privacy/containerlens.html">
@@ -48,16 +48,16 @@
           <h2>Política de privacidad de ContainerLens</h2>
           <p class="policy-meta"><span><strong>Última actualización:</strong> 20 de diciembre de 2026</span><span><strong>Versión:</strong> 1.5.4</span></p>
 
-          <p>ContainerLens guarda cuentas de Salesforce y las abre con un clic. En Firefox y Zen, además, pregunta en qué <strong>contenedor</strong> del navegador abrir cada pestaña de Salesforce. En Chromium no hay contenedores: el mismo código funciona como lanzador de cuentas. Esta política explica qué hace con los datos en ambos builds.</p>
+          <p>ContainerLens es un lanzador de cuentas de Salesforce para <strong>Microsoft Edge (build Chromium)</strong>. Guarda cuentas de Salesforce y las abre con un clic. Esta política describe primero el build de Edge/Chromium; el build de Gecko (Firefox y Zen) añade contenedores del navegador y las diferencias se marcan como Gecko.</p>
 
           <h3>No hay servidores propios</h3>
           <p>La extensión no envía información a ningún servicio del desarrollador ni de terceros: no hay backend, ni analítica, ni telemetría, ni publicidad, ni cuentas de usuario. Tampoco habla con Salesforce: no llama a su API ni consulta registros.</p>
 
           <h3>Qué se guarda en el navegador (solo en tu equipo)</h3>
           <ul>
-            <li>Si la extensión debe preguntar al abrir una pestaña de Salesforce.</li>
-            <li>El <code>cookieStoreId</code> del contenedor que hayas marcado como predeterminado.</li>
-            <li>Las <strong>cuentas</strong> que crees en Opciones: nombre, grupo, instancia (producción o sandbox), usuario, <strong>contraseña</strong>, contenedor, página de destino, email y modo de entrada (usuario o email) si los rellenas, y una descripción si la escribes. También el <strong>dominio de la org</strong> (por ejemplo <code>acme.my.salesforce.com</code>), que se aprende de la primera pestaña que entra en esa org para poder reutilizar la sesión del contenedor sin volver a pasar por el login. La contraseña se guarda <strong>sin cifrar</strong>, como las contraseñas guardadas del propio navegador; cualquiera con acceso a tu perfil puede leerla. Se usa solo para enviar el formulario de login a Salesforce desde la pestaña de esa cuenta (en Gecko, dentro de su contenedor). En el build de Chromium no hay contenedor: ese campo no existe. Si no creas cuentas, este apartado no existe.</li>
+            <li>Solo en el build de Gecko (Firefox y Zen): si la extensión debe preguntar al abrir una pestaña de Salesforce.</li>
+            <li>Solo en el build de Gecko: el <code>cookieStoreId</code> del contenedor que hayas marcado como predeterminado.</li>
+            <li>Las <strong>cuentas</strong> que crees en Opciones: nombre, grupo, instancia (producción o sandbox), usuario, <strong>contraseña</strong>, contenedor, página de destino, email y modo de entrada (usuario o email) si los rellenas, y una descripción si la escribes. También el <strong>dominio de la org</strong> (por ejemplo <code>acme.my.salesforce.com</code>), que se aprende de la primera pestaña que entra en esa org para poder reutilizar la sesión del contenedor sin volver a pasar por el login. La contraseña se guarda <strong>sin cifrar</strong>, como las contraseñas guardadas del propio navegador; cualquiera con acceso a tu perfil puede leerla. Se usa solo para enviar el formulario de login a Salesforce desde la pestaña de esa cuenta; en Edge/Chromium se envía en una pestaña normal, y en Gecko, dentro de su contenedor. En el build de Edge/Chromium no hay contenedor: ese campo no existe. Si no creas cuentas, este apartado no existe.</li>
             <li>El <strong>estado de los grupos contraídos</strong> del panel, para recordar qué secciones dejaste cerradas.</li>
             <li>El <strong>tema</strong> elegido (automático, claro u oscuro), en el <code>localStorage</code> de la extensión.</li>
             <li>El <strong>registro de actividad</strong>: las sesiones de los últimos 10 días (hora, cuenta, usuario, org, página de entrada y contenedor) y, para diagnosticar, los últimos 80 eventos técnicos (URL interceptada, contenedor o cuenta elegida, pestaña creada, envío del login, respuesta HTTP y dos estados de la página con el número de caracteres visibles, nodos, recursos y scripts sin cargar). No guarda el texto ni el contenido de la página ni la contraseña. Puedes vaciarlo desde Opciones en cualquier momento.</li>
@@ -68,26 +68,26 @@
           <h3>A qué se accede</h3>
           <ul>
             <li>La <strong>URL</strong> de las peticiones que van a dominios de Salesforce, únicamente para decidir si hay que preguntar. No se guarda ni se envía.</li>
-            <li>Solo en Firefox y Zen, la lista de <strong>contenedores</strong> del navegador (nombre y color), para pintar el selector.</li>
+            <li>Solo en el build de Gecko (Firefox y Zen), la lista de <strong>contenedores</strong> del navegador (nombre y color), para pintar el selector.</li>
             <li>La <strong>ventana y posición</strong> de la pestaña, para abrir la nueva en el mismo sitio.</li>
-            <li>El <strong>usuario y la contraseña</strong> que tú guardes en una cuenta, que se envían a <code>login.salesforce.com</code> o a <code>test.salesforce.com</code> según la instancia de la cuenta (o al dominio de tu org) desde la pestaña de su contenedor. Es el mismo POST que hace ORGanizer y va a Salesforce, no a ningún servidor del desarrollador.</li>
+            <li>El <strong>usuario y la contraseña</strong> que tú guardes en una cuenta, que se envían a <code>login.salesforce.com</code> o a <code>test.salesforce.com</code> según la instancia de la cuenta (o al dominio de tu org) desde la pestaña de esa cuenta (en Edge/Chromium, una pestaña normal; en Gecko, la pestaña de su contenedor). Es el mismo POST que hace ORGanizer y va a Salesforce, no a ningún servidor del desarrollador.</li>
             <li>El <strong>archivo de ORGanizer</strong> que elijas al importar cuentas: se lee en tu navegador y no se envía a ningún sitio. Solo se copian los campos de cada cuenta; <code>orgs</code>, <code>queries</code> y <code>scripts</code> se descartan.</li>
           </ul>
 
           <h3>Para qué pide <code>cookies</code> (solo el build de Gecko)</h3>
-          <p>Firefox exige el permiso <code>cookies</code> a cualquier extensión que cree una pestaña dentro de un contenedor (<code>cookieStoreId</code>). La extensión no usa el valor de las cookies para consultar Salesforce ni para ningún otro fin. Solo usa ese permiso, cuando pulsas «Reiniciar sesión» en una cuenta, para localizar y borrar las cookies de Salesforce de su contenedor; no las envía a ningún sitio. El build de Chromium no pide ese permiso.</p>
+          <p>El build de Microsoft Edge/Chromium no pide el permiso <code>cookies</code>. Solo existe en el build de Gecko (Firefox y Zen): Firefox exige el permiso <code>cookies</code> a cualquier extensión que cree una pestaña dentro de un contenedor (<code>cookieStoreId</code>). La extensión no usa el valor de las cookies para consultar Salesforce ni para ningún otro fin. Solo usa ese permiso, cuando pulsas «Reiniciar sesión» en una cuenta, para localizar y borrar las cookies de Salesforce de su contenedor; no las envía a ningún sitio.</p>
 
           <h3>Qué no se hace</h3>
-          <p>No se leen cookies ni tokens de Salesforce para consultar la org ni se usan credenciales de Salesforce. En Gecko, el permiso <code>cookies</code> solo sirve para crear pestañas en contenedores y, si lo pides, borrar las cookies de una cuenta al reiniciar su sesión. No hay content scripts ni se lee el texto de las páginas; no se recopilan datos personales para el desarrollador; no se venden ni comparten con terceros; no se modifica nada en Salesforce. Las credenciales solo se usan para el POST de login de una cuenta que hayas creado tú. Para el registro de actividad solo se <strong>cuentan</strong> caracteres y recursos de la pestaña que la extensión acaba de abrir, y ese recuento se queda en tu equipo.</p>
+          <p>No se leen cookies ni tokens de Salesforce para consultar la org ni se usa la API de Salesforce. En Edge/Chromium no se pide el permiso <code>cookies</code>; en Gecko, ese permiso solo sirve para crear pestañas en contenedores y, si lo pides, borrar las cookies de una cuenta al reiniciar su sesión. No hay content scripts ni se lee el texto de las páginas; no se recopilan datos personales para el desarrollador; no se venden ni comparten con terceros; no se modifica nada en Salesforce. Las credenciales solo se usan para el POST de login de una cuenta que hayas creado tú. Para el registro de actividad solo se <strong>cuentan</strong> caracteres y recursos de la pestaña que la extensión acaba de abrir, y ese recuento se queda en tu equipo.</p>
 
           <h3>Permisos</h3>
-          <p>En Gecko, <code>contextualIdentities</code> (listar contenedores), <code>cookies</code> (crear pestañas en un contenedor y borrar las cookies de una cuenta al reiniciar su sesión), <code>tabs</code> (ventana, posición, crear y cerrar pestañas), <code>scripting</code> (enviar el formulario de login en la pestaña abierta y contar caracteres y recursos para el registro), <code>webRequest</code> + <code>webRequestBlocking</code> (detener la navegación antes de que cargue en el contenedor equivocado), <code>storage</code> (ajustes, cuentas y registro) y acceso a los dominios de Salesforce (<code>*.salesforce.com</code>, <code>*.force.com</code>, <code>*.salesforce-setup.com</code> y <code>*.visualforce.com</code>) para limitar la intercepción a ellos. El build de Chromium solo pide <code>storage</code>, <code>scripting</code> y acceso a esos dominios: no pide <code>cookies</code>, <code>contextualIdentities</code>, <code>tabs</code> ni <code>webRequest</code>.</p>
+          <p>El build de Microsoft Edge/Chromium pide solo <code>storage</code>, <code>scripting</code> y acceso a los dominios de Salesforce (<code>*.salesforce.com</code>, <code>*.force.com</code>, <code>*.salesforce-setup.com</code> y <code>*.visualforce.com</code>): no pide <code>cookies</code>, <code>contextualIdentities</code>, <code>tabs</code> ni <code>webRequest</code>. <code>storage</code> guarda ajustes, cuentas y registro; <code>scripting</code> envía el formulario de login en la pestaña abierta y cuenta caracteres y recursos para el registro; el acceso a dominios permite abrir y manejar las páginas de Salesforce. El build de Gecko (Firefox/Zen) añade <code>contextualIdentities</code> (listar contenedores), <code>cookies</code> (crear pestañas en un contenedor y borrar las cookies de una cuenta al reiniciar su sesión), <code>tabs</code> (ventana, posición, crear y cerrar pestañas) y <code>webRequest</code> + <code>webRequestBlocking</code> (detener la navegación antes de que cargue en el contenedor equivocado).</p>
 
           <h3>Terceros</h3>
           <p>No incorpora SDKs de analítica ni de publicidad, y no hay código remoto: todo el código va dentro del paquete instalado.</p>
 
           <h3>Tus opciones</h3>
-          <p>Puedes desactivar la pregunta en Opciones (en Gecko), y eliminar todos los datos desinstalando la extensión desde <code>about:addons</code> (Firefox/Zen) o <code>chrome://extensions</code> (Chromium).</p>
+          <p>Puedes desactivar la pregunta en Opciones (en Gecko) y eliminar todos los datos desinstalando la extensión: en Microsoft Edge desde <code>edge://extensions</code>, en Chrome desde <code>chrome://extensions</code> y en Firefox/Zen desde <code>about:addons</code>.</p>
 
           <h3>Contacto</h3>
           <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
@@ -98,16 +98,16 @@
           <h2>ContainerLens Privacy Policy</h2>
           <p class="policy-meta"><span><strong>Last updated:</strong> December 20, 2026</span><span><strong>Version:</strong> 1.5.4</span></p>
 
-          <p>ContainerLens keeps Salesforce accounts and opens them with one click. On Firefox and Zen it also asks which browser <strong>container</strong> a Salesforce tab should open in. Chromium has no containers: the same code works there as an account launcher. This policy explains what it does with data in both builds.</p>
+          <p>ContainerLens is a Salesforce account launcher for <strong>Microsoft Edge (Chromium build)</strong>. It keeps Salesforce accounts and opens them with one click. This policy describes the Edge/Chromium build first; the Gecko build (Firefox and Zen) adds browser containers, and the differences are marked as Gecko.</p>
 
           <h3>No servers of our own</h3>
           <p>The extension sends nothing to any developer or third-party service: no backend, analytics, telemetry, advertising or user accounts. It does not talk to Salesforce either: it never calls its API or queries records.</p>
 
           <h3>What is stored in the browser (on your machine only)</h3>
           <ul>
-            <li>Whether the extension should ask when a Salesforce tab opens.</li>
-            <li>The <code>cookieStoreId</code> of the container you marked as default.</li>
-            <li>The <strong>accounts</strong> you create in Options: name, group, instance (production or sandbox), username, <strong>password</strong>, container, landing page, email and sign-in mode (username or email) if you fill them in, and a description if you write one. Also the <strong>org domain</strong> (for example <code>acme.my.salesforce.com</code>), learned from the first tab that enters that org so the container session can be reused without going through the login again. The password is stored <strong>unencrypted</strong>, like the browser's own saved passwords; anyone with access to your profile can read it. It is used only to post the login form to Salesforce from that account's tab (on Gecko, inside its container). The Chromium build has no container: that field does not exist. If you create no accounts, this section does not exist.</li>
+            <li>On the Gecko build (Firefox and Zen) only: whether the extension should ask when a Salesforce tab opens.</li>
+            <li>On the Gecko build only: the <code>cookieStoreId</code> of the container you marked as default.</li>
+            <li>The <strong>accounts</strong> you create in Options: name, group, instance (production or sandbox), username, <strong>password</strong>, container, landing page, email and sign-in mode (username or email) if you fill them in, and a description if you write one. Also the <strong>org domain</strong> (for example <code>acme.my.salesforce.com</code>), learned from the first tab that enters that org so the container session can be reused without going through the login again. The password is stored <strong>unencrypted</strong>, like the browser's own saved passwords; anyone with access to your profile can read it. It is used only to post the login form to Salesforce from that account's tab; on Edge/Chromium it is posted in a normal tab, and on Gecko inside its container. The Edge/Chromium build has no container: that field does not exist. If you create no accounts, this section does not exist.</li>
             <li>The <strong>collapsed-group state</strong> of the popup, to remember which sections you closed.</li>
             <li>The <strong>chosen theme</strong> (automatic, light or dark), in the extension's <code>localStorage</code>.</li>
             <li>The <strong>activity log</strong>: the last 10 days of sessions (time, account, user, org, entry page and container) and, for troubleshooting, the last 80 technical events (intercepted URL, chosen container or account, created tab, login posted, HTTP response and two page states with counts of visible characters, nodes, resources and scripts that did not load). It stores neither the page text nor its content nor the password. You can clear it from Options at any time.</li>
@@ -118,26 +118,26 @@
           <h3>What is accessed</h3>
           <ul>
             <li>The <strong>URL</strong> of requests going to Salesforce domains, only to decide whether to ask. It is neither stored nor sent anywhere.</li>
-            <li>On Firefox and Zen only, the browser's <strong>container list</strong> (name and colour), to render the picker.</li>
+            <li>On the Gecko build (Firefox and Zen) only, the browser's <strong>container list</strong> (name and colour), to render the picker.</li>
             <li>The tab's <strong>window and position</strong>, to open the new tab in the same place.</li>
-            <li>The <strong>username and password</strong> you save in an account, posted to <code>login.salesforce.com</code> or <code>test.salesforce.com</code> depending on the account's instance (or your org's domain) from the tab of its container. It is the same POST ORGanizer makes and it goes to Salesforce, never to a developer server.</li>
+            <li>The <strong>username and password</strong> you save in an account, posted to <code>login.salesforce.com</code> or <code>test.salesforce.com</code> depending on the account's instance (or your org's domain) from that account's tab (on Edge/Chromium, a normal tab; on Gecko, the tab of its container). It is the same POST ORGanizer makes and it goes to Salesforce, never to a developer server.</li>
             <li>The <strong>ORGanizer file</strong> you pick when importing accounts: it is read in your browser and sent nowhere. Only each account's fields are copied; <code>orgs</code>, <code>queries</code> and <code>scripts</code> are discarded.</li>
           </ul>
 
           <h3>Why it asks for <code>cookies</code> (Gecko build only)</h3>
-          <p>Firefox requires the <code>cookies</code> permission from any extension that creates a tab inside a container (<code>cookieStoreId</code>). The extension does not use cookie values to query Salesforce or for any other purpose. It only uses that permission, when you press “Reset sign-in” on an account, to find and clear the Salesforce cookies of that container; it does not send them anywhere. The Chromium build does not request that permission.</p>
+          <p>The Microsoft Edge/Chromium build does not request the <code>cookies</code> permission. It exists only in the Gecko build (Firefox and Zen): Firefox requires the <code>cookies</code> permission from any extension that creates a tab inside a container (<code>cookieStoreId</code>). The extension does not use cookie values to query Salesforce or for any other purpose. It only uses that permission, when you press “Reset sign-in” on an account, to find and clear the Salesforce cookies of that container; it does not send them anywhere.</p>
 
           <h3>What is not done</h3>
-          <p>No Salesforce cookies or tokens are read to query the org, and no Salesforce credentials are used. On Gecko, the <code>cookies</code> permission is only used to create tabs inside containers and, when you ask for it, to clear an account's cookies on reset. There are no content scripts and page text is not read; no personal data is collected for the developer; nothing is sold or shared with third parties; nothing in Salesforce is modified. Credentials are used only for the login POST of an account you created yourself. For the activity log only the character and resource <strong>counts</strong> of the tab the extension just opened are measured, and they stay on your machine.</p>
+          <p>No Salesforce cookies or tokens are read to query the org, and the Salesforce API is not used. Edge/Chromium does not request the <code>cookies</code> permission; on Gecko, that permission is only used to create tabs inside containers and, when you ask for it, to clear an account's cookies on reset. There are no content scripts and page text is not read; no personal data is collected for the developer; nothing is sold or shared with third parties; nothing in Salesforce is modified. Credentials are used only for the login POST of an account you created yourself. For the activity log only the character and resource <strong>counts</strong> of the tab the extension just opened are measured, and they stay on your machine.</p>
 
           <h3>Permissions</h3>
-          <p>On Gecko, <code>contextualIdentities</code> (list containers), <code>cookies</code> (create tabs inside a container and clear an account's cookies on reset), <code>tabs</code> (window, position, create and close tabs), <code>scripting</code> (post the login form in the opened tab and count characters and resources for the log), <code>webRequest</code> + <code>webRequestBlocking</code> (stop the navigation before it loads in the wrong container), <code>storage</code> (settings, accounts and the log) and access to Salesforce domains (<code>*.salesforce.com</code>, <code>*.force.com</code>, <code>*.salesforce-setup.com</code> and <code>*.visualforce.com</code>) to limit interception to them. The Chromium build only requests <code>storage</code>, <code>scripting</code> and those domains: no <code>cookies</code>, <code>contextualIdentities</code>, <code>tabs</code> or <code>webRequest</code>.</p>
+          <p>The Microsoft Edge/Chromium build requests only <code>storage</code>, <code>scripting</code> and access to Salesforce domains (<code>*.salesforce.com</code>, <code>*.force.com</code>, <code>*.salesforce-setup.com</code> and <code>*.visualforce.com</code>): no <code>cookies</code>, <code>contextualIdentities</code>, <code>tabs</code> or <code>webRequest</code>. <code>storage</code> keeps settings, accounts and the log; <code>scripting</code> posts the login form in the opened tab and counts characters and resources for the log; domain access lets it open and handle Salesforce pages. The Gecko build (Firefox/Zen) adds <code>contextualIdentities</code> (list containers), <code>cookies</code> (create tabs inside a container and clear an account's cookies on reset), <code>tabs</code> (window, position, create and close tabs) and <code>webRequest</code> + <code>webRequestBlocking</code> (stop the navigation before it loads in the wrong container).</p>
 
           <h3>Third parties</h3>
           <p>No analytics or advertising SDKs are bundled, and there is no remote code: all code ships inside the installed package.</p>
 
           <h3>Your choices</h3>
-          <p>The question can be turned off in Options (on Gecko), and all data is removed by uninstalling the extension from <code>about:addons</code> (Firefox/Zen) or <code>chrome://extensions</code> (Chromium).</p>
+          <p>The question can be turned off in Options (on Gecko) and all data is removed by uninstalling the extension: in Microsoft Edge from <code>edge://extensions</code>, in Chrome from <code>chrome://extensions</code> and in Firefox/Zen from <code>about:addons</code>.</p>
 
           <h3>Contact</h3>
           <p class="policy-note"><strong>Sergio González Hidalgo</strong> · <a href="mailto:sergiogonzalezhidalgo@gmail.com">sergiogonzalezhidalgo@gmail.com</a></p>
@@ -150,7 +150,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© 2026 Sergio González Hidalgo · <a href="../">Salesforce Extensions</a></p>
-      <p>ContainerLens · <span lang="es">repositorio privado · Chrome, Edge y Firefox/Zen · versión 1.5.4</span><span lang="en">private repository · Chrome, Edge and Firefox/Zen · version 1.5.4</span></p>
+      <p>ContainerLens · <span lang="es">repositorio privado · Microsoft Edge, Chrome y Firefox/Zen · versión 1.5.4</span><span lang="en">private repository · Microsoft Edge, Chrome and Firefox/Zen · version 1.5.4</span></p>
     </div>
   </footer>
 </body>
