@@ -21,7 +21,7 @@ ContainerLens adds Firefox/Zen containers on top of the account launcher.
 | **Lens Suite** | Five admin tools in one hub: sharing, Setup shortcuts, access comparison, Setup Audit Trail and duplicates. | 1.1.0 published · 1.1.2 packaged | [Listing](https://chromewebstore.google.com/detail/lens-suite-%E2%80%94-salesforce-a/jjcbaobegbfnjdbmallpmhdgbmhodecd) | [1.1.2 published](https://addons.mozilla.org/es-ES/firefox/addon/lens-suite/) |
 | **ShareLens** | The Sharing module of Lens Suite as a standalone extension: effective access, rules, field permissions and comparison. | 1.1.2 published | Draft 1.0.0 | [1.1.2 published](https://addons.mozilla.org/es-ES/firefox/addon/sharelens-salesforce-sharing/) |
 | **DupeLens** | Finds duplicates that already exist in any Salesforce object and groupable field, without merging or deleting anything. | Published | — (no public listing) | [1.0.6 published](https://addons.mozilla.org/es-ES/firefox/addon/dupelens/) |
-| **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Private repo, no public Chrome listing | — | [1.0.3 published](https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/) |
+| **AccessLens** | Compares two Salesforce users' access and exports an equalisation plan as Inspector CSV and anonymous Apex. | Temporarily on AMO only (1.3.2, migration notice) · archived Chrome draft, never published | — (archived draft 1.0.0) | [1.3.2 (temporary)](https://addons.mozilla.org/es-ES/firefox/addon/accesslens-salesforce/) |
 | **ContainerLens** | Salesforce accounts by project with one-click login; on Firefox/Zen it also asks which container each tab opens in and signs in inside it. | 1.5.2 published · 1.5.3 packaged | [Listing](https://chromewebstore.google.com/detail/containerlens-%E2%80%94-salesforc/ifanibjbfianmojbchdeabaogbfanglf) | [1.5.3 published](https://addons.mozilla.org/es-ES/firefox/addon/containerlens/) |
 
 The six that query Salesforce are **read-only**, use the session already open in the browser, have **no
@@ -40,7 +40,7 @@ centralized pages (Spanish and English on the same page):
 - **DupeLens:** https://sergioxp.github.io/salesforce-extensions/privacy/dupelens.html
 - **AccessLens:** https://sergioxp.github.io/salesforce-extensions/privacy/accesslens.html
 - **ContainerLens:** https://sergioxp.github.io/salesforce-extensions/privacy/containerlens.html
-- **Lens Suite / ShareLens 1.1:** https://sergioxp.github.io/salesforce-extensions/privacy/lens.html
+- **Lens Suite (incluye la mención histórica de ShareLens):** https://sergioxp.github.io/salesforce-extensions/privacy/lens.html
 
 Each extension also has a detail page with a full explanation and screenshot gallery:
 
